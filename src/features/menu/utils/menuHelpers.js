@@ -62,6 +62,63 @@ export const getSupportedRoute = (path) => {
     return APP_ROUTES.guidePackages
   }
 
+  if (
+    path === '/admin/guide' ||
+    path === '/guide' ||
+    path === 'admin/guide' ||
+    path === 'guide' ||
+    path === '/admin/guide/add' ||
+    path === '/admin/guide/update/:id' ||
+    path?.startsWith('/admin/guide/update/')
+  ) {
+    return APP_ROUTES.guides
+  }
+
+  if (
+    path === '/admin/hotel/checkin' ||
+    path === '/hotel/checkin' ||
+    path === 'admin/hotel/checkin' ||
+    path === 'hotel/checkin'
+  ) {
+    return APP_ROUTES.hotelCheckIn
+  }
+
+  if (
+    path === '/admin/packagePerformance' ||
+    path === '/packagePerformance' ||
+    path === 'admin/packagePerformance' ||
+    path === 'packagePerformance'
+  ) {
+    return APP_ROUTES.packagePerformance
+  }
+
+  if (
+    path === '/admin/package-summary' ||
+    path === '/package-summary' ||
+    path === 'admin/package-summary' ||
+    path === 'package-summary'
+  ) {
+    return APP_ROUTES.packageSummary
+  }
+
+  if (
+    path === '/admin/user-growth-report' ||
+    path === '/user-growth-report' ||
+    path === 'admin/user-growth-report' ||
+    path === 'user-growth-report'
+  ) {
+    return APP_ROUTES.userGrowthReport
+  }
+
+  if (
+    path === '/admin/refund-status-report' ||
+    path === '/refund-status-report' ||
+    path === 'admin/refund-status-report' ||
+    path === 'refund-status-report'
+  ) {
+    return APP_ROUTES.refundStatusReport
+  }
+
   if (path === '/admin/reports' || path === '/reports' || path === 'admin/reports' || path === 'reports') {
     return APP_ROUTES.reports
   }
@@ -153,7 +210,8 @@ export const getSupportedRoute = (path) => {
     path === 'admin/bookings' ||
     path === 'bookings' ||
     path === '/admin/booking' ||
-    path === '/booking'
+    path === '/booking' ||
+    path?.startsWith('/admin/bookinginvoice/')
   ) {
     return APP_ROUTES.bookings
   }
@@ -306,11 +364,20 @@ export const getSupportedRoute = (path) => {
     return APP_ROUTES.tripPerformance
   }
 
-  if (path === '/admin/vehiclewiseseatreport' || path === '/vehiclewiseseatreport') {
+  if (
+    path === '/admin/vehiclewiseseatreport' ||
+    path === '/vehiclewiseseatreport' ||
+    path?.startsWith('/admin/vehicleSeatLayout/')
+  ) {
     return APP_ROUTES.vehicleWiseSeatReport
   }
 
-  if (path === '/admin/packages' || path === '/packages') {
+  if (
+    path === '/admin/packages' ||
+    path === '/packages' ||
+    path === '/admin/packages/add' ||
+    path?.startsWith('/admin/packages/')
+  ) {
     return APP_ROUTES.packages
   }
 
@@ -334,19 +401,31 @@ export const getSupportedRoute = (path) => {
     return APP_ROUTES.dashboard
   }
 
-  if (path === '/admin/routes' || path === '/routes') {
+  if (path === '/admin/routes' || path === '/routes' || path === '/admin/routes/add') {
     return APP_ROUTES.routes
   }
 
-  if (path === '/admin/vehicles' || path === '/admin/vehicle' || path === '/vehicles') {
+  if (
+    path === '/admin/vehicles' ||
+    path === '/admin/vehicle' ||
+    path === '/vehicles' ||
+    path === '/admin/vehicles/add' ||
+    path?.startsWith('/admin/vehicles/bookfortrip/')
+  ) {
     return APP_ROUTES.vehicles
   }
 
-  if (path === '/admin/seats' || path === '/admin/seat' || path === '/seats') {
+  if (path === '/admin/seats' || path === '/admin/seat' || path === '/seats' || path === '/admin/seat/add') {
     return APP_ROUTES.seats
   }
 
-  if (path === '/admin/trips' || path === '/admin/trip' || path === '/trips') {
+  if (
+    path === '/admin/trips' ||
+    path === '/admin/trip' ||
+    path === '/trips' ||
+    path === '/admin/trips/add' ||
+    path?.startsWith('/admin/trips/')
+  ) {
     return APP_ROUTES.trips
   }
 

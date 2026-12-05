@@ -50,6 +50,14 @@ export const REPORT_CATALOG = [
     order: 1005,
   },
   {
+    category: 'Customer Reports',
+    key: 'user-growth-report',
+    title: 'User Growth Report',
+    description: 'Track monthly customer acquisition and month-over-month registration trends.',
+    path: APP_ROUTES.userGrowthReport,
+    order: 1005.5,
+  },
+  {
     category: 'Booking Reports',
     key: 'avg-booking-value-report',
     title: 'Average Booking Value',
@@ -106,6 +114,14 @@ export const REPORT_CATALOG = [
     order: 1012,
   },
   {
+    category: 'Booking Reports',
+    key: 'refund-status-report',
+    title: 'Refund Status Report',
+    description: 'Compare refund volumes and disbursement totals across statuses.',
+    path: APP_ROUTES.refundStatusReport,
+    order: 1012.5,
+  },
+  {
     category: 'Trip Reports',
     key: 'trip-performance',
     title: 'Trip Performance',
@@ -120,6 +136,22 @@ export const REPORT_CATALOG = [
     description: 'Spot trips that need attention because seats remain unsold.',
     path: APP_ROUTES.lowOccupancyReport,
     order: 1014,
+  },
+  {
+    category: 'Package Reports',
+    key: 'package-performance',
+    title: 'Package Performance',
+    description: 'Compare bookings, income, expenses, and net profit by package.',
+    path: APP_ROUTES.packagePerformance,
+    order: 1014.5,
+  },
+  {
+    category: 'Package Reports',
+    key: 'package-summary',
+    title: 'Package Summary Report',
+    description: 'Monitor live package-wise bookings with adult and child traveler breakdown.',
+    path: APP_ROUTES.packageSummary,
+    order: 1014.7,
   },
   {
     category: 'Package Reports',

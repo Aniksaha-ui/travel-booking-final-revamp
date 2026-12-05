@@ -1,13 +1,17 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Bus } from 'lucide-react'
+import { Bus, CalendarPlus } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
 import ResourceCrudPage from '../../../components/crud/ResourceCrudPage'
+import { Tooltip } from '../../../components/ui'
 import { useToast } from '../../../components/common/Toaster'
+import { APP_ROUTES } from '../../../constants/routes'
 import { fetchRouteDropdown } from '../../Routes/service/routesService'
 import { vehicleColumns } from '../component/column.jsx'
 import { VEHICLES_PAGE_COPY, vehicleFields } from '../constants/vehicles.constants.jsx'
 import useVehicles from '../hooks/useVehicles'
 
 export default function VehiclesPage() {
+  const navigate = useNavigate()
   const toast = useToast()
   const apiState = useVehicles()
   const [routes, setRoutes] = useState([])
@@ -71,6 +75,19 @@ export default function VehiclesPage() {
         ...vehicle,
         route_id: resolveRouteId(vehicle.route_id, vehicle.route_name),
       })}
+      renderExtraRowActions={(vehicle) => (
+        <Tooltip content="Book for Trip">
+          <button
+            type="button"
+            className="routes-icon-button"
+            aria-label={`Book ${vehicle.vehicle_name} for trip`}
+            onClick={() => navigate(APP_ROUTES.vehicleBookForTrip(vehicle.id))}
+          >
+            <CalendarPlus size={15} />
+          </button>
+        </Tooltip>
+      )}
+      rowActionsWidth="116px"
       {...VEHICLES_PAGE_COPY}
     />
   )
