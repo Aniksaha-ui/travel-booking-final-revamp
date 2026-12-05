@@ -184,10 +184,15 @@ export function Sidebar({ isCollapsed, onToggleCollapse, isMobileOpen, onMobileC
     if (!isMobileOpen) return undefined
     const previous = document.body.style.overflow
     document.body.style.overflow = 'hidden'
+    const handleEscape = (event) => {
+      if (event.key === 'Escape') onMobileClose()
+    }
+    document.addEventListener('keydown', handleEscape)
     return () => {
       document.body.style.overflow = previous
+      document.removeEventListener('keydown', handleEscape)
     }
-  }, [isMobileOpen])
+  }, [isMobileOpen, onMobileClose])
 
   const toggleExpanded = (id) => {
     setExpandedIds((current) => {

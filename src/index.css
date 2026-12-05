@@ -282,23 +282,25 @@
 
 @media (max-width: 639px) {
   .app-page-actions {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: wrap;
     width: 100%;
+    gap: 0.5rem;
   }
 
   .app-page-actions > :only-child {
-    grid-column: 1 / -1;
+    flex: 1 1 100%;
   }
 
   .app-page-actions > * {
+    flex: 1 1 auto;
     min-width: 0;
     justify-content: center;
   }
 }
 
-/* Metric cards swipe horizontally on phones and form grids on larger screens. */
-@media (max-width: 767px) {
+/* Metric cards swipe horizontally on phones and form clean 2→4 column grids on sm+ screens. */
+@media (max-width: 639px) {
   .overview-scroll {
     display: flex !important;
     gap: 0.75rem;
@@ -318,8 +320,8 @@
   }
 
   .overview-scroll > * {
-    min-width: 13rem;
-    flex: 0 0 13rem;
+    min-width: 14rem;
+    flex: 0 0 min(15.5rem, 78vw);
     scroll-snap-align: start;
   }
 }
@@ -345,8 +347,8 @@
   }
 }
 
-/* Compact density for laptop widths, matching Life Dashboard. */
-@media (max-width: 1200px) {
+/* Compact density for tablet & laptop widths, matching Life Dashboard. */
+@media (min-width: 768px) and (max-width: 1200px) {
   .sidebar-container:not(.is-collapsed) {
     width: 14.5rem !important;
   }
@@ -357,17 +359,6 @@
 
   .metric-card-container .metric-card-value {
     font-size: 1.125rem !important;
-  }
-}
-
-@media (max-width: 767px) {
-  body .sidebar-container:not(.is-collapsed) + .app-content,
-  body .sidebar-container + .app-content {
-    padding-left: 0 !important;
-  }
-
-  body .sidebar-container:not(.is-collapsed) {
-    width: min(18rem, 86vw) !important;
   }
 }
 
@@ -457,13 +448,56 @@
 }
 
 /* ---------------------------------------------------------------------------
+ * Single-page A4 invoice PDF export layout (enforces desktop layout even if
+ * triggered from a mobile viewport).
+ * ------------------------------------------------------------------------ */
+.invoice-pdf-export .invoice-header {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: flex-start !important;
+  justify-content: space-between !important;
+  padding: 1.25rem 1.75rem !important;
+}
+
+.invoice-pdf-export .invoice-header-meta {
+  text-align: right !important;
+}
+
+.invoice-pdf-export .invoice-meta-band {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  padding: 1rem 1.75rem !important;
+}
+
+.invoice-pdf-export .invoice-meta-payment {
+  text-align: right !important;
+}
+
+.invoice-pdf-export .invoice-section,
+.invoice-pdf-export .invoice-charge-section {
+  padding: 0.9rem 1.75rem !important;
+}
+
+.invoice-pdf-export .invoice-kv-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+
+.invoice-pdf-export .invoice-charge-table {
+  display: block !important;
+}
+
+.invoice-pdf-export .invoice-charge-mobile {
+  display: none !important;
+}
+
+/* ---------------------------------------------------------------------------
  * Printing: when a drawer holds a printable document (the booking invoice),
- * print only that document on A4.
+ * print only that document on a single A4 page.
  * ------------------------------------------------------------------------ */
 @media print {
   @page {
-    size: A4;
-    margin: 12mm;
+    size: A4 portrait;
+    margin: 10mm;
   }
 
   html,
@@ -510,8 +544,47 @@
 
   .invoice-document {
     max-width: none !important;
-    border: 0 !important;
+    border: 1px solid #e2e8f0 !important;
     border-radius: 0 !important;
     box-shadow: none !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .invoice-document .invoice-header {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: flex-start !important;
+    justify-content: space-between !important;
+    padding: 1rem 1.5rem !important;
+  }
+
+  .invoice-document .invoice-header-meta,
+  .invoice-document .invoice-meta-payment {
+    text-align: right !important;
+  }
+
+  .invoice-document .invoice-meta-band {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    padding: 0.85rem 1.5rem !important;
+  }
+
+  .invoice-document .invoice-section,
+  .invoice-document .invoice-charge-section {
+    padding: 0.85rem 1.5rem !important;
+    break-inside: avoid !important;
+  }
+
+  .invoice-document .invoice-kv-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  .invoice-document .invoice-charge-table {
+    display: block !important;
+  }
+
+  .invoice-document .invoice-charge-mobile {
+    display: none !important;
   }
 }

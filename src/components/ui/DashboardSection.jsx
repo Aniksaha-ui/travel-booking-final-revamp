@@ -18,11 +18,11 @@ export function DashboardSection({ title, description, icon, action, children, c
               </span>
             ) : null}
             <div className="min-w-0">
-              <h3 className="truncate text-sm font-semibold text-slate-900">{title}</h3>
-              {description ? <p className="truncate text-xs text-slate-500">{description}</p> : null}
+              <h3 className="break-words text-sm font-semibold text-slate-900">{title}</h3>
+              {description ? <p className="text-xs text-slate-500">{description}</p> : null}
             </div>
           </div>
-          {action}
+          {action ? <div className="flex max-w-full shrink-0 flex-wrap items-center gap-2">{action}</div> : null}
         </header>
       ) : null}
       <div className={clsx('min-w-0 flex-1', bodyClassName)}>{children}</div>

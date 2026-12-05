@@ -127,7 +127,7 @@ export function DrawerHero({
       {visibleStats.length ? (
         <div
           className={clsx(
-            'grid grid-cols-2 divide-x divide-y divide-slate-100 border-t border-slate-100 bg-white/80 sm:divide-y-0',
+            'grid grid-cols-2 gap-px border-t border-slate-100 bg-slate-100',
             visibleStats.length >= 4
               ? 'sm:grid-cols-4'
               : visibleStats.length === 3
@@ -135,8 +135,14 @@ export function DrawerHero({
                 : 'sm:grid-cols-2',
           )}
         >
-          {visibleStats.map((stat) => (
-            <div key={stat.label} className="min-w-0 px-5 py-3">
+          {visibleStats.map((stat, index) => (
+            <div
+              key={stat.label}
+              className={clsx(
+                'min-w-0 bg-white px-4 py-3 sm:px-5',
+                visibleStats.length === 3 && index === 2 && 'col-span-2 sm:col-span-1',
+              )}
+            >
               <p className="text-xs font-medium text-slate-500">{stat.label}</p>
               <p
                 className={clsx(

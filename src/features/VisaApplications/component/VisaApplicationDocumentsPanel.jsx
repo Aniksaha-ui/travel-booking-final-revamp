@@ -30,7 +30,7 @@ export function VisaApplicationDocumentsPanel({
         </div>
       </header>
 
-      <div className="overflow-x-auto p-5">
+      <div className="hidden overflow-x-auto p-5 md:block">
         <table className="w-full min-w-[940px] border-collapse overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
           <thead>
             <tr className="bg-white text-left text-[11px] font-bold uppercase tracking-[0.08em] text-slate-500">
@@ -53,7 +53,7 @@ export function VisaApplicationDocumentsPanel({
                 return (
                   <tr
                     key={document.id}
-                    className="border-t border-slate-200 align-top text-sm text-slate-700 transition hover:bg-slate-50"
+                    className="border-t border-slate-200 align-top text-sm text-slate-700 transition hover:bg-white/70"
                   >
                     <td className="px-4 py-4">
                       <div className="font-semibold text-slate-900">{document.label}</div>
@@ -100,7 +100,7 @@ export function VisaApplicationDocumentsPanel({
                             href={document.filePath}
                             target="_blank"
                             rel="noreferrer"
-                            className="inline-flex h-9 items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 text-xs font-bold uppercase tracking-[0.08em] text-slate-700"
+                            className="inline-flex h-9 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-xs font-bold uppercase tracking-[0.08em] text-slate-700 transition hover:border-slate-300 hover:bg-slate-50"
                           >
                             <ExternalLink size={14} />
                             View File
@@ -128,6 +128,82 @@ export function VisaApplicationDocumentsPanel({
             )}
           </tbody>
         </table>
+      </div>
+
+      <div className="space-y-3 p-4 md:hidden">
+        {documents.length ? (
+          documents.map((document) => {
+            const review = documentReviews[document.id] ?? {
+              remarks: '',
+              status: document.reviewStatus,
+            }
+
+            return (
+              <article key={document.id} className="rounded-xl border border-slate-200 bg-slate-50/60 p-4">
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <div className="min-w-0 flex-1">
+                    <p className="break-words text-sm font-bold text-slate-900">{document.label}</p>
+                    <p className="mt-0.5 break-all text-xs text-slate-500">{document.originalName}</p>
+                    <p className="text-xs text-slate-400">
+                      {document.fileSizeLabel} · Uploaded by {document.uploadedByName}
+                    </p>
+                  </div>
+                  <VisaApplicationStatusBadge status={document.reviewStatusLabel} />
+                </div>
+
+                <div className="mt-3 space-y-2 border-t border-slate-200/80 pt-3">
+                  <select
+                    className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-900 outline-none"
+                    value={review.status}
+                    onChange={(event) => onDocumentReviewChange(document.id, 'status', event.target.value)}
+                  >
+                    {VISA_DOCUMENT_STATUS_OPTIONS.map((statusOption) => (
+                      <option key={statusOption.value} value={statusOption.value}>
+                        {statusOption.label}
+                      </option>
+                    ))}
+                  </select>
+                  <textarea
+                    rows={2}
+                    className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 outline-none"
+                    placeholder="Enter remarks"
+                    value={review.remarks}
+                    onChange={(event) => onDocumentReviewChange(document.id, 'remarks', event.target.value)}
+                  />
+                </div>
+
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-xs text-slate-500">Updated {document.updatedAtLabel}</span>
+                  <div className="flex flex-wrap items-center gap-2">
+                    {document.filePath ? (
+                      <a
+                        href={document.filePath}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-bold uppercase tracking-[0.06em] text-slate-700"
+                      >
+                        <ExternalLink size={13} />
+                        View
+                      </a>
+                    ) : null}
+                    <button
+                      type="button"
+                      className="refund-action-button"
+                      disabled={activeAction === `document-${document.id}`}
+                      onClick={() => onVerifyDocument(document.id)}
+                    >
+                      {activeAction === `document-${document.id}` ? 'Verifying...' : 'Verify'}
+                    </button>
+                  </div>
+                </div>
+              </article>
+            )
+          })
+        ) : (
+          <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-8 text-center text-sm text-slate-500">
+            {VISA_APPLICATIONS_EMPTY_STATE.noDocuments}
+          </div>
+        )}
       </div>
     </section>
   )

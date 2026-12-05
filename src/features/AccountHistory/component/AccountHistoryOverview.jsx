@@ -61,7 +61,7 @@ export function AccountHistoryOverview({ isLoading, summary }) {
         ))}
       </MetricGrid>
 
-      <section className="mb-6 grid gap-4 xl:grid-cols-[minmax(0,1.45fr)_minmax(320px,0.95fr)]">
+      <section className="mb-6 grid gap-4 xl:grid-cols-[minmax(0,1.45fr)_minmax(0,0.95fr)]">
         <DashboardSection
           title="Gateway Volume on Current Page"
           icon={<Wallet size={16} className="text-primary-600" />}
@@ -70,7 +70,7 @@ export function AccountHistoryOverview({ isLoading, summary }) {
               Top Gateway: {isLoading ? 'Loading...' : summary.topGatewayLabel}
             </span>
           }
-          bodyClassName="border-t border-slate-200 p-5"
+          bodyClassName="border-t border-slate-200 p-4 sm:p-5"
         >
           {isLoading ? (
             renderEmptyState('Loading gateway volume...')
@@ -85,7 +85,7 @@ export function AccountHistoryOverview({ isLoading, summary }) {
                     </div>
                     <span className="text-sm font-bold text-slate-700">{item.amountLabel}</span>
                   </div>
-                  <div className="mb-2 h-2 rounded-full bg-white">
+                  <div className="mb-2 h-2 overflow-hidden rounded-full bg-slate-100">
                     <div className="h-2 rounded-full" style={{ backgroundColor: item.color, width: item.width }} />
                   </div>
                   <p className="text-xs font-medium text-slate-500">{item.countLabel} transactions</p>

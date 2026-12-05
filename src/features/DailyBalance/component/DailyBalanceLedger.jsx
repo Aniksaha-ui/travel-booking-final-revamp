@@ -4,25 +4,25 @@ import { LedgerColumns } from './column.jsx'
 
 function LedgerMobileCard({ row }) {
   return (
-    <article className="rounded-lg border border-slate-200 bg-white p-4">
-      <div className="flex items-start justify-between gap-3">
-        <div>
+    <article className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+      <div className="flex flex-wrap items-start justify-between gap-2">
+        <div className="min-w-0">
           <p className="text-sm font-bold text-slate-900">{row.dateLabel}</p>
-          <p className="mt-1 text-xs text-slate-500">{row.txCount} transactions</p>
+          <p className="mt-0.5 text-xs text-slate-500">{row.txCount} transactions</p>
         </div>
-        <span className="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700">
+        <span className="max-w-full truncate rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-semibold tabular-nums text-slate-700">
           Balance {row.balanceLabel}
         </span>
       </div>
 
-      <div className="mt-4 grid grid-cols-2 gap-3">
-        <div className="rounded-md bg-white p-3">
+      <div className="mt-3.5 grid grid-cols-2 gap-2.5">
+        <div className="min-w-0 rounded-lg border border-slate-100 bg-slate-50 p-3">
           <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500">Credit</p>
-          <p className="mt-2 text-sm font-bold text-emerald-600">{row.totalCreditLabel}</p>
+          <p className="mt-1.5 break-words text-sm font-bold tabular-nums text-emerald-600">{row.totalCreditLabel}</p>
         </div>
-        <div className="rounded-md bg-white p-3">
+        <div className="min-w-0 rounded-lg border border-slate-100 bg-slate-50 p-3">
           <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500">Debit</p>
-          <p className="mt-2 text-sm font-bold text-amber-700">{row.totalDebitLabel}</p>
+          <p className="mt-1.5 break-words text-sm font-bold tabular-nums text-amber-700">{row.totalDebitLabel}</p>
         </div>
       </div>
     </article>
@@ -31,24 +31,28 @@ function LedgerMobileCard({ row }) {
 
 function LedgerSummaryCard({ summary }) {
   return (
-    <div className="rounded-lg border border-slate-200 bg-slate-50 p-4 md:hidden">
-      <div className="mb-3 flex items-center justify-between gap-3">
+    <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 md:hidden">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <p className="text-sm font-bold text-slate-900">Total Summary</p>
-        <span className="text-sm font-semibold text-slate-700">{summary.txCount} transactions</span>
+        <span className="text-xs font-semibold text-slate-600">{summary.txCount} transactions</span>
       </div>
 
-      <div className="grid grid-cols-3 gap-3">
-        <div className="rounded-md bg-white p-3">
+      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+        <div className="min-w-0 rounded-lg border border-slate-200/80 bg-white p-3">
           <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500">Credit</p>
-          <p className="mt-2 text-sm font-bold text-emerald-600">{summary.totalCreditLabel}</p>
+          <p className="mt-1.5 break-words text-sm font-bold tabular-nums text-emerald-600">
+            {summary.totalCreditLabel}
+          </p>
         </div>
-        <div className="rounded-md bg-white p-3">
+        <div className="min-w-0 rounded-lg border border-slate-200/80 bg-white p-3">
           <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500">Debit</p>
-          <p className="mt-2 text-sm font-bold text-amber-700">{summary.totalDebitLabel}</p>
+          <p className="mt-1.5 break-words text-sm font-bold tabular-nums text-amber-700">{summary.totalDebitLabel}</p>
         </div>
-        <div className="rounded-md bg-white p-3">
+        <div className="col-span-2 min-w-0 rounded-lg border border-slate-200/80 bg-white p-3 sm:col-span-1">
           <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500">Balance</p>
-          <p className="mt-2 text-sm font-bold text-slate-900">{summary.currentBalanceLabel}</p>
+          <p className="mt-1.5 break-words text-sm font-bold tabular-nums text-slate-900">
+            {summary.currentBalanceLabel}
+          </p>
         </div>
       </div>
     </div>

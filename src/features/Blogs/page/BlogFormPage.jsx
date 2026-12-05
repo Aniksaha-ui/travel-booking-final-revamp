@@ -502,7 +502,7 @@ export default function BlogFormPage({ action = 'add' }) {
       />
 
       <form onSubmit={handleSubmit}>
-        <div className="grid gap-5 xl:grid-cols-[300px_minmax(0,1fr)_minmax(340px,0.92fr)]">
+        <div className="grid gap-5 lg:grid-cols-[260px_minmax(0,1fr)] 2xl:grid-cols-[280px_minmax(0,1fr)_minmax(320px,0.9fr)]">
           <div className="space-y-5">
             <FormSection
               title="Builder Toolbox"

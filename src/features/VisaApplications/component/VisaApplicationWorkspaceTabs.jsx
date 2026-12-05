@@ -99,7 +99,7 @@ export function VisaApplicationWorkspaceTabs({ activeTab, application, onChange,
               type="button"
             >
               <span
-                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${isActive ? 'bg-white/12 text-slate-900' : 'bg-white text-slate-500'}`}
+                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${isActive ? 'bg-primary-100 text-primary-700' : 'bg-slate-100 text-slate-500'}`}
               >
                 <Icon size={16} />
               </span>

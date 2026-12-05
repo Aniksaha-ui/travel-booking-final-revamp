@@ -88,13 +88,13 @@ export function PageHeaderMeta({ icon: Icon, tone = 'primary', children, classNa
   return (
     <span
       className={clsx(
-        'inline-flex min-h-10 items-center gap-2 rounded-xl border bg-white/90 px-3 py-1.5 text-sm font-semibold shadow-sm',
+        'inline-flex min-h-10 max-w-full items-center gap-2 rounded-xl border bg-white/90 px-3 py-1.5 text-sm font-semibold shadow-sm',
         META_TONES[tone] ?? META_TONES.primary,
         className,
       )}
     >
       {Icon ? <Icon className="h-4 w-4 shrink-0" /> : null}
-      <span className="min-w-0">{children}</span>
+      <span className="min-w-0 truncate">{children}</span>
     </span>
   )
 }

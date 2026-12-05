@@ -16,18 +16,26 @@ function InfoTile({ icon: Icon, label, text }) {
 }
 
 function BrandLogo() {
-  const [failed, setFailed] = useState(false)
+  const [status, setStatus] = useState('loading')
+  const showImage = status === 'loaded'
 
   return (
-    <span className="inline-flex min-h-11 items-center rounded-xl bg-white px-3 py-2 shadow-sm ring-1 ring-slate-200/60">
-      {failed ? (
+    <span className="inline-flex min-h-11 items-center rounded-xl bg-white px-3.5 py-2 shadow-sm ring-1 ring-slate-200/60">
+      {!showImage ? (
         <span className="flex items-center gap-2 text-base font-bold tracking-tight text-slate-900">
           <Plane className="h-5 w-5 text-primary-600" />
           {BRAND.logoAlt}
         </span>
-      ) : (
-        <img src={BRAND.logoUrl} alt={BRAND.logoAlt} className="h-7 w-auto sm:h-8" onError={() => setFailed(true)} />
-      )}
+      ) : null}
+      {status !== 'failed' ? (
+        <img
+          src={BRAND.logoUrl}
+          alt={BRAND.logoAlt}
+          className={showImage ? 'h-7 w-auto sm:h-8' : 'sr-only'}
+          onLoad={() => setStatus('loaded')}
+          onError={() => setStatus('failed')}
+        />
+      ) : null}
     </span>
   )
 }

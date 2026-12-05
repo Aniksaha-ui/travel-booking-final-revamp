@@ -76,14 +76,14 @@ export function TicketStatusReportOverview({ isLoading, summary }) {
             Top: {isLoading ? 'Loading...' : summary.topStatusLabel}
           </span>
         }
-        bodyClassName="border-t border-slate-200 p-5"
+        bodyClassName="border-t border-slate-200 p-4 sm:p-5"
       >
         {isLoading ? (
           <div className="flex min-h-[320px] items-center justify-center text-sm font-semibold text-slate-500">
             Loading ticket status analysis...
           </div>
         ) : summary.chartRows.length ? (
-          <div className="grid items-center gap-6 lg:grid-cols-[320px_minmax(0,1fr)]">
+          <div className="grid items-center gap-6 lg:grid-cols-[minmax(240px,280px)_minmax(0,1fr)]">
             <div className="relative mx-auto h-[280px] w-full max-w-[280px]">
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart>

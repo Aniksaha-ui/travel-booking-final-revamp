@@ -16,7 +16,7 @@ export function VisaApplicationStatusLogsPanel({ statusLogs }) {
         </span>
       </header>
 
-      <div className="overflow-x-auto p-5">
+      <div className="hidden overflow-x-auto p-5 md:block">
         <table className="w-full min-w-[640px] border-collapse overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
           <thead>
             <tr className="bg-white text-left text-[11px] font-bold uppercase tracking-[0.08em] text-slate-500">
@@ -31,12 +31,12 @@ export function VisaApplicationStatusLogsPanel({ statusLogs }) {
               statusLogs.map((log) => (
                 <tr
                   key={log.id}
-                  className="border-t border-slate-200 text-sm text-slate-700 transition hover:bg-slate-50"
+                  className="border-t border-slate-200 text-sm text-slate-700 transition hover:bg-white/70"
                 >
                   <td className="px-4 py-4">{log.createdAtLabel}</td>
                   <td className="px-4 py-4">{log.changedByName}</td>
                   <td className="px-4 py-4">
-                    <span className="text-slate-500">{log.oldStatusLabel}</span> {' -> '}
+                    <span className="text-slate-500">{log.oldStatusLabel}</span> {' → '}
                     <span className="font-semibold text-slate-900">{log.newStatusLabel}</span>
                   </td>
                   <td className="px-4 py-4">{log.note}</td>
@@ -51,6 +51,29 @@ export function VisaApplicationStatusLogsPanel({ statusLogs }) {
             )}
           </tbody>
         </table>
+      </div>
+
+      <div className="space-y-3 p-4 md:hidden">
+        {statusLogs.length ? (
+          statusLogs.map((log) => (
+            <article key={log.id} className="rounded-xl border border-slate-200 bg-slate-50/60 p-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+                <span className="font-semibold text-slate-700">{log.changedByName}</span>
+                <span>{log.createdAtLabel}</span>
+              </div>
+              <p className="mt-2 text-sm text-slate-700">
+                <span className="text-slate-500">{log.oldStatusLabel}</span>
+                {' → '}
+                <span className="font-semibold text-slate-900">{log.newStatusLabel}</span>
+              </p>
+              {log.note ? <p className="mt-1.5 break-words text-xs leading-5 text-slate-600">{log.note}</p> : null}
+            </article>
+          ))
+        ) : (
+          <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-8 text-center text-sm text-slate-500">
+            {VISA_APPLICATIONS_EMPTY_STATE.noLogs}
+          </div>
+        )}
       </div>
     </section>
   )

@@ -48,11 +48,11 @@ export function PackageManagementOverview({ packages }) {
         ))}
       </MetricGrid>
 
-      <section className="mb-6 grid gap-4 xl:grid-cols-[minmax(0,1.5fr)_minmax(320px,0.9fr)]">
+      <section className="mb-6 grid gap-4 xl:grid-cols-[minmax(0,1.5fr)_minmax(0,0.9fr)]">
         <DashboardSection
           title="Service Coverage"
           icon={<BusFront size={16} className="text-primary-600" />}
-          bodyClassName="border-t border-slate-200 p-5"
+          bodyClassName="border-t border-slate-200 p-4 sm:p-5"
         >
           <div className="space-y-4">
             {metrics.serviceMix.map((item) => (
@@ -63,7 +63,7 @@ export function PackageManagementOverview({ packages }) {
                     {item.count} / {metrics.totalPackages}
                   </span>
                 </div>
-                <div className="h-2 rounded-full bg-white">
+                <div className="h-2 overflow-hidden rounded-full bg-slate-100">
                   <div className={`h-2 rounded-full ${item.accentClassName}`} style={{ width: `${item.ratio}%` }} />
                 </div>
               </div>

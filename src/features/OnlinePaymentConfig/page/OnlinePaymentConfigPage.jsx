@@ -108,7 +108,7 @@ export default function OnlinePaymentConfigPage() {
         renderRowActions={(configuration) => (
           <button
             type="button"
-            className="inline-flex h-8 items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50"
+            className="inline-flex h-8 items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2.5 text-xs font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-100 hover:text-slate-900"
             onClick={() => navigate(`${APP_ROUTES.onlinePaymentConfig}/update/${configuration.id}`)}
           >
             <Pencil size={13} />

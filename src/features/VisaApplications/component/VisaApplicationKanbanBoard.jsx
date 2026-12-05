@@ -262,8 +262,8 @@ export function VisaApplicationKanbanBoard({ application, isUpdatingStatus = fal
         </p>
       </div>
 
-      <div className="overflow-x-auto">
-        <div className="grid min-w-[1760px] gap-4 xl:grid-cols-7">
+      <div className="overflow-x-auto pb-1">
+        <div className="grid min-w-[1680px] grid-cols-7 gap-3.5">
           {boardColumns.map((column) => (
             <VisaWorkflowColumn
               key={column.key}

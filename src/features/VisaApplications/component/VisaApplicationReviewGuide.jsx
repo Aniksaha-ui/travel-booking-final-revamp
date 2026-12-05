@@ -79,7 +79,7 @@ export function VisaApplicationReviewGuide({ application, onOpenDocuments, onOpe
           <button
             type="button"
             onClick={onOpenDocuments}
-            className="mt-4 inline-flex h-10 items-center gap-2 rounded-lg bg-primary-600 px-4 text-sm font-bold text-white hover:bg-blue-400"
+            className="mt-4 inline-flex h-10 items-center gap-2 rounded-lg bg-primary-600 px-4 text-sm font-bold text-white shadow-sm transition-colors hover:bg-primary-700"
           >
             <FolderOpen size={16} />
             Review documents

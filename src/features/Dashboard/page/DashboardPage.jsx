@@ -121,11 +121,11 @@ function TripSalesChart({ tripSales }) {
   const total = tripSales.totalAmountLabel ?? 'BDT 0'
 
   return (
-    <div className="grid min-h-[310px] grid-cols-1 items-center gap-5 p-4 sm:p-5 lg:grid-cols-[280px_1fr]">
-      <div className="relative mx-auto h-[220px] w-full max-w-[280px] sm:h-[240px]">
+    <div className="grid min-h-[300px] grid-cols-1 items-center gap-5 p-4 sm:p-5 lg:grid-cols-[240px_minmax(0,1fr)] xl:grid-cols-1 2xl:grid-cols-[260px_minmax(0,1fr)]">
+      <div className="relative mx-auto h-[220px] w-full max-w-[260px] sm:h-[240px]">
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>
-            <Pie data={items} dataKey="value" innerRadius={70} outerRadius={105} paddingAngle={2} stroke="none">
+            <Pie data={items} dataKey="value" innerRadius={68} outerRadius={100} paddingAngle={2} stroke="none">
               {items.map((entry, index) => (
                 <Cell key={entry.id} fill={CHART_SERIES[index % CHART_SERIES.length]} />
               ))}
@@ -133,13 +133,13 @@ function TripSalesChart({ tripSales }) {
             <Tooltip content={<ChartTooltip formatter={(value) => formatBdt(value)} />} />
           </PieChart>
         </ResponsiveContainer>
-        <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-          <span className="text-xs font-medium text-slate-500">{tripSales.monthLabel}</span>
-          <strong className="mt-1 text-lg font-bold text-slate-900">{total}</strong>
+        <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-6 text-center">
+          <span className="max-w-full truncate text-xs font-medium text-slate-500">{tripSales.monthLabel}</span>
+          <strong className="mt-1 max-w-full truncate text-base font-bold text-slate-900 sm:text-lg">{total}</strong>
         </div>
       </div>
 
-      <div className="space-y-2">
+      <div className="min-w-0 space-y-2">
         {tripSales.items?.length ? (
           tripSales.items.map((item, index) => (
             <div key={item.id} className="flex items-center gap-3 rounded-lg border border-slate-100 bg-slate-50 p-3">
@@ -151,7 +151,7 @@ function TripSalesChart({ tripSales }) {
                 <p className="truncate text-sm font-semibold text-slate-900">{item.tripName}</p>
                 <p className="mt-0.5 text-xs text-slate-500">{item.shareLabel}</p>
               </div>
-              <strong className="text-sm font-semibold tabular-nums text-slate-900">
+              <strong className="shrink-0 text-sm font-semibold tabular-nums text-slate-900">
                 {item.totalTransactionLabel}
               </strong>
             </div>
@@ -175,9 +175,17 @@ function PackageMarginChart({ packageProfitMargin }) {
     <div className="p-4 sm:p-5">
       <div className="h-[260px]">
         <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={items} layout="vertical" margin={{ top: 8, right: 16, left: 12, bottom: 0 }}>
+          <BarChart data={items} layout="vertical" margin={{ top: 8, right: 16, left: 4, bottom: 0 }}>
             <XAxis type="number" hide domain={[0, 100]} />
-            <YAxis type="category" dataKey="label" width={150} axisLine={false} tickLine={false} tick={chartAxisTick} />
+            <YAxis
+              type="category"
+              dataKey="label"
+              width={116}
+              axisLine={false}
+              tickLine={false}
+              tick={chartAxisTick}
+              tickFormatter={(value) => (String(value).length > 15 ? `${String(value).slice(0, 14)}…` : value)}
+            />
             <Tooltip
               cursor={chartCursor}
               content={<ChartTooltip formatter={(value) => `${Number(value).toFixed(2)}%`} />}
@@ -259,11 +267,11 @@ function BookingPulse({ isMonthBookingsLoading, onMonthBookingsClick, totals, pa
   )
 }
 
-function HeadlineStat({ label, value }) {
+function HeadlineStat({ label, value, className = '' }) {
   return (
-    <div className="min-w-0 rounded-xl border border-primary-100 bg-white/90 px-4 py-3 shadow-sm">
+    <div className={`min-w-0 rounded-xl border border-primary-100 bg-white/90 px-4 py-3 shadow-sm ${className}`}>
       <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">{label}</p>
-      <strong className="mt-1 block truncate text-sm font-bold text-slate-900">{value}</strong>
+      <strong className="mt-1 block truncate text-sm font-bold tabular-nums text-slate-900">{value}</strong>
     </div>
   )
 }
@@ -334,10 +342,14 @@ export default function Dashboard() {
   return (
     <PageContainer>
       <PageHeader icon={LayoutDashboard} eyebrow="Overview" title={copy.pageTitle} description={copy.pageSubtitle}>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 xl:max-w-3xl">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:max-w-3xl">
           <HeadlineStat label="Monthly payments" value={totals.monthlyPayments ?? 'BDT 0'} />
           <HeadlineStat label="Capture rate" value={`${paymentCaptureRate}%`} />
-          <HeadlineStat label="Trip sales" value={totals.currentMonthTripSales ?? 'BDT 0'} />
+          <HeadlineStat
+            label="Trip sales"
+            value={totals.currentMonthTripSales ?? 'BDT 0'}
+            className="col-span-2 sm:col-span-1"
+          />
         </div>
       </PageHeader>
 

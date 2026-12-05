@@ -5,11 +5,13 @@ import { TICKET_VIEW_OPTIONS } from '../constants/tickets.constants'
 
 export function TicketWorkspaceToolbar({ activeView, boardCount, pendingCount, search, setActiveView, setSearch }) {
   const [searchInput, setSearchInput] = useState(search)
+  const [syncedSearch, setSyncedSearch] = useState(search)
   const debouncedSearch = useDebouncedValue(searchInput)
 
-  useEffect(() => {
+  if (syncedSearch !== search) {
+    setSyncedSearch(search)
     setSearchInput(search)
-  }, [search])
+  }
 
   useEffect(() => {
     if (debouncedSearch !== search) {
@@ -18,18 +20,18 @@ export function TicketWorkspaceToolbar({ activeView, boardCount, pendingCount, s
   }, [debouncedSearch, search, setSearch])
 
   return (
-    <section className="mb-5 rounded-lg border border-slate-200 bg-white p-4">
+    <section className="mb-5 rounded-xl border border-slate-200 bg-white p-3.5 shadow-sm sm:p-4">
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-wrap items-center gap-3">
-          <div className="inline-flex rounded-lg border border-slate-200 bg-white p-1">
+          <div className="inline-flex w-full rounded-lg border border-slate-200 bg-slate-50 p-1 sm:w-auto">
             {TICKET_VIEW_OPTIONS.map((option) => (
               <button
                 key={option.key}
                 type="button"
-                className={`inline-flex h-9 items-center rounded-md px-4 text-sm font-semibold transition ${
+                className={`inline-flex h-9 flex-1 items-center justify-center rounded-md px-3.5 text-sm font-semibold transition sm:flex-none ${
                   activeView === option.key
                     ? 'bg-primary-600 text-white shadow-sm'
-                    : 'text-slate-500 hover:bg-slate-50 hover:text-slate-900'
+                    : 'text-slate-600 hover:bg-white hover:text-slate-900'
                 }`}
                 onClick={() => setActiveView(option.key)}
               >

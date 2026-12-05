@@ -52,7 +52,7 @@ export function TransactionsOverview({ isLoading, metrics, pagination }) {
         ))}
       </MetricGrid>
 
-      <section className="mb-6 grid gap-4 xl:grid-cols-[minmax(0,1.6fr)_minmax(320px,0.9fr)]">
+      <section className="mb-6 grid gap-4 xl:grid-cols-[minmax(0,1.55fr)_minmax(0,0.95fr)]">
         <DashboardSection
           title="Payment Method Mix"
           icon={<CreditCard size={16} className="text-primary-600" />}
@@ -61,7 +61,7 @@ export function TransactionsOverview({ isLoading, metrics, pagination }) {
               Top Method: {isLoading ? 'Loading...' : metrics.topPaymentMethodLabel}
             </span>
           }
-          bodyClassName="border-t border-slate-200 p-5"
+          bodyClassName="border-t border-slate-200 p-4 sm:p-5"
         >
           {isLoading ? (
             renderEmptyState('Loading transaction payment mix...')
@@ -69,8 +69,8 @@ export function TransactionsOverview({ isLoading, metrics, pagination }) {
             <div className="grid gap-4">
               {metrics.paymentMethodBreakdown.map((item) => (
                 <article key={item.key} className="rounded-lg border border-slate-200 bg-white p-4">
-                  <div className="mb-3 flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-3">
+                  <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-2.5">
                       <span
                         className={`rounded-full border px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.08em] ${item.toneClassName}`}
                       >
@@ -78,9 +78,9 @@ export function TransactionsOverview({ isLoading, metrics, pagination }) {
                       </span>
                       <span className="text-xs font-medium text-slate-500">{item.countLabel} transactions</span>
                     </div>
-                    <span className="text-sm font-bold text-slate-700">{item.amountLabel}</span>
+                    <span className="text-sm font-bold tabular-nums text-slate-700">{item.amountLabel}</span>
                   </div>
-                  <div className="h-2 rounded-full bg-white">
+                  <div className="h-2 overflow-hidden rounded-full bg-slate-100">
                     <div
                       className="h-2 rounded-full bg-gradient-to-r from-primary-600 via-cyan-500 to-emerald-500"
                       style={{ width: item.width }}
@@ -127,7 +127,7 @@ export function TransactionsOverview({ isLoading, metrics, pagination }) {
                     metrics.settlementBreakdown.map((item) => (
                       <div
                         key={item.key}
-                        className="flex items-center justify-between gap-3 rounded-lg bg-white px-3 py-2.5"
+                        className="flex items-center justify-between gap-3 rounded-lg bg-slate-50 px-3 py-2.5"
                       >
                         <span
                           className={`inline-flex rounded-full border px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.08em] ${item.toneClassName}`}

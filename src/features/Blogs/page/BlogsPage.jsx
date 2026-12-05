@@ -105,7 +105,7 @@ export default function BlogsPage() {
           <div className="flex justify-end gap-2">
             <button
               type="button"
-              className="inline-flex h-8 items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50"
+              className="inline-flex h-8 items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2.5 text-xs font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-100 hover:text-slate-900"
               onClick={() => navigate(`/admin/blog/update/${blog.id}`)}
             >
               <Pencil size={13} />
@@ -113,7 +113,7 @@ export default function BlogsPage() {
             </button>
             <button
               type="button"
-              className="inline-flex h-8 items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-2.5 text-xs font-semibold text-rose-600 transition hover:bg-rose-50 disabled:cursor-not-allowed disabled:opacity-70"
+              className="inline-flex h-8 items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-2.5 text-xs font-semibold text-rose-600 transition hover:border-rose-300 hover:bg-rose-100 hover:text-rose-700 disabled:cursor-not-allowed disabled:opacity-70"
               disabled={activeDeleteId === blog.id}
               onClick={() => handleDelete(blog)}
             >

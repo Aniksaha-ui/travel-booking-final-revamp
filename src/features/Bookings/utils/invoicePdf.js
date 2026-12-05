@@ -118,38 +118,62 @@ export const sanitizeElementColorsForPdf = (rootElement) => {
   }
 }
 
-/** Renders `element` to a multi-page A4 PDF and saves it as `fileName`. */
+const A4_CAPTURE_WIDTH_PX = 794
+const A4_PAGE_MARGIN_MM = 10
+
+/** Renders `element` to a single-page A4 PDF and saves it as `fileName`. */
 export const exportElementToPdf = async (element, fileName) => {
-  const restoreExportStyles = sanitizeElementColorsForPdf(element)
+  const exportHost = document.createElement('div')
+  exportHost.style.position = 'fixed'
+  exportHost.style.left = '-10000px'
+  exportHost.style.top = '0'
+  exportHost.style.width = `${A4_CAPTURE_WIDTH_PX}px`
+  exportHost.style.backgroundColor = '#ffffff'
+  exportHost.style.zIndex = '-1'
+  exportHost.style.pointerEvents = 'none'
+
+  const clone = element.cloneNode(true)
+  clone.classList.add('invoice-pdf-export')
+  clone.style.width = `${A4_CAPTURE_WIDTH_PX}px`
+  clone.style.maxWidth = 'none'
+  clone.style.margin = '0'
+  clone.style.boxShadow = 'none'
+  clone.style.borderRadius = '0'
+
+  exportHost.appendChild(clone)
+  document.body.appendChild(exportHost)
+
+  let restoreExportStyles = () => {}
 
   try {
+    await new Promise((resolve) => window.requestAnimationFrame(resolve))
+    restoreExportStyles = sanitizeElementColorsForPdf(clone)
+
     const [{ default: html2canvas }, { default: jsPDF }] = await Promise.all([import('html2canvas'), import('jspdf')])
-    const canvas = await html2canvas(element, {
+    const canvas = await html2canvas(clone, {
       backgroundColor: '#ffffff',
       scale: 2,
       useCORS: true,
-      windowWidth: element.scrollWidth,
+      width: A4_CAPTURE_WIDTH_PX,
+      windowWidth: 1024,
     })
+
     const imageData = canvas.toDataURL('image/png')
     const pdf = new jsPDF('p', 'mm', 'a4')
     const pageWidth = pdf.internal.pageSize.getWidth()
     const pageHeight = pdf.internal.pageSize.getHeight()
-    const imageHeight = (canvas.height * pageWidth) / canvas.width
-    let heightLeft = imageHeight
-    let position = 0
+    const usableWidth = pageWidth - A4_PAGE_MARGIN_MM * 2
+    const usableHeight = pageHeight - A4_PAGE_MARGIN_MM * 2
+    const fitScale = Math.min(usableWidth / canvas.width, usableHeight / canvas.height)
+    const renderWidth = canvas.width * fitScale
+    const renderHeight = canvas.height * fitScale
+    const offsetX = (pageWidth - renderWidth) / 2
+    const offsetY = A4_PAGE_MARGIN_MM
 
-    pdf.addImage(imageData, 'PNG', 0, position, pageWidth, imageHeight)
-    heightLeft -= pageHeight
-
-    while (heightLeft > 0) {
-      position -= pageHeight
-      pdf.addPage()
-      pdf.addImage(imageData, 'PNG', 0, position, pageWidth, imageHeight)
-      heightLeft -= pageHeight
-    }
-
+    pdf.addImage(imageData, 'PNG', offsetX, offsetY, renderWidth, renderHeight, undefined, 'FAST')
     pdf.save(fileName)
   } finally {
     restoreExportStyles()
+    exportHost.remove()
   }
 }

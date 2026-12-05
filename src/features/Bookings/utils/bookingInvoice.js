@@ -218,11 +218,10 @@ export const buildTypeSections = (booking, invoice, typeKey) => {
             ['Departure', invoice.departureTimeLabel],
             ['Arrival', invoice.arrivalTimeLabel],
             ['Booked Seats', invoice.seatNumbersLabel],
-            ['Passenger Count', seatCount ? `${seatCount}` : EMPTY_VALUE],
+            ['Passengers', seatCount ? `${seatCount}` : EMPTY_VALUE],
             ['Price per Seat', unitPriceLabel],
-            ['Total Amount', invoice.totalPaymentAmountLabel],
           ]),
-          title: 'Trip Itinerary',
+          title: 'Trip details',
         },
       ]
     case 'package':
@@ -234,11 +233,10 @@ export const buildTypeSections = (booking, invoice, typeKey) => {
             ['Departure', invoice.departureTimeLabel],
             ['Arrival', invoice.arrivalTimeLabel],
             ['Booked Seats', invoice.seatNumbersLabel],
-            ['Passenger Count', seatCount ? `${seatCount}` : EMPTY_VALUE],
+            ['Passengers', seatCount ? `${seatCount}` : EMPTY_VALUE],
             ['Price per Seat', unitPriceLabel],
-            ['Total Amount', invoice.totalPaymentAmountLabel],
           ]),
-          title: 'Package Coverage',
+          title: 'Package details',
         },
       ]
     case 'hotel':
@@ -249,9 +247,8 @@ export const buildTypeSections = (booking, invoice, typeKey) => {
             ['Destination', invoice.hotelAddressLabel],
             ['Booking Type', invoice.bookingTypeLabel],
             ['Stay Charge', unitPriceLabel],
-            ['Total Amount', invoice.totalPaymentAmountLabel],
           ]),
-          title: 'Stay Summary',
+          title: 'Stay details',
         },
       ]
     case 'visa':
@@ -262,22 +259,13 @@ export const buildTypeSections = (booking, invoice, typeKey) => {
             ['Country', invoice.countryName],
             ['Visa Type', invoice.visaTypeLabel],
             ['Application No', invoice.applicationNoLabel],
+            ['Passport No', invoice.passportNoLabel],
             ['Processing Time', invoice.processingDaysLabel],
             ['Travel Date', invoice.travelDateLabel],
             ['Travel Purpose', invoice.travelPurpose],
             ['Fee Snapshot', invoice.feeSnapshotLabel],
-            ['Total Amount', invoice.totalPaymentAmountLabel],
           ]),
-          title: 'Visa Case Summary',
-        },
-        {
-          items: buildItems([
-            ['Applicant', invoice.userName],
-            ['Email', invoice.userEmail],
-            ['Phone', invoice.userPhone],
-            ['Passport No', invoice.passportNoLabel],
-          ]),
-          title: 'Applicant Profile',
+          title: 'Visa details',
         },
       ]
     default:
@@ -285,11 +273,10 @@ export const buildTypeSections = (booking, invoice, typeKey) => {
         {
           items: buildItems([
             ['Booking Type', invoice.bookingTypeLabel],
-            ['Reference', invoice.transactionReference],
-            ['Payment Method', invoice.paymentMethodLabel],
-            ['Total Amount', invoice.totalPaymentAmountLabel],
+            ['Booking ID', invoice.bookingIdLabel],
+            ['Status', invoice.bookingStatusLabel],
           ]),
-          title: 'Booking Summary',
+          title: 'Booking details',
         },
       ]
   }
@@ -457,19 +444,11 @@ export const buildCsvRows = ({ asideDetails, invoice, ledgerMeta, lineItem, over
   rows.push(['Overview', 'Title', overview.title])
   rows.push(['Overview', 'Subtitle', overview.subtitle || EMPTY_VALUE])
 
-  overview.highlights.forEach((item) => {
-    rows.push(['Overview', item.label, item.value])
-  })
-
-  rows.push(['Charge Breakdown', 'Description', lineItem.description])
-  rows.push(['Charge Breakdown', 'Booking Type', lineItem.typeLabel])
-  rows.push(['Charge Breakdown', 'Quantity', lineItem.quantityLabel])
-  rows.push(['Charge Breakdown', 'Unit Price', lineItem.unitPriceLabel])
-  rows.push(['Charge Breakdown', 'Total', lineItem.totalLabel])
-
-  if (lineItem.noteLines.length) {
-    rows.push(['Charge Breakdown', 'Notes', lineItem.noteLines.join(' | ')])
-  }
+  overview.highlights
+    .filter((item) => item.label !== 'Total')
+    .forEach((item) => {
+      rows.push(['Overview', item.label, item.value])
+    })
 
   sections.forEach((section) => {
     section.items.forEach((item) => {
@@ -481,14 +460,25 @@ export const buildCsvRows = ({ asideDetails, invoice, ledgerMeta, lineItem, over
     rows.push(['Invoice Details', item.label, item.value])
   })
 
-  rows.push(['Payment Ledger', 'Reference', invoice.transactionReference])
-  rows.push(['Payment Ledger', ledgerMeta.label, ledgerMeta.value])
-  rows.push(['Payment Ledger', 'Payment Method', invoice.paymentMethodLabel])
-  rows.push(['Payment Ledger', 'Amount', invoice.totalPaymentAmountLabel])
+  rows.push(['Payment Details', 'Reference', invoice.transactionReference])
+  rows.push(['Payment Details', ledgerMeta.label, ledgerMeta.value])
+  rows.push(['Payment Details', 'Payment Method', invoice.paymentMethodLabel])
 
   paymentChannels.forEach((item) => {
     rows.push(['Payment Channels', item.label, item.value])
   })
+
+  rows.push(['Charge Breakdown', 'Description', lineItem.description])
+  rows.push(['Charge Breakdown', 'Booking Type', lineItem.typeLabel])
+  rows.push(['Charge Breakdown', 'Quantity', lineItem.quantityLabel])
+  rows.push(['Charge Breakdown', 'Unit Price', lineItem.unitPriceLabel])
+  rows.push(['Charge Breakdown', 'Subtotal', invoice.totalPaymentAmountLabel])
+  rows.push(['Charge Breakdown', 'Tax', ZERO_CURRENCY])
+  rows.push(['Charge Breakdown', 'Total', lineItem.totalLabel])
+
+  if (lineItem.noteLines.length) {
+    rows.push(['Charge Breakdown', 'Notes', lineItem.noteLines.join(' | ')])
+  }
 
   return rows
 }

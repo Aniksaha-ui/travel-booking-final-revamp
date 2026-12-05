@@ -53,25 +53,25 @@ export function BookingsOverview({ isLoading, summary }) {
             Top Type: {isLoading ? 'Loading...' : summary.topTypeLabel}
           </span>
         }
-        bodyClassName="border-t border-slate-200 p-5"
+        bodyClassName="border-t border-slate-200 p-4 sm:p-5"
       >
         {isLoading ? (
           <div className="flex min-h-[240px] items-center justify-center text-sm font-semibold text-slate-500">
             Loading booking overview...
           </div>
         ) : summary.totalBookings ? (
-          <div className="grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(280px,0.8fr)]">
-            <div className="space-y-4">
+          <div className="grid gap-5 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
+            <div className="space-y-3.5">
               {summary.typeBreakdown.map((item) => (
                 <article key={item.key} className="rounded-lg border border-slate-200 bg-white p-4">
                   <div className="mb-3 flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-3">
-                      <span className="h-3 w-3 rounded-full" style={{ backgroundColor: item.color }} />
-                      <span className="text-sm font-semibold text-slate-900">{item.label}</span>
+                    <div className="flex min-w-0 items-center gap-3">
+                      <span className="h-3 w-3 shrink-0 rounded-full" style={{ backgroundColor: item.color }} />
+                      <span className="truncate text-sm font-semibold text-slate-900">{item.label}</span>
                     </div>
-                    <span className="text-sm font-bold text-slate-700">{item.totalLabel}</span>
+                    <span className="shrink-0 text-sm font-bold tabular-nums text-slate-700">{item.totalLabel}</span>
                   </div>
-                  <div className="h-2 rounded-full bg-white">
+                  <div className="h-2 overflow-hidden rounded-full bg-slate-100">
                     <div className="h-2 rounded-full" style={{ backgroundColor: item.color, width: item.width }} />
                   </div>
                 </article>

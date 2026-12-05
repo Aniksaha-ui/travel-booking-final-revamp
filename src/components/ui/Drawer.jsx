@@ -105,7 +105,7 @@ export function Drawer({
         </div>
 
         {footer ? (
-          <div className="drawer-footer flex flex-wrap items-center justify-end gap-2 border-t border-slate-100 bg-slate-50/80 px-4 py-3 sm:px-6">
+          <div className="drawer-footer flex flex-wrap items-center justify-end gap-2 border-t border-slate-100 bg-slate-50/80 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-6">
             {footer}
           </div>
         ) : null}

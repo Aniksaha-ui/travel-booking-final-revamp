@@ -28,7 +28,7 @@ export function MobileBottomNavigation({ hidden = false, onOpenMenu, activeRoute
 
   return createPortal(
     <nav
-      className="pointer-events-none fixed inset-x-0 bottom-0 z-[80] px-3 pb-[max(0.65rem,env(safe-area-inset-bottom))] md:hidden"
+      className="pointer-events-none fixed inset-x-0 bottom-0 z-[80] px-3 pb-[max(0.65rem,env(safe-area-inset-bottom))] md:hidden print:hidden"
       aria-label="Mobile navigation"
     >
       <div className="pointer-events-auto mx-auto flex max-w-md gap-1 rounded-[1.35rem] border border-slate-200/90 bg-white/95 p-1.5 shadow-[0_12px_32px_rgba(15,23,42,0.16)] backdrop-blur-md">

@@ -264,7 +264,7 @@ export default function AdminDataTable({
             {filters}
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 lg:justify-end">
+          <div className="flex flex-wrap items-center justify-end gap-2">
             {actions}
             <div className="routes-columns" ref={columnsMenuRef}>
               <AdminTableButton onClick={() => setColumnsOpen((open) => !open)} aria-expanded={columnsOpen}>

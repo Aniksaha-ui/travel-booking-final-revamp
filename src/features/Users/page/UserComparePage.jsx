@@ -595,7 +595,7 @@ export default function UserComparePage() {
                       {share.toFixed(1)}%
                     </span>
                   </div>
-                  <div className="h-2 overflow-hidden rounded-full bg-white">
+                  <div className="h-2 overflow-hidden rounded-full bg-slate-100">
                     <div
                       className="h-full rounded-full"
                       style={{
