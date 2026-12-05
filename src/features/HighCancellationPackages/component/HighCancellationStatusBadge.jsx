@@ -1,7 +1,7 @@
 const toneClassNames = {
-  danger: 'border-rose-500/25 bg-rose-500/10 text-rose-200',
-  success: 'border-emerald-500/25 bg-emerald-500/10 text-emerald-200',
-  warning: 'border-amber-500/25 bg-amber-500/10 text-amber-100',
+  danger: 'border-rose-200 bg-rose-50 text-rose-600',
+  success: 'border-emerald-200 bg-emerald-50 text-emerald-600',
+  warning: 'border-amber-200 bg-amber-50 text-amber-700',
 }
 
 export function HighCancellationStatusBadge({ label, severity }) {

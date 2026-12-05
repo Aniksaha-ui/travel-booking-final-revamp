@@ -20,9 +20,7 @@ const toNumber = (value) => {
 const formatCompactCount = (value) => compactCountFormatter.format(toNumber(value))
 
 const buildCustomerInitials = (name) => {
-  const parts = normalizeText(name, 'Customer')
-    .split(/\s+/)
-    .filter(Boolean)
+  const parts = normalizeText(name, 'Customer').split(/\s+/).filter(Boolean)
 
   if (!parts.length) {
     return 'CU'
@@ -83,7 +81,9 @@ export const buildTopActiveCustomersSummary = (rows = []) => {
 
   return {
     chartItems,
-    topCustomerLabel: topCustomer ? `${topCustomer.customerName} - ${topCustomer.activityScoreLabel}` : 'No customer data',
+    topCustomerLabel: topCustomer
+      ? `${topCustomer.customerName} - ${topCustomer.activityScoreLabel}`
+      : 'No customer data',
     totalActivityLabel: formatCompactCount(totalActivity),
     totalBookingsLabel: formatCompactCount(totalBookings),
     totalCustomersLabel: formatCompactCount(totalCustomers),

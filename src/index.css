@@ -1,16 +1,517 @@
-@config "../tailwind.config.js";
-@import "tailwindcss";
+@import 'tailwindcss';
 
-html,
-body,
-#root {
-  min-height: 100%;
+/*
+ * Design system — ported from Life Dashboard.
+ * Tokens, base element language, and shared layout primitives. Feature-specific
+ * BEM blocks live in App.css and consume the same tokens.
+ */
+
+@theme {
+  --color-primary-50: #f0f4fa;
+  --color-primary-100: #dde6f4;
+  --color-primary-200: #c1d2eb;
+  --color-primary-300: #99b5df;
+  --color-primary-400: #6c93ce;
+  --color-primary-500: #4a75ba;
+  --color-primary-600: #295cab;
+  --color-primary-700: #264f8f;
+  --color-primary-800: #234475;
+  --color-primary-900: #223a60;
+  --color-primary-950: #17253d;
+  --color-primary: var(--color-primary-600);
+
+  --color-slate-50: #f8fafc;
+  --color-slate-100: #f1f5f9;
+  --color-slate-200: #e2e8f0;
+  --color-slate-300: #cbd5e1;
+  --color-slate-400: #94a3b8;
+  --color-slate-500: #64748b;
+  --color-slate-600: #475569;
+  --color-slate-700: #334155;
+  --color-slate-800: #1e293b;
+  --color-slate-900: #0f172a;
+  --color-slate-950: #020617;
+
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --shadow-stripe: 0 2px 5px -1px rgba(50, 50, 93, 0.25), 0 1px 3px -1px rgba(0, 0, 0, 0.3);
+  --shadow-stripe-hover: 0 6px 12px -2px rgba(50, 50, 93, 0.25), 0 3px 7px -3px rgba(0, 0, 0, 0.3);
+
+  --animate-fade-in: fade-in 200ms ease-out;
+  --animate-zoom-in: zoom-in 200ms ease-out;
+  --animate-slide-in-right: slide-in-right 300ms ease-out;
+  --animate-slide-in-top: slide-in-top 200ms ease-out;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes zoom-in {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+  }
+
+  @keyframes slide-in-right {
+    from {
+      transform: translateX(100%);
+    }
+  }
+
+  @keyframes slide-in-top {
+    from {
+      opacity: 0;
+      transform: translateY(-0.25rem);
+    }
+  }
 }
 
-body {
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scrollbar-width: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar,
+  *::-webkit-scrollbar {
+    display: none;
+  }
+
+  * {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    @apply bg-white font-sans text-slate-800 antialiased;
+    margin: 0;
+    min-width: 320px;
+  }
+
+  button:not(:disabled),
+  [type='button']:not(:disabled),
+  [type='submit']:not(:disabled),
+  [type='reset']:not(:disabled),
+  [role='button']:not([aria-disabled='true']) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [type='button']:disabled,
+  [type='submit']:disabled,
+  [type='reset']:disabled,
+  [aria-disabled='true'] {
+    cursor: not-allowed;
+  }
+
+  /* Shared form language: every form keeps its own layout while fields gain
+     the same calm surface, responsive feedback, and accessible focus. */
+  form :is(input:not([type='checkbox']):not([type='radio']):not([type='file']), select, textarea) {
+    background-color: #fff;
+    border-radius: 0.5rem;
+    box-shadow: inset 0 1px 1px rgb(15 23 42 / 0.02);
+    transition:
+      border-color 160ms ease,
+      box-shadow 160ms ease,
+      background-color 160ms ease;
+  }
+
+  form :is(input:not([type='checkbox']):not([type='radio']):not([type='file']), select, textarea):hover {
+    border-color: var(--color-slate-400);
+  }
+
+  form :is(input:not([type='checkbox']):not([type='radio']):not([type='file']), select, textarea):focus {
+    background-color: #fff;
+    box-shadow:
+      0 0 0 4px rgb(41 92 171 / 0.12),
+      inset 0 1px 1px rgb(15 23 42 / 0.02);
+  }
+
+  form :is(input, textarea)::placeholder {
+    color: var(--color-slate-400);
+  }
+
+  form :is(input, select, textarea):disabled {
+    cursor: not-allowed;
+    background: var(--color-slate-100);
+    color: var(--color-slate-400);
+  }
+
+  input[type='checkbox'],
+  input[type='radio'] {
+    accent-color: var(--color-primary-600);
+  }
+
+  form input[type='file'] {
+    border-color: var(--color-slate-300);
+    background: var(--color-slate-50);
+    color: var(--color-slate-600);
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-primary-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-primary-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 disabled:opacity-60;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm transition-colors hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 disabled:opacity-60;
+  }
+
+  .card {
+    @apply rounded-xl border border-slate-200 bg-white shadow-sm;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Outlined fields: the label sits on the border and matches 40px buttons.
+ * ------------------------------------------------------------------------ */
+.outlined-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: 2.5rem;
+  min-inline-size: 0;
   margin: 0;
-  background: #100d0e;
-  font-family:
-    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-    sans-serif;
+  padding: 0 0.75rem;
+}
+
+.outlined-field:has(textarea) {
+  height: auto;
+  align-items: stretch;
+  padding: 0.5rem 0.75rem;
+}
+
+.outlined-field > .outlined-field__label {
+  position: absolute;
+  top: 0;
+  left: 0.5rem;
+  z-index: 1;
+  width: max-content;
+  max-width: calc(100% - 1rem);
+  margin: 0;
+  padding: 0 0.25rem;
+  transform: translateY(-50%);
+  background-color: #fff;
+  line-height: 1;
+}
+
+.outlined-field :is(input, select, textarea) {
+  min-width: 0;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+.outlined-field :is(input, select):not([type='file']) {
+  height: 1.5rem !important;
+  padding: 0 !important;
+}
+
+.outlined-field:has(input[type='file']) {
+  height: auto;
+  min-height: 2.5rem;
+  align-items: center;
+  padding-top: 0.7rem;
+  padding-bottom: 0.45rem;
+}
+
+.outlined-field input[type='file'] {
+  height: auto !important;
+  padding: 0 !important;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--color-slate-700);
+}
+
+.outlined-field.is-invalid {
+  border-color: #f43f5e;
+}
+
+.search-field input::-webkit-search-decoration,
+.search-field input::-webkit-search-cancel-button,
+.search-field input::-webkit-search-results-button,
+.search-field input::-webkit-search-results-decoration {
+  display: none;
+}
+
+@media (max-width: 639px) {
+  .search-field {
+    width: 100%;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Page header: soft primary gradient hero used by every management page.
+ * ------------------------------------------------------------------------ */
+.app-page-header {
+  border: 1px solid var(--color-primary-100);
+  border-radius: 1rem;
+  background: linear-gradient(135deg, var(--color-primary-50), #fff 62%);
+  padding: 1rem;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.04);
+}
+
+.app-page-header h1 {
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+
+@media (min-width: 640px) {
+  .app-page-header {
+    padding: 1.5rem;
+  }
+
+  .app-page-header h1 {
+    font-size: 1.6rem;
+  }
+}
+
+@media (max-width: 639px) {
+  .app-page-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .app-page-actions > :only-child {
+    grid-column: 1 / -1;
+  }
+
+  .app-page-actions > * {
+    min-width: 0;
+    justify-content: center;
+  }
+}
+
+/* Metric cards swipe horizontally on phones and form grids on larger screens. */
+@media (max-width: 767px) {
+  .overview-scroll {
+    display: flex !important;
+    gap: 0.75rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    margin-inline: -1rem;
+    padding-inline: 1rem;
+    padding-bottom: 0.25rem;
+    scroll-padding-inline: 1rem;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .overview-scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  .overview-scroll > * {
+    min-width: 13rem;
+    flex: 0 0 13rem;
+    scroll-snap-align: start;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Small-screen application shell
+ * ------------------------------------------------------------------------ */
+@media (max-width: 767px) {
+  body {
+    overscroll-behavior-y: none;
+  }
+
+  #root {
+    min-height: 100dvh;
+    overflow-x: clip;
+  }
+
+  /* iOS zooms a focused field under 16px. */
+  :is(input, select, textarea):not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']):not(
+      [type='button']
+    ):not([type='submit']):not([type='reset']):not([type='hidden']) {
+    font-size: 16px !important;
+  }
+}
+
+/* Compact density for laptop widths, matching Life Dashboard. */
+@media (max-width: 1200px) {
+  .sidebar-container:not(.is-collapsed) {
+    width: 14.5rem !important;
+  }
+
+  .sidebar-container:not(.is-collapsed) + .app-content {
+    padding-left: 14.5rem !important;
+  }
+
+  .metric-card-container .metric-card-value {
+    font-size: 1.125rem !important;
+  }
+}
+
+@media (max-width: 767px) {
+  body .sidebar-container:not(.is-collapsed) + .app-content,
+  body .sidebar-container + .app-content {
+    padding-left: 0 !important;
+  }
+
+  body .sidebar-container:not(.is-collapsed) {
+    width: min(18rem, 86vw) !important;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Material circular spinner (Loader component)
+ * ------------------------------------------------------------------------ */
+.spinner-container-rotator {
+  animation: rotator-animation 1.4s linear infinite;
+}
+
+@keyframes rotator-animation {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(270deg);
+  }
+}
+
+.spinner-path {
+  stroke-dasharray: 187;
+  stroke-dashoffset: 0;
+  transform-origin: center;
+  stroke: var(--color-primary-600);
+  animation: dash-animation 1.4s ease-in-out infinite;
+}
+
+@keyframes dash-animation {
+  0% {
+    stroke-dashoffset: 187;
+  }
+
+  50% {
+    stroke-dashoffset: 46.75;
+    transform: rotate(135deg);
+  }
+
+  100% {
+    stroke-dashoffset: 187;
+    transform: rotate(450deg);
+  }
+}
+
+/* Rich-text content rendered from the CMS (blogs, visa requirements). */
+.rich-text-content {
+  overflow-wrap: anywhere;
+  color: var(--color-slate-700);
+  line-height: 1.75;
+}
+
+.rich-text-content > * + * {
+  margin-top: 0.75rem;
+}
+
+.rich-text-content h2 {
+  font-size: 1.25em;
+  font-weight: 700;
+  color: var(--color-slate-900);
+}
+
+.rich-text-content h3 {
+  font-size: 1.1em;
+  font-weight: 700;
+  color: var(--color-slate-900);
+}
+
+.rich-text-content ul {
+  list-style: disc;
+  padding-left: 1.5em;
+}
+
+.rich-text-content ol {
+  list-style: decimal;
+  padding-left: 1.5em;
+}
+
+.rich-text-content a {
+  color: var(--color-primary-700);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.rich-text-content blockquote {
+  border-left: 3px solid var(--color-slate-300);
+  padding-left: 1em;
+}
+
+/* ---------------------------------------------------------------------------
+ * Printing: when a drawer holds a printable document (the booking invoice),
+ * print only that document on A4.
+ * ------------------------------------------------------------------------ */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    height: auto !important;
+    overflow: visible !important;
+    background: #fff !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body:has(.invoice-document) > :not(.drawer-container) {
+    display: none !important;
+  }
+
+  .drawer-container:has(.invoice-document) {
+    position: static !important;
+    display: block !important;
+  }
+
+  .drawer-container:has(.invoice-document) :is(.drawer-backdrop, .drawer-header, .drawer-footer) {
+    display: none !important;
+  }
+
+  .drawer-container:has(.invoice-document) .drawer-panel {
+    position: static !important;
+    max-width: none !important;
+    height: auto !important;
+    box-shadow: none !important;
+    animation: none !important;
+  }
+
+  .drawer-container:has(.invoice-document) .drawer-body {
+    overflow: visible !important;
+    background: #fff !important;
+  }
+
+  .drawer-container:has(.invoice-document) .drawer-body > div {
+    padding: 0 !important;
+  }
+
+  .invoice-document {
+    max-width: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
 }

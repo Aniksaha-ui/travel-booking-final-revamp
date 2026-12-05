@@ -17,18 +17,18 @@ export function TicketBoardColumn({
 
   return (
     <section
-      className="flex min-h-[520px] flex-col rounded-lg border border-[#332d30] bg-[#231f21]"
+      className="flex min-h-[520px] flex-col rounded-lg border border-slate-200 bg-white"
       onDragOver={(event) => event.preventDefault()}
       onDrop={handleDrop}
     >
-      <header className="border-b border-[#2d282b] px-4 py-4">
+      <header className="border-b border-slate-200 px-4 py-4">
         <div className="flex items-start justify-between gap-3">
           <div>
             <div className="flex items-center gap-2">
               <span className={`h-2.5 w-2.5 rounded-full ${column.dotClassName}`} />
-              <h3 className="text-sm font-bold text-white">{column.title}</h3>
+              <h3 className="text-sm font-bold text-slate-900">{column.title}</h3>
             </div>
-            <p className="mt-2 text-xs leading-5 text-[#8fa0bd]">{column.description}</p>
+            <p className="mt-2 text-xs leading-5 text-slate-500">{column.description}</p>
           </div>
           <span className={`rounded-full border px-2.5 py-1 text-[11px] font-bold ${column.badgeClassName}`}>
             {tickets.length}
@@ -50,7 +50,7 @@ export function TicketBoardColumn({
             />
           ))
         ) : (
-          <div className="flex min-h-[160px] flex-1 items-center justify-center rounded-lg border border-dashed border-[#332d30] bg-[#171314] px-5 py-8 text-center text-sm font-medium text-[#8fa0bd]">
+          <div className="flex min-h-[160px] flex-1 items-center justify-center rounded-lg border border-dashed border-slate-200 bg-white px-5 py-8 text-center text-sm font-medium text-slate-500">
             Drop a ticket here when its status changes.
           </div>
         )}

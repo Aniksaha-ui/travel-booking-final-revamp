@@ -1,9 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useToast } from '../../../components/common/Toaster'
-import {
-  emptyVehicleTrackingReportData,
-  getVehicleTrackingReport,
-} from '../service/vehicleTrackingReportService'
+import { emptyVehicleTrackingReportData, getVehicleTrackingReport } from '../service/vehicleTrackingReportService'
 
 export default function useVehicleTrackingReport() {
   const toast = useToast()

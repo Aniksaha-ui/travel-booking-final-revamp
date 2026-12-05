@@ -1,68 +1,64 @@
 import { Download, ExternalLink, FileText } from 'lucide-react'
+import { buttonClassName } from '../../../components/ui/buttonStyles'
+import { Drawer } from '../../../components/ui/Drawer'
 
+/** Archived monthly report rendered inline, with open/download actions. */
 export function DailyBalanceReportViewer({ onClose, report }) {
   const canPreview = Boolean(report?.fileUrl)
 
   return (
-    <div className="crud-modal" role="dialog" aria-modal="true">
-      <button type="button" className="crud-modal__backdrop" aria-label="Close report viewer" onClick={onClose} />
-      <section className="crud-modal__panel" style={{ width: 'min(1180px, 100%)' }}>
-        <header className="crud-modal__header">
-          <div>
-            <p className="crud-modal__eyebrow">Archived Report</p>
-            <h2>{report?.reportName ?? 'Daily balance report'}</h2>
-          </div>
-          <button type="button" onClick={onClose}>
-            Close
-          </button>
-        </header>
-
-        <div className="border-t border-[#2d282b] p-4 sm:p-5">
-          {canPreview ? (
-            <div className="overflow-hidden rounded-lg border border-[#332d30] bg-[#100d0e]">
-              <iframe
-                src={report.fileUrl}
-                title={report.reportName}
-                className="h-[60vh] w-full sm:h-[72vh]"
-                style={{ border: 0 }}
-              />
-            </div>
-          ) : (
-            <div className="flex min-h-[320px] flex-col items-center justify-center rounded-lg border border-dashed border-[#332d30] bg-[#171314] px-6 text-center">
-              <FileText size={28} className="text-[#7ea1ff]" />
-              <p className="mt-4 text-base font-semibold text-white">Preview unavailable</p>
-              <p className="mt-2 text-sm text-[#8fa0bd]">
-                This report does not include a previewable file path.
-              </p>
-            </div>
-          )}
+    <Drawer
+      open={Boolean(report)}
+      onClose={onClose}
+      eyebrow="Archived report"
+      title={report?.reportName ?? 'Daily balance report'}
+      subtitle={[
+        report?.reportMonthLabel !== '-' && report?.reportMonthLabel,
+        report?.createdAtLabel && report.createdAtLabel !== '-' && `Generated ${report.createdAtLabel}`,
+      ]
+        .filter(Boolean)
+        .join(' · ')}
+      width="5xl"
+      noPadding
+      contentClassName="flex flex-col overflow-hidden bg-slate-100"
+      headerAction={
+        canPreview ? (
+          <a
+            href={report.fileUrl}
+            target="_blank"
+            rel="noreferrer"
+            className={buttonClassName({ variant: 'secondary', size: 'sm' })}
+          >
+            <ExternalLink className="h-4 w-4" />
+            <span className="hidden sm:inline">Open</span>
+          </a>
+        ) : null
+      }
+      footer={
+        canPreview ? (
+          <a href={report.fileUrl} target="_blank" rel="noreferrer" download className={buttonClassName({})}>
+            <Download className="h-4 w-4" />
+            Download report
+          </a>
+        ) : null
+      }
+    >
+      {canPreview ? (
+        <iframe
+          src={report.fileUrl}
+          title={report.reportName}
+          className="h-full w-full flex-1 bg-white"
+          style={{ border: 0 }}
+        />
+      ) : (
+        <div className="m-4 flex flex-1 flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-white px-6 text-center sm:m-6">
+          <span className="grid h-12 w-12 place-items-center rounded-full bg-primary-50 text-primary-600">
+            <FileText className="h-6 w-6" />
+          </span>
+          <p className="mt-4 text-base font-semibold text-slate-900">Preview unavailable</p>
+          <p className="mt-1 text-sm text-slate-500">This report does not include a previewable file path.</p>
         </div>
-
-        <footer className="crud-modal__footer">
-          {canPreview ? (
-            <a
-              href={report.fileUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex h-9 items-center gap-2 rounded-lg border border-[#1e40af] bg-[#17214a] px-3 text-sm font-semibold text-[#bfdbfe]"
-            >
-              <ExternalLink size={16} />
-              Open
-            </a>
-          ) : null}
-          {canPreview ? (
-            <a
-              href={report.fileUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex h-9 items-center gap-2 rounded-lg border border-[#332d30] bg-[#211d20] px-3 text-sm font-semibold text-[#c5d9f7]"
-            >
-              <Download size={16} />
-              Download
-            </a>
-          ) : null}
-        </footer>
-      </section>
-    </div>
+      )}
+    </Drawer>
   )
 }

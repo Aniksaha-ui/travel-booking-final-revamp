@@ -42,11 +42,7 @@ export function DailyBalancePagination({ isLoading, page, pagination, setPage })
 
   return (
     <div className="routes-pagination">
-      <button
-        type="button"
-        disabled={isLoading || currentPage <= 1}
-        onClick={() => setPage(currentPage - 1)}
-      >
+      <button type="button" disabled={isLoading || currentPage <= 1} onClick={() => setPage(currentPage - 1)}>
         Previous
       </button>
       <div className="routes-pagination__pages">
@@ -68,11 +64,7 @@ export function DailyBalancePagination({ isLoading, page, pagination, setPage })
           ),
         )}
       </div>
-      <button
-        type="button"
-        disabled={isLoading || currentPage >= lastPage}
-        onClick={() => setPage(currentPage + 1)}
-      >
+      <button type="button" disabled={isLoading || currentPage >= lastPage} onClick={() => setPage(currentPage + 1)}>
         Next
       </button>
     </div>

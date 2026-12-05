@@ -9,6 +9,7 @@ import { VISA_COUNTRIES_PAGE_COPY } from '../constants/visaCountries.constants'
 import useVisaCountries from '../hooks/useVisaCountries'
 import { fetchVisaCountryById } from '../service/visaCountriesService'
 import { buildVisaCountryMetrics, buildVisaCountryPayload } from '../utils/visaCountriesUtils'
+import { Button, PageContainer, PageHeader } from '../../../components/ui'
 
 const INITIAL_MODAL_STATE = {
   country: null,
@@ -93,73 +94,59 @@ export default function VisaCountriesPage() {
   }
 
   return (
-    <main className="routes-page">
-      <div className="routes-page__inner">
-        <header className="routes-page__header">
-          <div className="flex flex-wrap items-start justify-between gap-4">
-            <div>
-              <div className="routes-page__title">
-                <Globe2 size={20} color="#4f83ff" />
-                <h1>{VISA_COUNTRIES_PAGE_COPY.title}</h1>
-              </div>
-              <p className="routes-page__subtitle">{VISA_COUNTRIES_PAGE_COPY.subtitle}</p>
-            </div>
+    <PageContainer>
+      <PageHeader
+        icon={Globe2}
+        eyebrow="Visa services"
+        title={VISA_COUNTRIES_PAGE_COPY.title}
+        description={VISA_COUNTRIES_PAGE_COPY.subtitle}
+        actions={
+          <Button icon={Plus} onClick={openCreateModal}>
+            {VISA_COUNTRIES_PAGE_COPY.newButtonLabel}
+          </Button>
+        }
+      />
 
-            <button type="button" className="routes-new-button" onClick={openCreateModal}>
-              <Plus size={15} />
-              {VISA_COUNTRIES_PAGE_COPY.newButtonLabel}
+      <VisaCountriesOverview metrics={metrics} pagination={apiState.pagination} />
+
+      <AdminDataTable
+        actions={
+          <AdminTableButton
+            className={apiState.isLoading ? 'opacity-60' : ''}
+            disabled={apiState.isLoading}
+            onClick={() => apiState.refresh()}
+          >
+            <RefreshCcw size={14} />
+            Refresh
+          </AdminTableButton>
+        }
+        columns={visaCountriesColumns}
+        data={apiState.items}
+        emptyMessage="No visa countries found."
+        isLoading={apiState.isLoading}
+        onPageChange={apiState.setPage}
+        onSearchChange={(value) => {
+          apiState.setPage(1)
+          apiState.setSearch(value)
+        }}
+        pagination={apiState.pagination}
+        renderRowActions={(country) => (
+          <div className="routes-table__actions">
+            <button
+              type="button"
+              className="routes-icon-button"
+              aria-label={`Edit ${country.name}`}
+              onClick={() => openEditModal(country)}
+            >
+              <Pencil size={15} />
             </button>
           </div>
-        </header>
-
-        <VisaCountriesOverview metrics={metrics} pagination={apiState.pagination} />
-
-        <AdminDataTable
-          actions={
-            <>
-              <AdminTableButton
-                className={apiState.isLoading ? 'opacity-60' : ''}
-                disabled={apiState.isLoading}
-                onClick={() => apiState.refresh()}
-              >
-                <RefreshCcw size={14} />
-                Refresh
-              </AdminTableButton>
-
-              <button type="button" className="routes-new-button" onClick={openCreateModal}>
-                <Plus size={15} />
-                {VISA_COUNTRIES_PAGE_COPY.newButtonLabel}
-              </button>
-            </>
-          }
-          columns={visaCountriesColumns}
-          data={apiState.items}
-          emptyMessage="No visa countries found."
-          isLoading={apiState.isLoading}
-          onPageChange={apiState.setPage}
-          onSearchChange={(value) => {
-            apiState.setPage(1)
-            apiState.setSearch(value)
-          }}
-          pagination={apiState.pagination}
-          renderRowActions={(country) => (
-            <div className="routes-table__actions">
-              <button
-                type="button"
-                className="routes-icon-button"
-                aria-label={`Edit ${country.name}`}
-                onClick={() => openEditModal(country)}
-              >
-                <Pencil size={15} />
-              </button>
-            </div>
-          )}
-          resultLabel={resultLabel}
-          rowActionsWidth="72px"
-          search={apiState.search}
-          searchPlaceholder={VISA_COUNTRIES_PAGE_COPY.searchPlaceholder}
-        />
-      </div>
+        )}
+        resultLabel={resultLabel}
+        rowActionsWidth="72px"
+        search={apiState.search}
+        searchPlaceholder={VISA_COUNTRIES_PAGE_COPY.searchPlaceholder}
+      />
 
       {modalState.open ? (
         <VisaCountryFormModal
@@ -171,6 +158,6 @@ export default function VisaCountriesPage() {
           onSubmit={handleSubmit}
         />
       ) : null}
-    </main>
+    </PageContainer>
   )
 }

@@ -1,9 +1,5 @@
 import dayjs from 'dayjs'
-import {
-  BOOKING_TYPE_COLORS,
-  BOOKING_TYPE_FILTERS,
-  BOOKING_TYPE_LABELS,
-} from '../constants/bookings.constants'
+import { BOOKING_TYPE_COLORS, BOOKING_TYPE_FILTERS, BOOKING_TYPE_LABELS } from '../constants/bookings.constants'
 
 const compactCountFormatter = new Intl.NumberFormat('en-US', {
   maximumFractionDigits: 1,
@@ -59,7 +55,9 @@ const getSeatList = (value) =>
     .filter(Boolean)
 
 export const resolveBookingTypeKey = (value) => {
-  const normalizedValue = String(value ?? '').trim().toLowerCase()
+  const normalizedValue = String(value ?? '')
+    .trim()
+    .toLowerCase()
 
   if (normalizedValue.includes('trip')) {
     return 'trip'
@@ -124,15 +122,19 @@ const resolvePaymentStatus = (value) => {
     return {
       key: 'cancelled',
       label: 'Cancelled',
-      toneClassName: 'border-rose-500/20 bg-rose-500/10 text-rose-200',
+      toneClassName: 'border-rose-200 bg-rose-50 text-rose-600',
     }
   }
 
-  if (normalizedValue.includes('pending') || normalizedValue.includes('hold') || normalizedValue.includes('processing')) {
+  if (
+    normalizedValue.includes('pending') ||
+    normalizedValue.includes('hold') ||
+    normalizedValue.includes('processing')
+  ) {
     return {
       key: 'pending',
       label: 'Pending',
-      toneClassName: 'border-amber-500/20 bg-amber-500/10 text-amber-200',
+      toneClassName: 'border-amber-200 bg-amber-50 text-amber-700',
     }
   }
 
@@ -145,14 +147,14 @@ const resolvePaymentStatus = (value) => {
     return {
       key: 'confirmed',
       label: 'Confirmed',
-      toneClassName: 'border-emerald-500/20 bg-emerald-500/10 text-emerald-200',
+      toneClassName: 'border-emerald-200 bg-emerald-50 text-emerald-600',
     }
   }
 
   return {
     key: normalizedValue || 'unknown',
     label: toTitleCase(rawValue) || 'Unknown',
-    toneClassName: 'border-blue-500/20 bg-blue-500/10 text-blue-200',
+    toneClassName: 'border-primary-200 bg-primary-50 text-primary-600',
   }
 }
 
@@ -189,11 +191,11 @@ export const normalizeBooking = (item = {}, index = 0, pagination = {}) => {
         ? productName
         : typeKey === 'hotel'
           ? 'No hotel linked'
-        : typeKey === 'package'
-          ? 'No package linked'
-          : typeKey === 'visa'
-            ? 'No visa case linked'
-            : 'No package linked',
+          : typeKey === 'package'
+            ? 'No package linked'
+            : typeKey === 'visa'
+              ? 'No visa case linked'
+              : 'No package linked',
     seatCount,
     seatCountLabel: seatCount ? `${seatCount} seat${seatCount === 1 ? '' : 's'}` : 'No seats',
     seatIds: seatList.length ? seatList.join(', ') : '-',
@@ -212,7 +214,7 @@ export const createEmptyBookingInvoice = () => ({
   bookingId: '',
   bookingIdLabel: '-',
   bookingStatusLabel: 'Unknown',
-  bookingStatusToneClassName: 'border-blue-500/20 bg-blue-500/10 text-blue-200',
+  bookingStatusToneClassName: 'border-primary-200 bg-primary-50 text-primary-600',
   bookingTypeKey: 'other',
   bookingTypeLabel: BOOKING_TYPE_LABELS.other,
   card: '',

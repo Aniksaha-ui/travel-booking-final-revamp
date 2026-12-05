@@ -40,7 +40,9 @@ const formatDateLabel = (value) => {
 }
 
 const normalizeRefundStatus = (value) => {
-  const normalizedValue = String(value ?? 'pending').trim().toLowerCase()
+  const normalizedValue = String(value ?? 'pending')
+    .trim()
+    .toLowerCase()
   return normalizedValue === 'disbursed' ? 'disbursed' : 'pending'
 }
 
@@ -52,7 +54,13 @@ export const normalizeRefund = (item, index = 0, pagination = {}) => {
   const amount = toNumber(item.amount)
   const status = normalizeRefundStatus(item.status)
   const seatIds = normalizeText(item.seat_ids, '-')
-  const seatList = seatIds === '-' ? [] : seatIds.split(',').map((seat) => seat.trim()).filter(Boolean)
+  const seatList =
+    seatIds === '-'
+      ? []
+      : seatIds
+          .split(',')
+          .map((seat) => seat.trim())
+          .filter(Boolean)
   const serialSeed = pagination.from || 1
 
   return {
@@ -96,7 +104,9 @@ export const buildRefundMetrics = (refunds = []) => {
     return counts
   }, {})
 
-  const topReasonEntry = Object.entries(reasonCounts).sort((firstEntry, secondEntry) => secondEntry[1] - firstEntry[1])[0]
+  const topReasonEntry = Object.entries(reasonCounts).sort(
+    (firstEntry, secondEntry) => secondEntry[1] - firstEntry[1],
+  )[0]
 
   return {
     averageAmount,
@@ -105,14 +115,14 @@ export const buildRefundMetrics = (refunds = []) => {
       {
         amount: pendingAmount,
         amountLabel: formatCurrency(pendingAmount),
-        fill: '#f59e0b',
+        fill: '#d97706',
         key: 'Pending',
         total: pendingRefunds.length,
       },
       {
         amount: disbursedAmount,
         amountLabel: formatCurrency(disbursedAmount),
-        fill: '#10b981',
+        fill: '#059669',
         key: 'Disbursed',
         total: disbursedRefunds.length,
       },

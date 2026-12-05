@@ -1,6 +1,10 @@
 import { API_URLS } from '../../../constants/apiUrls'
 import { apiRequest } from '../../../services/apiClient'
-import { buildAccountHistorySummary, normalizeAccountBalanceRow, normalizeAccountHistoryRow } from '../utils/accountBalanceUtils'
+import {
+  buildAccountHistorySummary,
+  normalizeAccountBalanceRow,
+  normalizeAccountHistoryRow,
+} from '../utils/accountBalanceUtils'
 
 const defaultPagination = {
   currentPage: 1,
@@ -12,11 +16,7 @@ const defaultPagination = {
 
 const ensureSuccessfulPayload = (payload, fallbackMessage) => {
   const executionStatus =
-    payload?.status ??
-    payload?.isExecute ??
-    payload?.isExecture ??
-    payload?.data?.status ??
-    payload?.data?.data?.status
+    payload?.status ?? payload?.isExecute ?? payload?.isExecture ?? payload?.data?.status ?? payload?.data?.data?.status
 
   if (executionStatus === false) {
     throw new Error(payload?.message || fallbackMessage)
@@ -89,4 +89,3 @@ export const emptyAccountHistoryCollection = {
   rows: [],
   summary: buildAccountHistorySummary([]),
 }
-

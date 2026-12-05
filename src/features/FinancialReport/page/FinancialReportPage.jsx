@@ -6,59 +6,53 @@ import useFinancialReport from '../hooks/useFinancialReport'
 import { financialReportColumns } from '../component/column.jsx'
 import { FinancialReportOverview } from '../component/FinancialReportOverview.jsx'
 import { buildFinancialReportMetrics } from '../utils/financialReportUtils'
+import { Alert, PageContainer, PageHeader, PageHeaderMeta } from '../../../components/ui'
 
 export default function FinancialReportPage() {
   const { error, isLoading, items, page, pagination, search, setPage, setSearch } = useFinancialReport()
   const summary = buildFinancialReportMetrics(items)
 
   return (
-    <main className="routes-page">
-      <div className="routes-page__inner">
-        <ReportHubBackLink />
-        <header className="routes-page__header">
-          <div className="flex flex-wrap items-start justify-between gap-4">
-            <div>
-              <div className="routes-page__title">
-                <CircleDollarSign size={20} color="#4f83ff" />
-                <h1>{FINANCIAL_REPORT_COPY.title}</h1>
-              </div>
-              <p className="routes-page__subtitle">{FINANCIAL_REPORT_COPY.subtitle}</p>
-            </div>
+    <PageContainer>
+      <PageHeader
+        icon={CircleDollarSign}
+        eyebrow="Finance report"
+        title={FINANCIAL_REPORT_COPY.title}
+        description={FINANCIAL_REPORT_COPY.subtitle}
+        back={<ReportHubBackLink />}
+        meta={
+          <PageHeaderMeta icon={CircleDollarSign}>
+            {pagination.total || items.length} matched financial years
+          </PageHeaderMeta>
+        }
+      />
 
-            <div className="inline-flex h-10 items-center gap-2 rounded-lg border border-[#332d30] bg-[#171314] px-4 text-sm font-semibold text-[#c5d9f7]">
-              <CircleDollarSign size={16} />
-              <span>{pagination.total || items.length} matched financial years</span>
-            </div>
-          </div>
-        </header>
+      <FinancialReportOverview isLoading={isLoading} rows={items} summary={summary} />
 
-        <FinancialReportOverview isLoading={isLoading} rows={items} summary={summary} />
+      <Alert>{error}</Alert>
 
-        {error ? <p className="month-balance-alert">{error}</p> : null}
-
-        <AdminDataTable
-          columns={financialReportColumns}
-          data={items}
-          emptyMessage="No financial report records found."
-          isLoading={isLoading}
-          onPageChange={setPage}
-          onSearchChange={(value) => {
-            if (page !== 1) {
-              setPage(1)
-            }
-
-            setSearch(value)
-          }}
-          pagination={pagination}
-          resultLabel={
-            pagination
-              ? `Showing ${pagination.from}-${pagination.to} of ${pagination.total} financial years`
-              : `Showing ${items.length} financial years`
+      <AdminDataTable
+        columns={financialReportColumns}
+        data={items}
+        emptyMessage="No financial report records found."
+        isLoading={isLoading}
+        onPageChange={setPage}
+        onSearchChange={(value) => {
+          if (page !== 1) {
+            setPage(1)
           }
-          search={search}
-          searchPlaceholder={FINANCIAL_REPORT_COPY.searchPlaceholder}
-        />
-      </div>
-    </main>
+
+          setSearch(value)
+        }}
+        pagination={pagination}
+        resultLabel={
+          pagination
+            ? `Showing ${pagination.from}-${pagination.to} of ${pagination.total} financial years`
+            : `Showing ${items.length} financial years`
+        }
+        search={search}
+        searchPlaceholder={FINANCIAL_REPORT_COPY.searchPlaceholder}
+      />
+    </PageContainer>
   )
 }

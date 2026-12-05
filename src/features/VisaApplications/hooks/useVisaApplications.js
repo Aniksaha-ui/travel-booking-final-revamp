@@ -1,9 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useToast } from '../../../components/common/Toaster'
-import {
-  emptyVisaApplicationsCollection,
-  getVisaApplications,
-} from '../service/visaApplicationsService'
+import { emptyVisaApplicationsCollection, getVisaApplications } from '../service/visaApplicationsService'
 
 export default function useVisaApplications() {
   const toast = useToast()

@@ -6,19 +6,13 @@ import { TicketBoardColumn } from './TicketBoardColumn.jsx'
 
 function EmptyState({ message }) {
   return (
-    <div className="flex min-h-[220px] items-center justify-center px-5 py-8 text-center text-sm font-medium text-[#8fa0bd]">
+    <div className="flex min-h-[220px] items-center justify-center px-5 py-8 text-center text-sm font-medium text-slate-500">
       {message}
     </div>
   )
 }
 
-export function TicketKanbanBoard({
-  isLoading,
-  isMutating,
-  onMoveTicket,
-  onOpenTicket,
-  tickets,
-}) {
+export function TicketKanbanBoard({ isLoading, isMutating, onMoveTicket, onOpenTicket, tickets }) {
   const [activeDragId, setActiveDragId] = useState(null)
 
   const groupedTickets = useMemo(
@@ -52,13 +46,13 @@ export function TicketKanbanBoard({
   return (
     <DashboardSection
       title="Resolution Workflow"
-      icon={<Boxes size={16} className="text-blue-400" />}
+      icon={<Boxes size={16} className="text-primary-600" />}
       action={
-        <span className="rounded-full border border-[#332d30] bg-[#171314] px-2.5 py-1 text-[11px] font-bold text-[#9fb2d0]">
+        <span className="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-bold text-slate-500">
           {tickets.length} on board
         </span>
       }
-      bodyClassName="border-t border-[#2d282b] p-4"
+      bodyClassName="border-t border-slate-200 p-4"
     >
       {isLoading ? (
         <EmptyState message="Loading the workflow board..." />

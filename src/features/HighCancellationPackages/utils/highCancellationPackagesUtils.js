@@ -84,11 +84,8 @@ export const buildHighCancellationSummary = (rows = []) => {
 
   const totalBookings = rows.reduce((sum, row) => sum + row.totalBookings, 0)
   const totalCancellations = rows.reduce((sum, row) => sum + row.cancelledCount, 0)
-  const averageCancellationRate =
-    rows.reduce((sum, row) => sum + row.cancellationRate, 0) / rows.length
-  const highestRisk = [...rows].sort(
-    (firstRow, secondRow) => secondRow.cancellationRate - firstRow.cancellationRate,
-  )[0]
+  const averageCancellationRate = rows.reduce((sum, row) => sum + row.cancellationRate, 0) / rows.length
+  const highestRisk = [...rows].sort((firstRow, secondRow) => secondRow.cancellationRate - firstRow.cancellationRate)[0]
 
   return {
     averageCancellationRate,
@@ -111,8 +108,12 @@ export const filterHighCancellationRows = (rows = [], search = '') => {
   }
 
   return rows.filter((row) =>
-    [row.packageName, row.totalBookingsLabel, row.cancelledCountLabel, row.cancellationRateLabel, row.severityLabel].some(
-      (value) => String(value).toLowerCase().includes(normalizedSearch),
-    ),
+    [
+      row.packageName,
+      row.totalBookingsLabel,
+      row.cancelledCountLabel,
+      row.cancellationRateLabel,
+      row.severityLabel,
+    ].some((value) => String(value).toLowerCase().includes(normalizedSearch)),
   )
 }

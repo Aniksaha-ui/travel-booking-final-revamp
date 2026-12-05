@@ -1,11 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useToast } from '../../../components/common/Toaster'
-import {
-  emptyHotelDetails,
-  emptyHotelsCollection,
-  getHotelDetails,
-  getHotels,
-} from '../service/hotelsService'
+import { emptyHotelDetails, emptyHotelsCollection, getHotelDetails, getHotels } from '../service/hotelsService'
 
 export default function useHotels() {
   const toast = useToast()

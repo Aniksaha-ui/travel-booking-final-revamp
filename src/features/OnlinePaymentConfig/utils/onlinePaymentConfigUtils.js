@@ -15,11 +15,6 @@ const normalizeText = (value, fallback = '-') => {
   return normalizedValue || fallback
 }
 
-const toNumber = (value) => {
-  const parsedValue = Number(value)
-  return Number.isFinite(parsedValue) ? parsedValue : 0
-}
-
 export const formatPaymentForLabel = (value) => {
   const normalizedValue = normalizeText(value, '').toLowerCase()
   const matchingOption = ONLINE_PAYMENT_FOR_OPTIONS.find((option) => option.value === normalizedValue)
@@ -45,9 +40,11 @@ export const getOnlinePaymentStatusMeta = (value) => {
 
   return {
     badgeClassName: isEnabled
-      ? 'border-emerald-500/20 bg-emerald-500/10 text-emerald-100'
-      : 'border-rose-500/20 bg-rose-500/10 text-rose-100',
-    description: isEnabled ? 'Customers can pay online for this flow.' : 'Customers must use offline payment for this flow.',
+      ? 'border-emerald-200 bg-emerald-50 text-emerald-600'
+      : 'border-rose-200 bg-rose-50 text-rose-600',
+    description: isEnabled
+      ? 'Customers can pay online for this flow.'
+      : 'Customers must use offline payment for this flow.',
     key: isEnabled ? 'enabled' : 'disabled',
     label: isEnabled ? 'Enabled' : 'Disabled',
   }
@@ -131,4 +128,3 @@ export const buildOnlinePaymentStatusFilters = (rows = []) => {
     { key: 'disabled', label: 'Disabled', count: disabledCount },
   ]
 }
-

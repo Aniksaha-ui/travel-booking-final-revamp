@@ -47,10 +47,7 @@ export const createEmptyTicketStatusSummary = () => ({
 })
 
 export const normalizeTicketStatusRows = (items = []) => {
-  const totalTickets = items.reduce(
-    (sum, item) => sum + toNumber(item.total_tickets ?? item.totalTickets),
-    0,
-  )
+  const totalTickets = items.reduce((sum, item) => sum + toNumber(item.total_tickets ?? item.totalTickets), 0)
 
   return items.map((item = {}, index) => {
     const totalTicketCount = toNumber(item.total_tickets ?? item.totalTickets)
@@ -59,7 +56,7 @@ export const normalizeTicketStatusRows = (items = []) => {
     const share = totalTickets ? (totalTicketCount / totalTickets) * 100 : 0
 
     return {
-      color: TICKET_STATUS_REPORT_COLORS[statusKey] ?? '#a78bfa',
+      color: TICKET_STATUS_REPORT_COLORS[statusKey] ?? '#7c3aed',
       id: `${statusKey}-${index + 1}`,
       share,
       shareLabel: `${share.toFixed(1)}%`,
@@ -80,10 +77,7 @@ export const buildTicketStatusSummary = (rows = []) => {
   const resolvedCount = rows
     .filter((row) => row.statusKey === 'resolved' || row.statusKey === 'accepted')
     .reduce((sum, row) => sum + row.totalTickets, 0)
-  const topStatus = rows.reduce(
-    (bestRow, row) => (row.totalTickets > bestRow.totalTickets ? row : bestRow),
-    rows[0],
-  )
+  const topStatus = rows.reduce((bestRow, row) => (row.totalTickets > bestRow.totalTickets ? row : bestRow), rows[0])
   const resolutionRate = totalTickets ? (resolvedCount / totalTickets) * 100 : 0
 
   return {

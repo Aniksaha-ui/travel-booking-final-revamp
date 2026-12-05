@@ -1,11 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useToast } from '../../../components/common/Toaster'
-import {
-  createPackage,
-  emptyPackagesCollection,
-  getPackageDetails,
-  getPackages,
-} from '../service/packagesService'
+import { createPackage, emptyPackagesCollection, getPackageDetails, getPackages } from '../service/packagesService'
 
 export default function usePackages() {
   const toast = useToast()

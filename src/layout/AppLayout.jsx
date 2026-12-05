@@ -1,142 +1,78 @@
-import { useEffect, useState } from 'react'
+import { clsx } from 'clsx'
+import { useEffect, useMemo, useState } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
+import { BRAND } from '../constants/brand'
 import { useAuthContext } from '../contexts/AuthContext'
-import { getSupportedRoute, hasChildren } from '../features/menu/utils/menuHelpers'
-import { Footer } from './Footer'
-import { Navbar } from './Navbar'
+import { Header } from './Header'
+import { MobileBottomNavigation } from './MobileBottomNavigation'
+import { flattenMenu, resolveActiveRoute, resolvePageTitle } from './navigation'
 import { Sidebar } from './Sidebar'
 
 const SIDEBAR_COLLAPSE_STORAGE_KEY = 'travel-agency-admin-sidebar-collapsed'
 
-const pageTitles = {
-  '/admin/account/balance': 'Account Balance Report',
-  '/admin/account/history': 'Account History Report',
-  '/admin/avg-booking-value-report': 'Average Booking Value Report',
-  '/admin/bookings': 'Bookings',
-  '/admin/bookings/summary': 'Booking Summary Report',
-  '/admin/account/daily-balance': 'Monthly Daily Balance',
-  '/admin/customerValueReport': 'Customer Value Report',
-  '/admin/financialReport': 'Financial Report',
-  '/admin/reports': 'Reports',
-  '/admin/account/overall-sales': 'Overall Sales Report',
-  '/admin/account/route-wise-sales': 'Route Wise Sales Report',
-  '/admin/account/ticket-status-report': 'Ticket Status Analysis',
-  '/admin/high-cancellation-packages': 'High Cancellation Packages',
-  '/admin/hotel': 'Hotel Information',
-  '/admin/low-occupancy-report': 'Low Occupancy Report',
-  '/admin/low-performing-packages': 'Low Performing Packages',
-  '/admin/menu-items': 'Menu Management',
-  '/admin/monthRunningBalance': 'Monthly Running Balance',
-  '/admin/online-payment-configure': 'Online Payment Configure',
-  '/admin/packages': 'Package Management',
-  '/admin/refunds': 'Refund Management',
-  '/admin/transactions': 'Transactions',
-  '/admin/tickets': 'Ticket Management',
-  '/admin/tripPerformance': 'Trip Performance',
-  '/admin/users/compare': 'Customer Compare',
-  '/admin/users': 'User Management',
-  '/admin/visa/applications': 'Visa Applications',
-  '/admin/visa/countries': 'Visa Country Information',
-  '/admin/visa/types': 'Visa Types Information',
-  '/admin/vehicletrackingreport': 'Vehicle Tracking Report',
-  '/admin/vehiclewiseseatreport': 'Vehicle Wise Seat Report',
-  '/dashboard': 'Dashboard',
-  '/routes': 'Routes',
-  '/seats': 'Seat Management',
-  '/trips': 'Trip Management',
-  '/vehicles': 'Vehicles',
-}
-
-export function AppLayout() {
-  const [sidebarOpen, setSidebarOpen] = useState(false)
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(getPersistedSidebarCollapsed)
-  const location = useLocation()
-  const { menu } = useAuthContext()
-  const supportedPath = getSupportedRoute(location.pathname) ?? location.pathname
-  const dynamicPageTitle = getDynamicPageTitle(location.pathname)
-  const title =
-    dynamicPageTitle ??
-    findMenuTitle([...menu.mainMenuItems, ...menu.bottomMenuItems], supportedPath) ??
-    pageTitles[location.pathname] ??
-    pageTitles[supportedPath] ??
-    'Dashboard'
-
-  useEffect(() => {
-    window.localStorage.setItem(SIDEBAR_COLLAPSE_STORAGE_KEY, JSON.stringify(sidebarCollapsed))
-  }, [sidebarCollapsed])
-
-  useEffect(() => {
-    setSidebarOpen(false)
-  }, [location.pathname])
-
-  const handleSidebarToggle = () => {
-    if (window.matchMedia('(max-width: 767px)').matches) {
-      setSidebarOpen((currentValue) => !currentValue)
-      return
-    }
-
-    setSidebarCollapsed((currentValue) => !currentValue)
-  }
-
-  return (
-    <div className="flex min-h-dvh bg-[#100d0e] text-slate-200">
-      <Sidebar
-        isCollapsed={sidebarCollapsed}
-        isOpen={sidebarOpen}
-        onClose={() => setSidebarOpen(false)}
-        onExpand={() => setSidebarCollapsed(false)}
-      />
-      <main className="flex min-w-0 flex-1 flex-col">
-        <Navbar
-          isSidebarCollapsed={sidebarCollapsed}
-          title={title}
-          onMenuClick={handleSidebarToggle}
-        />
-        <div className="flex-1 overflow-y-auto bg-[#100d0e]">
-          <Outlet />
-        </div>
-        <Footer />
-      </main>
-    </div>
-  )
-}
-
-function findMenuTitle(items, pathname) {
-  for (const item of items) {
-    if (getSupportedRoute(item.path) === pathname) {
-      return item.title
-    }
-
-    if (hasChildren(item)) {
-      const childTitle = findMenuTitle(item.children, pathname)
-
-      if (childTitle) {
-        return childTitle
-      }
-    }
-  }
-
-  return null
-}
-
 function getPersistedSidebarCollapsed() {
-  const rawValue = window.localStorage.getItem(SIDEBAR_COLLAPSE_STORAGE_KEY)
-
-  if (!rawValue) {
-    return false
-  }
-
   try {
-    return JSON.parse(rawValue) === true
+    return JSON.parse(window.localStorage.getItem(SIDEBAR_COLLAPSE_STORAGE_KEY) ?? 'false') === true
   } catch {
     return false
   }
 }
 
-function getDynamicPageTitle(pathname) {
-  if (/^\/admin\/users\/[^/]+\/profile$/.test(pathname)) {
-    return 'Customer Profile'
-  }
+/**
+ * Authenticated shell: fixed sidebar, sticky header, scrollable content and
+ * a bottom tab bar on phones (Life Dashboard layout).
+ */
+export function AppLayout() {
+  const location = useLocation()
+  const { menu } = useAuthContext()
+  const [isCollapsed, setIsCollapsed] = useState(getPersistedSidebarCollapsed)
+  const [isMobileNavOpen, setIsMobileNavOpen] = useState(false)
 
-  return null
+  const entries = useMemo(
+    () => flattenMenu([...menu.mainMenuItems, ...menu.bottomMenuItems]),
+    [menu.bottomMenuItems, menu.mainMenuItems],
+  )
+  const activeRoute = useMemo(() => resolveActiveRoute(location.pathname, entries), [entries, location.pathname])
+  const pageTitle = useMemo(() => resolvePageTitle(location.pathname, entries), [entries, location.pathname])
+
+  useEffect(() => {
+    window.localStorage.setItem(SIDEBAR_COLLAPSE_STORAGE_KEY, JSON.stringify(isCollapsed))
+  }, [isCollapsed])
+
+  useEffect(() => {
+    document.title = pageTitle ? `${pageTitle} · ${BRAND.name}` : BRAND.name
+  }, [pageTitle])
+
+  return (
+    <div className="h-dvh overflow-hidden bg-white">
+      <Sidebar
+        isCollapsed={isCollapsed}
+        onToggleCollapse={() => setIsCollapsed((value) => !value)}
+        isMobileOpen={isMobileNavOpen}
+        onMobileClose={() => setIsMobileNavOpen(false)}
+        activeRoute={activeRoute}
+        entries={entries}
+      />
+      <div
+        className={clsx(
+          'app-content flex h-full min-h-0 flex-col overflow-hidden transition-[padding] duration-300 ease-in-out',
+          isCollapsed ? 'md:pl-20' : 'md:pl-64',
+        )}
+      >
+        <Header onOpenMobileNav={() => setIsMobileNavOpen(true)} entries={entries} />
+        <main
+          id="main-content"
+          className="min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-y-contain bg-slate-50 p-4 pb-28 sm:p-5 md:p-6 md:pb-6"
+        >
+          <Outlet />
+        </main>
+      </div>
+      <MobileBottomNavigation
+        hidden={isMobileNavOpen}
+        onOpenMenu={() => setIsMobileNavOpen(true)}
+        activeRoute={activeRoute}
+        entries={entries}
+      />
+    </div>
+  )
 }

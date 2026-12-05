@@ -1,15 +1,6 @@
 import { LineChart, TrendingUp } from 'lucide-react'
 import { useMemo } from 'react'
-import {
-  Bar,
-  CartesianGrid,
-  ComposedChart,
-  Line,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from 'recharts'
+import { Bar, CartesianGrid, ComposedChart, Line, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { DashboardSection } from '../../../components/ui/DashboardSection'
 
 const compactNumberFormatter = new Intl.NumberFormat('en-US', {
@@ -56,19 +47,23 @@ function MonthBalanceTooltip({ active, label, payload }) {
   const monthLabel = payload[0]?.payload?.month ?? label
 
   return (
-    <div className="min-w-[220px] rounded-lg border border-[#332d30] bg-[#171314] px-4 py-3 text-xs shadow-2xl">
-      <p className="mb-3 font-bold text-white">{monthLabel}</p>
+    <div className="min-w-[220px] rounded-lg border border-slate-200 bg-white px-4 py-3 text-xs shadow-2xl">
+      <p className="mb-3 font-bold text-slate-900">{monthLabel}</p>
       <div className="space-y-2">
         {payload.map((entry) => (
           <div key={entry.dataKey} className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-2 text-[#b4c5df]">
+            <div className="flex items-center gap-2 text-slate-600">
               <span
-                className={entry.dataKey === 'openingBalance' || entry.dataKey === 'closingBalance' ? 'h-[2px] w-3 rounded-full' : 'h-2.5 w-2.5 rounded-sm'}
+                className={
+                  entry.dataKey === 'openingBalance' || entry.dataKey === 'closingBalance'
+                    ? 'h-[2px] w-3 rounded-full'
+                    : 'h-2.5 w-2.5 rounded-sm'
+                }
                 style={{ backgroundColor: entry.color }}
               />
               <span>{entry.name}</span>
             </div>
-            <span className="font-semibold text-white">{formatCurrency(entry.value)}</span>
+            <span className="font-semibold text-slate-900">{formatCurrency(entry.value)}</span>
           </div>
         ))}
       </div>
@@ -78,7 +73,7 @@ function MonthBalanceTooltip({ active, label, payload }) {
 
 function LegendItem({ color, label, type = 'bar' }) {
   return (
-    <div className="inline-flex items-center gap-2 rounded-full border border-[#332d30] bg-[#171314] px-3 py-1.5 text-xs font-semibold text-[#c5d9f7]">
+    <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700">
       <span
         className={type === 'line' ? 'h-[2px] w-3 rounded-full' : 'h-2.5 w-2.5 rounded-sm'}
         style={{ backgroundColor: color }}
@@ -90,18 +85,14 @@ function LegendItem({ color, label, type = 'bar' }) {
 
 function SnapshotRow({ eyebrow, title, value, tone = 'neutral' }) {
   const valueClassName =
-    tone === 'positive'
-      ? 'text-emerald-300'
-      : tone === 'negative'
-        ? 'text-amber-300'
-        : 'text-white'
+    tone === 'positive' ? 'text-emerald-600' : tone === 'negative' ? 'text-amber-700' : 'text-slate-900'
 
   return (
     <article className="px-5 py-4">
-      <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#7ea1ff]">{eyebrow}</p>
+      <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-primary-600">{eyebrow}</p>
       <div className="mt-2 flex items-start justify-between gap-4">
         <div className="min-w-0">
-          <h4 className="text-sm font-semibold text-white">{title}</h4>
+          <h4 className="text-sm font-semibold text-slate-900">{title}</h4>
           <p className={`mt-2 text-lg font-bold ${valueClassName}`}>{value}</p>
         </div>
       </div>
@@ -111,7 +102,7 @@ function SnapshotRow({ eyebrow, title, value, tone = 'neutral' }) {
 
 function EmptyState({ message }) {
   return (
-    <div className="flex min-h-[220px] items-center justify-center px-5 py-8 text-center text-sm font-medium text-[#8fa0bd]">
+    <div className="flex min-h-[220px] items-center justify-center px-5 py-8 text-center text-sm font-medium text-slate-500">
       {message}
     </div>
   )
@@ -136,9 +127,7 @@ export function MonthBalanceManagementOverview({ rows, summary, isLoading }) {
     const strongestClosing = rows.reduce((bestRow, row) =>
       row.closingBalance > bestRow.closingBalance ? row : bestRow,
     )
-    const highestExpense = rows.reduce((bestRow, row) =>
-      row.totalDebit > bestRow.totalDebit ? row : bestRow,
-    )
+    const highestExpense = rows.reduce((bestRow, row) => (row.totalDebit > bestRow.totalDebit ? row : bestRow))
     const bestSpread = rows.reduce((bestRow, row) =>
       row.totalCredit - row.totalDebit > bestRow.totalCredit - bestRow.totalDebit ? row : bestRow,
     )
@@ -181,26 +170,26 @@ export function MonthBalanceManagementOverview({ rows, summary, isLoading }) {
     <section className="mb-6 grid gap-4 xl:grid-cols-[minmax(0,1.75fr)_minmax(320px,0.95fr)] mt-4">
       <DashboardSection
         title="Balance Trend"
-        icon={<LineChart size={16} className="text-cyan-400" />}
+        icon={<LineChart size={16} className="text-cyan-600" />}
         action={
-          <span className="rounded-full border border-[#332d30] bg-[#171314] px-2.5 py-1 text-[11px] font-bold text-[#9fb2d0]">
+          <span className="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-bold text-slate-500">
             {summary.visibleMonths || rows.length} months
           </span>
         }
         className="min-w-0"
-        bodyClassName="border-t border-[#2d282b] p-5"
+        bodyClassName="border-t border-slate-200 p-5"
       >
         <div className="mb-4 flex flex-wrap items-center gap-2">
-          <p className="mr-2 text-xs font-semibold text-[#8fa0bd]">Values shown in BDT</p>
-          <LegendItem color="#10b981" label="Total Credit" />
-          <LegendItem color="#f59e0b" label="Total Debit" />
-          <LegendItem color="#60a5fa" label="Opening Balance" type="line" />
-          <LegendItem color="#a78bfa" label="Closing Balance" type="line" />
+          <p className="mr-2 text-xs font-semibold text-slate-500">Values shown in BDT</p>
+          <LegendItem color="#059669" label="Total Credit" />
+          <LegendItem color="#d97706" label="Total Debit" />
+          <LegendItem color="#6c93ce" label="Opening Balance" type="line" />
+          <LegendItem color="#7c3aed" label="Closing Balance" type="line" />
           <span
             className={`ml-auto rounded-full border px-3 py-1.5 text-xs font-semibold ${
               summary.netChange >= 0
-                ? 'border-emerald-500/25 bg-emerald-500/10 text-emerald-300'
-                : 'border-amber-500/25 bg-amber-500/10 text-amber-300'
+                ? 'border-emerald-200 bg-emerald-50 text-emerald-600'
+                : 'border-amber-200 bg-amber-50 text-amber-700'
             }`}
           >
             Net movement {summary.netChange >= 0 ? 'up' : 'down'}: {summary.netChangeLabel}
@@ -213,43 +202,40 @@ export function MonthBalanceManagementOverview({ rows, summary, isLoading }) {
           <div className="h-[360px] w-full">
             <ResponsiveContainer width="100%" height="100%">
               <ComposedChart data={chartData} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
-                <CartesianGrid stroke="#2d282b" strokeDasharray="3 3" vertical={false} />
+                <CartesianGrid stroke="#e2e8f0" strokeDasharray="3 3" vertical={false} />
                 <XAxis
                   dataKey="shortMonth"
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fill: '#8fa0bd', fontSize: 11 }}
+                  tick={{ fill: '#64748b', fontSize: 11 }}
                 />
                 <YAxis
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fill: '#8fa0bd', fontSize: 11 }}
+                  tick={{ fill: '#64748b', fontSize: 11 }}
                   tickFormatter={formatCompactCurrency}
                   width={78}
                 />
-                <Tooltip
-                  cursor={{ fill: 'rgb(255 255 255 / 0.03)' }}
-                  content={<MonthBalanceTooltip />}
-                />
-                <Bar dataKey="totalCredit" name="Total Credit" fill="#10b981" radius={[6, 6, 0, 0]} barSize={18} />
-                <Bar dataKey="totalDebit" name="Total Debit" fill="#f59e0b" radius={[6, 6, 0, 0]} barSize={18} />
+                <Tooltip cursor={{ fill: 'rgb(15 23 42 / 0.04)' }} content={<MonthBalanceTooltip />} />
+                <Bar dataKey="totalCredit" name="Total Credit" fill="#059669" radius={[6, 6, 0, 0]} barSize={18} />
+                <Bar dataKey="totalDebit" name="Total Debit" fill="#d97706" radius={[6, 6, 0, 0]} barSize={18} />
                 <Line
                   type="monotone"
                   dataKey="openingBalance"
                   name="Opening Balance"
-                  stroke="#60a5fa"
+                  stroke="#6c93ce"
                   strokeWidth={2.5}
                   dot={false}
-                  activeDot={{ r: 5, fill: '#60a5fa', stroke: '#100d0e', strokeWidth: 2 }}
+                  activeDot={{ r: 5, fill: '#6c93ce', stroke: '#ffffff', strokeWidth: 2 }}
                 />
                 <Line
                   type="monotone"
                   dataKey="closingBalance"
                   name="Closing Balance"
-                  stroke="#a78bfa"
+                  stroke="#7c3aed"
                   strokeWidth={3}
-                  dot={{ r: 3, fill: '#a78bfa', stroke: '#100d0e', strokeWidth: 2 }}
-                  activeDot={{ r: 5, fill: '#a78bfa', stroke: '#100d0e', strokeWidth: 2 }}
+                  dot={{ r: 3, fill: '#7c3aed', stroke: '#ffffff', strokeWidth: 2 }}
+                  activeDot={{ r: 5, fill: '#7c3aed', stroke: '#ffffff', strokeWidth: 2 }}
                 />
               </ComposedChart>
             </ResponsiveContainer>
@@ -261,14 +247,14 @@ export function MonthBalanceManagementOverview({ rows, summary, isLoading }) {
 
       <DashboardSection
         title="Management Snapshot"
-        icon={<TrendingUp size={16} className="text-emerald-400" />}
+        icon={<TrendingUp size={16} className="text-emerald-600" />}
         className="min-w-0"
-        bodyClassName="border-t border-[#2d282b]"
+        bodyClassName="border-t border-slate-200"
       >
         {isLoading ? (
           <EmptyState message="Preparing management summary..." />
         ) : insights.length ? (
-          <div className="divide-y divide-[#2d282b]">
+          <div className="divide-y divide-slate-100">
             {insights.map((item) => (
               <SnapshotRow
                 key={item.eyebrow}

@@ -26,9 +26,7 @@ const formatCompactCount = (value) => compactCountFormatter.format(toNumber(valu
 export const formatCurrency = (value) => `BDT ${currencyFormatter.format(toNumber(value))}`
 
 const buildCustomerInitials = (name) => {
-  const parts = normalizeText(name, 'Customer')
-    .split(/\s+/)
-    .filter(Boolean)
+  const parts = normalizeText(name, 'Customer').split(/\s+/).filter(Boolean)
 
   if (!parts.length) {
     return 'CU'
@@ -79,8 +77,12 @@ export const buildCustomerValueSummary = (rows = []) => {
   const totalRefunded = rows.reduce((sum, row) => sum + row.totalRefunded, 0)
   const totalNetSpent = rows.reduce((sum, row) => sum + row.netSpent, 0)
   const topCustomer = [...rows].sort((firstRow, secondRow) => secondRow.netSpent - firstRow.netSpent)[0]
-  const topTripCustomer = [...rows].sort((firstRow, secondRow) => secondRow.totalTripBookings - firstRow.totalTripBookings)[0]
-  const topPackageCustomer = [...rows].sort((firstRow, secondRow) => secondRow.totalPackageBookings - firstRow.totalPackageBookings)[0]
+  const topTripCustomer = [...rows].sort(
+    (firstRow, secondRow) => secondRow.totalTripBookings - firstRow.totalTripBookings,
+  )[0]
+  const topPackageCustomer = [...rows].sort(
+    (firstRow, secondRow) => secondRow.totalPackageBookings - firstRow.totalPackageBookings,
+  )[0]
   const avgNetSpent = totalCustomers ? totalNetSpent / totalCustomers : 0
 
   const chartItems = [...rows]
@@ -122,4 +124,3 @@ export const buildCustomerValueSummary = (rows = []) => {
     totalTripBookingsLabel: formatCompactCount(totalTripBookings),
   }
 }
-

@@ -12,27 +12,27 @@ export const usersColumns = ({ loadingUserId = null, onToggleCompare, onViewProf
     label: 'Name',
     render: (user) => (
       <div className="flex items-center gap-3">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#17214a] text-xs font-bold text-[#7ea1ff]">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary-50 text-xs font-bold text-primary-600">
           {user.initials}
         </span>
         <div className="min-w-0">
-          <p className="truncate font-semibold text-white">{user.name}</p>
-          <p className="truncate text-xs text-[#7d8ca5]">User ID: {user.id}</p>
+          <p className="truncate font-semibold text-slate-900">{user.name}</p>
+          <p className="truncate text-xs text-slate-500">User ID: {user.id}</p>
         </div>
       </div>
     ),
-    width: '28%',
+    width: '240px',
   },
   {
     id: 'email',
     label: 'Email',
     render: (user) => (
       <div className="space-y-1">
-        <p className="truncate text-sm text-[#dbe7fb]">{user.email}</p>
-        <p className="text-xs text-[#7d8ca5]">{user.verifiedLabel}</p>
+        <p className="truncate text-sm text-slate-700">{user.email}</p>
+        <p className="text-xs text-slate-500">{user.verifiedLabel}</p>
       </div>
     ),
-    width: '30%',
+    width: '250px',
   },
   {
     id: 'role',
@@ -46,31 +46,31 @@ export const usersColumns = ({ loadingUserId = null, onToggleCompare, onViewProf
         {formatUserRoleLabel(user.role)}
       </span>
     ),
-    width: '16%',
+    width: '150px',
   },
   {
     id: 'createdAtLabel',
     label: 'Joined',
     accessor: 'createdAtLabel',
-    width: '14%',
+    width: '130px',
   },
   {
     id: 'profileAction',
     label: 'Actions',
-    width: '250px',
+    width: '230px',
     sortable: false,
     render: (user) => (
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex flex-nowrap items-center gap-2">
         <button
           type="button"
-          className={`routes-control ${selectedUserIds.includes(user.id) ? 'routes-control--blue' : ''}`}
+          className={`routes-control h-8 px-2.5 text-xs ${selectedUserIds.includes(user.id) ? 'routes-control--blue' : ''}`}
           onClick={() => onToggleCompare?.(user)}
         >
           {selectedUserIds.includes(user.id) ? 'Selected' : 'Select'}
         </button>
         <button
           type="button"
-          className="routes-control routes-control--blue"
+          className="routes-control routes-control--blue h-8 px-2.5 text-xs"
           disabled={loadingUserId === user.id}
           onClick={() => onViewProfile?.(user)}
         >
@@ -83,9 +83,7 @@ export const usersColumns = ({ loadingUserId = null, onToggleCompare, onViewProf
     id: 'verifiedStatus',
     label: 'Verification',
     defaultHidden: true,
-    render: (user) => (
-      <span className="text-sm text-[#9fb2d0]">{user.isVerified ? 'Verified' : 'Unverified'}</span>
-    ),
-    width: '14%',
+    render: (user) => <span className="text-sm text-slate-500">{user.isVerified ? 'Verified' : 'Unverified'}</span>,
+    width: '130px',
   },
 ]

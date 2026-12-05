@@ -1,13 +1,15 @@
 const methodStyles = {
-  DELETE: 'border-rose-500/25 bg-rose-500/10 text-rose-200',
-  GET: 'border-blue-500/25 bg-blue-500/10 text-blue-200',
-  PATCH: 'border-amber-500/25 bg-amber-500/10 text-amber-100',
-  POST: 'border-emerald-500/25 bg-emerald-500/10 text-emerald-200',
-  PUT: 'border-cyan-500/25 bg-cyan-500/10 text-cyan-200',
+  DELETE: 'border-rose-200 bg-rose-50 text-rose-600',
+  GET: 'border-primary-200 bg-primary-50 text-primary-600',
+  PATCH: 'border-amber-200 bg-amber-50 text-amber-700',
+  POST: 'border-emerald-200 bg-emerald-50 text-emerald-600',
+  PUT: 'border-cyan-200 bg-cyan-50 text-cyan-600',
 }
 
 export const methodBadge = (method) => (
-  <span className={`inline-flex rounded-full border px-2.5 py-1 text-xs font-bold ${methodStyles[method] ?? methodStyles.GET}`}>
+  <span
+    className={`inline-flex rounded-full border px-2.5 py-1 text-xs font-bold ${methodStyles[method] ?? methodStyles.GET}`}
+  >
     {method}
   </span>
 )
@@ -27,7 +29,7 @@ export const routePerformanceColumns = [
     label: 'Max Time (ms)',
     minWidth: '140px',
     render: (row) => (
-      <span className={row.isSlow ? 'font-bold text-rose-300' : 'text-white'}>{row.maxTimeLabel}</span>
+      <span className={row.isSlow ? 'font-bold text-rose-600' : 'text-slate-900'}>{row.maxTimeLabel}</span>
     ),
   },
   { accessor: 'lastSeen', id: 'lastSeen', label: 'Last Seen', minWidth: '180px' },
@@ -76,7 +78,7 @@ export const sqlLogColumns = [
     label: 'Time (ms)',
     minWidth: '120px',
     render: (row) => (
-      <span className={row.isSlow ? 'font-bold text-amber-200' : 'text-white'}>{row.timeLabel}</span>
+      <span className={row.isSlow ? 'font-bold text-amber-700' : 'text-slate-900'}>{row.timeLabel}</span>
     ),
   },
   { accessor: 'userId', id: 'userId', label: 'User', minWidth: '100px' },

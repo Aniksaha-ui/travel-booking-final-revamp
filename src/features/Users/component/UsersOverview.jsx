@@ -1,5 +1,5 @@
 import { BadgeCheck, ShieldCheck, UserRound, UsersRound } from 'lucide-react'
-import { DashboardMetricCard } from '../../../components/ui/DashboardMetricCard'
+import { DashboardMetricCard, MetricGrid } from '../../../components/ui'
 
 export function UsersOverview({ isLoading, metrics }) {
   const items = [
@@ -30,7 +30,7 @@ export function UsersOverview({ isLoading, metrics }) {
   ]
 
   return (
-    <section className="mb-5 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
+    <MetricGrid>
       {items.map((item) => (
         <DashboardMetricCard
           key={item.label}
@@ -40,7 +40,6 @@ export function UsersOverview({ isLoading, metrics }) {
           value={isLoading ? '...' : item.value}
         />
       ))}
-    </section>
+    </MetricGrid>
   )
 }
-

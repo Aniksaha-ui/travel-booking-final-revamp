@@ -125,7 +125,11 @@ const fillMissingDates = (rows, monthValue, sourceRows = rows) => {
   const filledRows = []
   let lastBalance = resolveOpeningBalance(sourceRows, monthStart)
 
-  for (let cursor = monthStart; cursor.isBefore(monthEnd, 'day') || cursor.isSame(monthEnd, 'day'); cursor = cursor.add(1, 'day')) {
+  for (
+    let cursor = monthStart;
+    cursor.isBefore(monthEnd, 'day') || cursor.isSame(monthEnd, 'day');
+    cursor = cursor.add(1, 'day')
+  ) {
     const dateKey = cursor.format('YYYY-MM-DD')
     const matchedRow = rowsByDate.get(dateKey)
 
@@ -278,11 +282,11 @@ export const getDailyBalanceReport = async ({ monthValue = '' } = {}) => {
       (rowDate.isBefore(monthEnd, 'day') || rowDate.isSame(monthEnd, 'day'))
     )
   })
-  const { firstDayLabel, lastDayLabel, rows: filledRows } = fillMissingDates(
-    filteredRows,
-    resolvedMonth,
-    normalizedRows,
-  )
+  const {
+    firstDayLabel,
+    lastDayLabel,
+    rows: filledRows,
+  } = fillMissingDates(filteredRows, resolvedMonth, normalizedRows)
 
   return {
     monthLabel,

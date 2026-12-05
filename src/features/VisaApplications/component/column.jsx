@@ -12,8 +12,8 @@ export const visaApplicationsColumns = [
     label: 'Application No',
     render: (item) => (
       <div>
-        <div className="font-semibold text-white">{item.applicationNoLabel}</div>
-        <div className="mt-1 text-xs text-[#8fa0bd]">Passport: {item.passportNo}</div>
+        <div className="font-semibold text-slate-900">{item.applicationNoLabel}</div>
+        <div className="mt-1 text-xs text-slate-500">Passport: {item.passportNo}</div>
       </div>
     ),
     width: '190px',
@@ -23,9 +23,9 @@ export const visaApplicationsColumns = [
     label: 'Applicant',
     render: (item) => (
       <div>
-        <div className="font-semibold text-white">{item.fullName}</div>
-        <div className="mt-1 text-xs text-[#8fa0bd]">{item.email}</div>
-        <div className="text-xs text-[#8fa0bd]">{item.phone}</div>
+        <div className="font-semibold text-slate-900">{item.fullName}</div>
+        <div className="mt-1 text-xs text-slate-500">{item.email}</div>
+        <div className="text-xs text-slate-500">{item.phone}</div>
       </div>
     ),
     width: '220px',
@@ -35,8 +35,8 @@ export const visaApplicationsColumns = [
     label: 'Package',
     render: (item) => (
       <div>
-        <div className="text-white">{item.packageTitle}</div>
-        <div className="mt-1 text-xs text-[#8fa0bd]">{item.packageSubtitle}</div>
+        <div className="text-slate-900">{item.packageTitle}</div>
+        <div className="mt-1 text-xs text-slate-500">{item.packageSubtitle}</div>
       </div>
     ),
     width: '210px',

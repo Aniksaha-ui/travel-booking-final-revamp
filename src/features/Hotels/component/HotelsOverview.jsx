@@ -1,5 +1,5 @@
 import { BedDouble, Hotel, MapPinned, Star } from 'lucide-react'
-import { DashboardMetricCard } from '../../../components/ui/DashboardMetricCard'
+import { DashboardMetricCard, MetricGrid } from '../../../components/ui'
 
 export function HotelsOverview({ isLoading, metrics }) {
   const metricItems = [
@@ -30,7 +30,7 @@ export function HotelsOverview({ isLoading, metrics }) {
   ]
 
   return (
-    <section className="mb-5 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
+    <MetricGrid>
       {metricItems.map((item) => (
         <DashboardMetricCard
           key={item.label}
@@ -40,6 +40,6 @@ export function HotelsOverview({ isLoading, metrics }) {
           value={isLoading ? '...' : item.value}
         />
       ))}
-    </section>
+    </MetricGrid>
   )
 }

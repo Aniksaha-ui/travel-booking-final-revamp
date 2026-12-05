@@ -16,49 +16,49 @@ const VISA_BOARD_COLUMNS = [
     key: 'draft',
     title: 'Draft',
     description: 'Cases that have started intake but are not yet ready for live processing.',
-    badgeClassName: 'border-slate-500/20 bg-slate-500/10 text-slate-200',
+    badgeClassName: 'border-slate-200 bg-slate-100 text-slate-700',
     dotClassName: 'bg-slate-400',
   },
   {
     key: 'submitted',
     title: 'Submitted',
     description: 'Applications officially lodged and waiting for the desk team to take ownership.',
-    badgeClassName: 'border-blue-500/20 bg-blue-500/10 text-blue-200',
+    badgeClassName: 'border-primary-200 bg-primary-50 text-primary-600',
     dotClassName: 'bg-blue-400',
   },
   {
     key: 'under_review',
     title: 'Under Review',
     description: 'Officer is validating the case, checking data quality, and confirming readiness.',
-    badgeClassName: 'border-cyan-500/20 bg-cyan-500/10 text-cyan-200',
+    badgeClassName: 'border-cyan-200 bg-cyan-50 text-cyan-600',
     dotClassName: 'bg-cyan-400',
   },
   {
     key: 'document_pending',
     title: 'Document Pending',
     description: 'Application is blocked on missing files, corrections, or traveller follow-up.',
-    badgeClassName: 'border-amber-500/20 bg-amber-500/10 text-amber-200',
+    badgeClassName: 'border-amber-200 bg-amber-50 text-amber-700',
     dotClassName: 'bg-amber-400',
   },
   {
     key: 'processing',
     title: 'Processing',
     description: 'Operations team is actively advancing the case through the visa process.',
-    badgeClassName: 'border-indigo-500/20 bg-indigo-500/10 text-indigo-200',
+    badgeClassName: 'border-indigo-200 bg-indigo-50 text-indigo-600',
     dotClassName: 'bg-indigo-400',
   },
   {
     key: 'approved',
     title: 'Approved',
     description: 'Application has successfully cleared processing and reached a positive outcome.',
-    badgeClassName: 'border-emerald-500/20 bg-emerald-500/10 text-emerald-200',
+    badgeClassName: 'border-emerald-200 bg-emerald-50 text-emerald-600',
     dotClassName: 'bg-emerald-400',
   },
   {
     key: 'rejected',
     title: 'Rejected',
     description: 'Case was declined, cancelled, or could not move forward as submitted.',
-    badgeClassName: 'border-rose-500/20 bg-rose-500/10 text-rose-200',
+    badgeClassName: 'border-rose-200 bg-rose-50 text-rose-600',
     dotClassName: 'bg-rose-400',
   },
 ]
@@ -81,12 +81,12 @@ function VisaWorkflowCard({
 
   return (
     <article
-      className={`rounded-lg border border-[#332d30] bg-[#171314] p-4 shadow-sm transition ${
+      className={`rounded-lg border border-slate-200 bg-white p-4 shadow-sm transition ${
         disabled
           ? 'cursor-not-allowed opacity-70'
           : isDragging
-            ? 'cursor-grabbing opacity-50 ring-2 ring-blue-400/30'
-            : 'cursor-grab hover:border-[#4a4348] hover:bg-[#1d181a] active:cursor-grabbing'
+            ? 'cursor-grabbing opacity-50 ring-2 ring-primary-200'
+            : 'cursor-grab hover:border-slate-300 hover:bg-slate-50 active:cursor-grabbing'
       }`}
       draggable={!disabled}
       onDragEnd={onDragEnd}
@@ -94,27 +94,25 @@ function VisaWorkflowCard({
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <div className="text-xs font-bold uppercase text-[#7ea1ff]">
-            #{application.applicationNoLabel}
-          </div>
-          <h3 className="mt-1 text-sm font-semibold text-white">{application.fullName}</h3>
+          <div className="text-xs font-bold uppercase text-primary-600">#{application.applicationNoLabel}</div>
+          <h3 className="mt-1 text-sm font-semibold text-slate-900">{application.fullName}</h3>
         </div>
-        <GripVertical size={16} className="mt-0.5 shrink-0 text-[#62718c]" />
+        <GripVertical size={16} className="mt-0.5 shrink-0 text-slate-500" />
       </div>
 
-      <p className="mt-3 text-sm leading-6 text-[#b4c5df]">{summaryText}</p>
+      <p className="mt-3 text-sm leading-6 text-slate-600">{summaryText}</p>
 
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <VisaApplicationStatusBadge status={formatVisaStatusLabel(boardStatus)} />
         <VisaPaymentStatusBadge status={application.paymentStatusLabel} />
         {isUpdatingStatus ? (
-          <span className="inline-flex items-center rounded-full border border-blue-500/20 bg-blue-500/10 px-2.5 py-1 text-[11px] font-semibold text-blue-100">
+          <span className="inline-flex items-center rounded-full border border-primary-200 bg-primary-50 px-2.5 py-1 text-[11px] font-semibold text-primary-600">
             Updating...
           </span>
         ) : null}
       </div>
 
-      <div className="mt-4 grid gap-2 text-xs text-[#8fa0bd]">
+      <div className="mt-4 grid gap-2 text-xs text-slate-500">
         <div className="flex items-center gap-2">
           <BriefcaseBusiness size={14} />
           <span className="truncate">
@@ -163,18 +161,18 @@ function VisaWorkflowColumn({
 
   return (
     <section
-      className="flex min-h-[520px] flex-col rounded-lg border border-[#332d30] bg-[#231f21]"
+      className="flex min-h-[520px] flex-col rounded-lg border border-slate-200 bg-white"
       onDragOver={(event) => event.preventDefault()}
       onDrop={handleDrop}
     >
-      <header className="border-b border-[#2d282b] px-4 py-4">
+      <header className="border-b border-slate-200 px-4 py-4">
         <div className="flex items-start justify-between gap-3">
           <div>
             <div className="flex items-center gap-2">
               <span className={`h-2.5 w-2.5 rounded-full ${column.dotClassName}`} />
-              <h3 className="text-sm font-bold text-white">{column.title}</h3>
+              <h3 className="text-sm font-bold text-slate-900">{column.title}</h3>
             </div>
-            <p className="mt-2 text-xs leading-5 text-[#8fa0bd]">{column.description}</p>
+            <p className="mt-2 text-xs leading-5 text-slate-500">{column.description}</p>
           </div>
           <span className={`rounded-full border px-2.5 py-1 text-[11px] font-bold ${column.badgeClassName}`}>
             {hasCard ? 1 : 0}
@@ -198,8 +196,8 @@ function VisaWorkflowColumn({
             type="button"
             className={`flex min-h-[160px] flex-1 items-center justify-center rounded-lg border border-dashed px-5 py-8 text-center text-sm font-medium transition ${
               disabled
-                ? 'cursor-not-allowed border-[#2d282b] bg-[#171314] text-[#66758d]'
-                : 'border-[#332d30] bg-[#171314] text-[#8fa0bd] hover:border-[#4f83ff] hover:text-white'
+                ? 'cursor-not-allowed border-slate-200 bg-white text-slate-400'
+                : 'border-slate-200 bg-white text-slate-500 hover:border-primary-600 hover:text-slate-900'
             }`}
             disabled={disabled}
             onClick={() => onDropApplication(column.key)}
@@ -212,12 +210,7 @@ function VisaWorkflowColumn({
   )
 }
 
-export function VisaApplicationKanbanBoard({
-  application,
-  isUpdatingStatus = false,
-  onMoveStatus,
-  selectedStatus,
-}) {
+export function VisaApplicationKanbanBoard({ application, isUpdatingStatus = false, onMoveStatus, selectedStatus }) {
   const [activeDragId, setActiveDragId] = useState(null)
 
   const boardStatus = isUpdatingStatus && selectedStatus ? selectedStatus : application.status
@@ -247,25 +240,25 @@ export function VisaApplicationKanbanBoard({
   return (
     <DashboardSection
       title="Application Workflow"
-      icon={<KanbanSquare size={16} className="text-blue-400" />}
+      icon={<KanbanSquare size={16} className="text-primary-600" />}
       action={
         <div className="flex flex-wrap items-center justify-end gap-2">
           {isUpdatingStatus ? (
-            <span className="rounded-full border border-blue-500/20 bg-blue-500/10 px-2.5 py-1 text-[11px] font-bold text-blue-100">
+            <span className="rounded-full border border-primary-200 bg-primary-50 px-2.5 py-1 text-[11px] font-bold text-primary-600">
               Updating: {formatVisaStatusLabel(boardStatus)}
             </span>
           ) : null}
-          <span className="rounded-full border border-[#332d30] bg-[#171314] px-2.5 py-1 text-[11px] font-bold text-[#9fb2d0]">
+          <span className="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-bold text-slate-500">
             1 application on board
           </span>
         </div>
       }
-      bodyClassName="border-t border-[#2d282b] p-4"
+      bodyClassName="border-t border-slate-200 p-4"
     >
       <div className="flex flex-wrap items-start justify-between gap-3 px-1 pb-4">
-        <p className="max-w-3xl text-sm leading-6 text-[#8fa0bd]">
-          Move the application card between lanes just like the complaint board. Dropping the card
-          or clicking a lane updates the visa status immediately through the admin API.
+        <p className="max-w-3xl text-sm leading-6 text-slate-500">
+          Move the application card between lanes just like the complaint board. Dropping the card or clicking a lane
+          updates the visa status immediately through the admin API.
         </p>
       </div>
 

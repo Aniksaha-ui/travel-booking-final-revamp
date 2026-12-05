@@ -32,11 +32,7 @@ const extractCollection = (payload) => {
 
 const ensureTicketPayload = (payload, fallbackMessage) => {
   const executionStatus =
-    payload?.status ??
-    payload?.isExecute ??
-    payload?.isExecture ??
-    payload?.data?.status ??
-    payload?.data?.data?.status
+    payload?.status ?? payload?.isExecute ?? payload?.isExecture ?? payload?.data?.status ?? payload?.data?.data?.status
 
   if (executionStatus === false) {
     throw new Error(payload?.message || fallbackMessage)
@@ -50,10 +46,7 @@ const ensureTicketPayload = (payload, fallbackMessage) => {
 }
 
 const fetchTicketPage = async (page = 1) =>
-  ensureTicketPayload(
-    await apiRequest(`${API_URLS.tickets.list}?page=${page}`),
-    'Unable to load tickets.',
-  )
+  ensureTicketPayload(await apiRequest(`${API_URLS.tickets.list}?page=${page}`), 'Unable to load tickets.')
 
 export const getTickets = async () => {
   const firstPayload = await fetchTicketPage(1)
@@ -62,9 +55,7 @@ export const getTickets = async () => {
 
   const remainingPayloads =
     lastPage > 1
-      ? await Promise.all(
-          Array.from({ length: lastPage - 1 }, (_, index) => fetchTicketPage(index + 2)),
-        )
+      ? await Promise.all(Array.from({ length: lastPage - 1 }, (_, index) => fetchTicketPage(index + 2)))
       : []
 
   const mergedRows = [...rows]
@@ -91,9 +82,6 @@ export const updateTicketStatus = async (ticketId, { resolvedRemarks = '', resol
 
   return {
     message:
-      payload?.message ||
-      payload?.data?.message ||
-      payload?.data?.data?.message ||
-      'Ticket updated successfully.',
+      payload?.message || payload?.data?.message || payload?.data?.data?.message || 'Ticket updated successfully.',
   }
 }

@@ -1,17 +1,6 @@
 import { BarChart3, Landmark, PieChart as PieChartIcon, Wallet } from 'lucide-react'
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  Cell,
-  Pie,
-  PieChart,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from 'recharts'
-import { DashboardMetricCard } from '../../../components/ui/DashboardMetricCard'
+import { Bar, BarChart, CartesianGrid, Cell, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
+import { DashboardMetricCard, MetricGrid } from '../../../components/ui'
 import { DashboardSection } from '../../../components/ui/DashboardSection'
 
 function TooltipCard({ active, label, payload }) {
@@ -22,17 +11,17 @@ function TooltipCard({ active, label, payload }) {
   const item = payload[0]?.payload
 
   return (
-    <div className="min-w-[200px] rounded-lg border border-[#332d30] bg-[#171314] px-4 py-3 text-xs shadow-2xl">
-      <p className="mb-3 font-bold text-white">{item?.accountName ?? label ?? item?.label}</p>
+    <div className="min-w-[200px] rounded-lg border border-slate-200 bg-white px-4 py-3 text-xs shadow-2xl">
+      <p className="mb-3 font-bold text-slate-900">{item?.accountName ?? label ?? item?.label}</p>
       <div className="space-y-2">
         <div className="flex items-center justify-between gap-3">
-          <span className="text-[#b4c5df]">Amount</span>
-          <span className="font-semibold text-white">{item?.amountLabel ?? 'BDT 0.00'}</span>
+          <span className="text-slate-600">Amount</span>
+          <span className="font-semibold text-slate-900">{item?.amountLabel ?? 'BDT 0.00'}</span>
         </div>
         {item?.countLabel ? (
           <div className="flex items-center justify-between gap-3">
-            <span className="text-[#b4c5df]">Accounts</span>
-            <span className="font-semibold text-white">{item.countLabel}</span>
+            <span className="text-slate-600">Accounts</span>
+            <span className="font-semibold text-slate-900">{item.countLabel}</span>
           </div>
         ) : null}
       </div>
@@ -42,7 +31,7 @@ function TooltipCard({ active, label, payload }) {
 
 function renderEmptyState(message) {
   return (
-    <div className="flex min-h-[280px] items-center justify-center px-5 py-8 text-center text-sm font-medium text-[#8fa0bd]">
+    <div className="flex min-h-[280px] items-center justify-center px-5 py-8 text-center text-sm font-medium text-slate-500">
       {message}
     </div>
   )
@@ -78,7 +67,7 @@ export function AccountBalanceOverview({ isLoading, metrics }) {
 
   return (
     <>
-      <section className="mb-5 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
+      <MetricGrid>
         {metricItems.map((item) => (
           <DashboardMetricCard
             key={item.label}
@@ -88,18 +77,18 @@ export function AccountBalanceOverview({ isLoading, metrics }) {
             value={isLoading ? '...' : item.value}
           />
         ))}
-      </section>
+      </MetricGrid>
 
       <section className="mb-6 grid gap-4 xl:grid-cols-[minmax(0,1.45fr)_minmax(320px,0.95fr)]">
         <DashboardSection
           title="Balance by Account"
-          icon={<BarChart3 size={16} className="text-blue-400" />}
+          icon={<BarChart3 size={16} className="text-primary-600" />}
           action={
-            <span className="rounded-full border border-[#332d30] bg-[#171314] px-2.5 py-1 text-[11px] font-bold text-[#9fb2d0]">
+            <span className="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-bold text-slate-500">
               Largest: {isLoading ? 'Loading...' : metrics.largestAccountNameLabel}
             </span>
           }
-          bodyClassName="border-t border-[#2d282b] p-5"
+          bodyClassName="border-t border-slate-200 p-5"
         >
           {isLoading ? (
             renderEmptyState('Loading account balance distribution...')
@@ -111,18 +100,18 @@ export function AccountBalanceOverview({ isLoading, metrics }) {
                   layout="vertical"
                   margin={{ top: 8, right: 12, left: 24, bottom: 0 }}
                 >
-                  <CartesianGrid stroke="#2d282b" strokeDasharray="3 3" horizontal={false} />
-                  <XAxis axisLine={false} tick={{ fill: '#8fa0bd', fontSize: 11 }} tickLine={false} type="number" />
+                  <CartesianGrid stroke="#e2e8f0" strokeDasharray="3 3" horizontal={false} />
+                  <XAxis axisLine={false} tick={{ fill: '#64748b', fontSize: 11 }} tickLine={false} type="number" />
                   <YAxis
                     axisLine={false}
                     dataKey="accountName"
-                    tick={{ fill: '#8fa0bd', fontSize: 11 }}
+                    tick={{ fill: '#64748b', fontSize: 11 }}
                     tickLine={false}
                     type="category"
                     width={140}
                   />
-                  <Tooltip cursor={{ fill: 'rgb(255 255 255 / 0.03)' }} content={<TooltipCard />} />
-                  <Bar dataKey="amount" fill="#4f83ff" radius={[0, 8, 8, 0]} maxBarSize={24} />
+                  <Tooltip cursor={{ fill: 'rgb(15 23 42 / 0.04)' }} content={<TooltipCard />} />
+                  <Bar dataKey="amount" fill="#295cab" radius={[0, 8, 8, 0]} maxBarSize={24} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -133,13 +122,13 @@ export function AccountBalanceOverview({ isLoading, metrics }) {
 
         <DashboardSection
           title="Type Mix"
-          icon={<PieChartIcon size={16} className="text-emerald-400" />}
+          icon={<PieChartIcon size={16} className="text-emerald-600" />}
           action={
-            <span className="rounded-full border border-[#332d30] bg-[#171314] px-2.5 py-1 text-[11px] font-bold text-[#9fb2d0]">
+            <span className="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-bold text-slate-500">
               Dominant: {isLoading ? 'Loading...' : metrics.dominantTypeLabel}
             </span>
           }
-          bodyClassName="border-t border-[#2d282b] p-5"
+          bodyClassName="border-t border-slate-200 p-5"
         >
           {isLoading ? (
             renderEmptyState('Loading account type mix...')
@@ -168,15 +157,15 @@ export function AccountBalanceOverview({ isLoading, metrics }) {
 
               <div className="grid gap-3">
                 {metrics.typeChartItems.map((item) => (
-                  <article key={item.key} className="rounded-lg border border-[#332d30] bg-[#171314] p-4">
+                  <article key={item.key} className="rounded-lg border border-slate-200 bg-white p-4">
                     <div className="flex items-center justify-between gap-3">
                       <div className="flex items-center gap-3">
                         <span className="h-3 w-3 rounded-full" style={{ backgroundColor: item.color }} />
-                        <span className="text-sm font-semibold text-white">{item.label}</span>
+                        <span className="text-sm font-semibold text-slate-900">{item.label}</span>
                       </div>
-                      <span className="text-sm font-bold text-[#c5d9f7]">{item.amountLabel}</span>
+                      <span className="text-sm font-bold text-slate-700">{item.amountLabel}</span>
                     </div>
-                    <p className="mt-2 text-xs font-medium text-[#8fa0bd]">{item.countLabel} linked accounts</p>
+                    <p className="mt-2 text-xs font-medium text-slate-500">{item.countLabel} linked accounts</p>
                   </article>
                 ))}
               </div>

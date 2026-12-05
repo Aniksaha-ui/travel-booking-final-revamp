@@ -1,9 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useToast } from '../../../components/common/Toaster'
-import {
-  emptyTripPerformanceData,
-  getTripPerformanceReport,
-} from '../service/tripPerformanceService'
+import { emptyTripPerformanceData, getTripPerformanceReport } from '../service/tripPerformanceService'
 
 export default function useTripPerformanceReport() {
   const toast = useToast()

@@ -18,8 +18,8 @@ export const refundColumns = [
     label: 'Trip',
     render: (refund) => (
       <div>
-        <div className="font-semibold text-white">{refund.tripName}</div>
-        <div className="mt-1 text-xs text-[#8fa0bd]">{refund.seatCountLabel}</div>
+        <div className="font-semibold text-slate-900">{refund.tripName}</div>
+        <div className="mt-1 text-xs text-slate-500">{refund.seatCountLabel}</div>
       </div>
     ),
     width: '230px',
@@ -27,15 +27,13 @@ export const refundColumns = [
   {
     id: 'seats',
     label: 'Seats',
-    render: (refund) => (
-      <span className="font-mono text-xs text-[#9ed5ff]">{refund.seatIds}</span>
-    ),
+    render: (refund) => <span className="font-mono text-xs text-primary-700">{refund.seatIds}</span>,
     width: '180px',
   },
   {
     id: 'reason',
     label: 'Refund Reason',
-    render: (refund) => <span className="text-[#b4c5df]">{refund.reasonPreview}</span>,
+    render: (refund) => <span className="text-slate-600">{refund.reasonPreview}</span>,
     width: '320px',
   },
   {

@@ -3,14 +3,7 @@ import { useFieldArray, useForm, useWatch } from 'react-hook-form'
 import { PACKAGE_FORM_DEFAULT_VALUES } from '../constants/packages.constants.jsx'
 import { packageFieldRules } from '../validation/packageValidation'
 
-export function PackageFormModal({
-  guideOptions,
-  isMutating,
-  onClose,
-  onSubmit,
-  optionsLoading,
-  tripOptions,
-}) {
+export function PackageFormModal({ guideOptions, isMutating, onClose, onSubmit, optionsLoading, tripOptions }) {
   const getOptionId = (option) => option.id ?? option.user_id ?? option.guide_id ?? option.trip_id ?? ''
   const getOptionLabel = (option) => option.name ?? option.guide_name ?? option.trip_name ?? ''
   const {
@@ -69,11 +62,7 @@ export function PackageFormModal({
             <div className="package-form-grid">
               <label className="crud-field package-form-grid__wide">
                 <span>Package Name</span>
-                <input
-                  type="text"
-                  placeholder="Enter package name"
-                  {...register('name', packageFieldRules.name)}
-                />
+                <input type="text" placeholder="Enter package name" {...register('name', packageFieldRules.name)} />
                 {errors.name ? <small>{errors.name.message}</small> : null}
               </label>
 
@@ -172,9 +161,7 @@ export function PackageFormModal({
                       placeholder="Airport pickup, breakfast, guide support..."
                       {...register(`inclusions.${index}.value`, packageFieldRules.inclusion)}
                     />
-                    {errors.inclusions?.[index]?.value ? (
-                      <small>{errors.inclusions[index].value.message}</small>
-                    ) : null}
+                    {errors.inclusions?.[index]?.value ? <small>{errors.inclusions[index].value.message}</small> : null}
                   </label>
                   <button
                     type="button"
@@ -212,9 +199,7 @@ export function PackageFormModal({
                       placeholder="Visa fee, personal shopping, room service..."
                       {...register(`exclusions.${index}.value`, packageFieldRules.exclusion)}
                     />
-                    {errors.exclusions?.[index]?.value ? (
-                      <small>{errors.exclusions[index].value.message}</small>
-                    ) : null}
+                    {errors.exclusions?.[index]?.value ? <small>{errors.exclusions[index].value.message}</small> : null}
                   </label>
                   <button
                     type="button"
@@ -287,11 +272,7 @@ export function PackageFormModal({
           <button type="button" className="crud-button crud-button--ghost" onClick={onClose}>
             Cancel
           </button>
-          <button
-            type="submit"
-            className="crud-button crud-button--primary"
-            disabled={isSubmitting || isMutating}
-          >
+          <button type="submit" className="crud-button crud-button--primary" disabled={isSubmitting || isMutating}>
             {isSubmitting || isMutating ? 'Saving...' : 'Create Package'}
           </button>
         </footer>

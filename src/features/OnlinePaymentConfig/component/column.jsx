@@ -2,7 +2,7 @@ export const onlinePaymentConfigColumns = [
   {
     id: 'id',
     label: 'Config ID',
-    render: (configuration) => <span className="font-semibold text-white">#{configuration.id}</span>,
+    render: (configuration) => <span className="font-semibold text-slate-900">#{configuration.id}</span>,
     width: '120px',
   },
   {
@@ -10,8 +10,8 @@ export const onlinePaymentConfigColumns = [
     label: 'Payment For',
     render: (configuration) => (
       <div className="space-y-1">
-        <p className="font-semibold text-white">{configuration.paymentForLabel}</p>
-        <p className="text-xs text-[#7d8ca5]">{configuration.statusDescription}</p>
+        <p className="font-semibold text-slate-900">{configuration.paymentForLabel}</p>
+        <p className="text-xs text-slate-500">{configuration.statusDescription}</p>
       </div>
     ),
     width: '40%',
@@ -29,4 +29,3 @@ export const onlinePaymentConfigColumns = [
     width: '18%',
   },
 ]
-

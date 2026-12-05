@@ -54,22 +54,22 @@ export const getUserRoleToneClassName = (role) => {
   const roleKey = normalizeRoleKey(role)
 
   if (roleKey.includes('super') && roleKey.includes('admin')) {
-    return 'border-violet-500/20 bg-violet-500/10 text-violet-100'
+    return 'border-violet-200 bg-violet-50 text-violet-600'
   }
 
   if (roleKey.includes('admin')) {
-    return 'border-blue-500/20 bg-blue-500/10 text-blue-100'
+    return 'border-primary-200 bg-primary-50 text-primary-600'
   }
 
   if (roleKey.includes('manager') || roleKey.includes('operator')) {
-    return 'border-cyan-500/20 bg-cyan-500/10 text-cyan-100'
+    return 'border-cyan-200 bg-cyan-50 text-cyan-600'
   }
 
   if (roleKey.includes('staff') || roleKey.includes('agent')) {
-    return 'border-emerald-500/20 bg-emerald-500/10 text-emerald-100'
+    return 'border-emerald-200 bg-emerald-50 text-emerald-600'
   }
 
-  return 'border-amber-500/20 bg-amber-500/10 text-amber-100'
+  return 'border-amber-200 bg-amber-50 text-amber-700'
 }
 
 const buildInitials = (name, email) => {
@@ -188,29 +188,24 @@ export const formatUserProfilePercentage = (value, fractionDigits = 2) => {
   return `${amount.toFixed(fractionDigits)}%`
 }
 
-const normalizeStatusKey = (value) =>
-  normalizeText(value, '')
-    .toLowerCase()
-    .replace(/\s+/g, '_')
+const normalizeStatusKey = (value) => normalizeText(value, '').toLowerCase().replace(/\s+/g, '_')
 
 export const getUserProfileStatusToneClassName = (status) => {
   const statusKey = normalizeStatusKey(status)
 
-  if (
-    ['paid', 'confirmed', 'resolved', 'approved', 'closed', 'checked_in', 'active'].includes(statusKey)
-  ) {
-    return 'border-emerald-500/20 bg-emerald-500/10 text-emerald-100'
+  if (['paid', 'confirmed', 'resolved', 'approved', 'closed', 'checked_in', 'active'].includes(statusKey)) {
+    return 'border-emerald-200 bg-emerald-50 text-emerald-600'
   }
 
   if (['pending', 'submitted', 'processing', 'open'].includes(statusKey)) {
-    return 'border-amber-500/20 bg-amber-500/10 text-amber-100'
+    return 'border-amber-200 bg-amber-50 text-amber-700'
   }
 
   if (['cancelled', 'cancle_booking', 'rejected', 'declined'].includes(statusKey)) {
-    return 'border-rose-500/20 bg-rose-500/10 text-rose-100'
+    return 'border-rose-200 bg-rose-50 text-rose-600'
   }
 
-  return 'border-slate-500/20 bg-slate-500/10 text-slate-100'
+  return 'border-slate-200 bg-slate-100 text-slate-700'
 }
 
 const normalizeBookingDisplayTitle = (booking) =>

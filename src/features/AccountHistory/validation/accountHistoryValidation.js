@@ -9,4 +9,3 @@ export const validateAccountHistoryDateRange = ({ endDate, startDate }) => {
 
   return ''
 }
-

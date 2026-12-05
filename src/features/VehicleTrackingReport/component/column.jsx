@@ -12,8 +12,8 @@ export const vehicleTrackingReportColumns = [
     label: 'Trip',
     render: (item) => (
       <div>
-        <div className="font-semibold text-white">{item.tripName}</div>
-        <div className="mt-1 text-xs text-[#8fa0bd]">{item.periodLabel}</div>
+        <div className="font-semibold text-slate-900">{item.tripName}</div>
+        <div className="mt-1 text-xs text-slate-500">{item.periodLabel}</div>
       </div>
     ),
     width: '220px',
@@ -23,8 +23,8 @@ export const vehicleTrackingReportColumns = [
     label: 'Vehicle',
     render: (item) => (
       <div>
-        <div className="font-semibold text-white">{item.vehicleName}</div>
-        <div className="mt-1 text-xs text-[#8fa0bd]">{item.durationLabel}</div>
+        <div className="font-semibold text-slate-900">{item.vehicleName}</div>
+        <div className="mt-1 text-xs text-slate-500">{item.durationLabel}</div>
       </div>
     ),
     width: '200px',

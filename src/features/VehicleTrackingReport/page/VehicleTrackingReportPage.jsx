@@ -10,6 +10,7 @@ import { VehicleTrackingReportOverview } from '../component/VehicleTrackingRepor
 import { VEHICLE_TRACKING_REPORT_COPY } from '../constants/vehicleTrackingReport.constants'
 import useVehicleTrackingReport from '../hooks/useVehicleTrackingReport'
 import { validateVehicleTrackingDateRange } from '../validation/vehicleTrackingReportValidation'
+import { Alert, PageContainer, PageHeader, PageHeaderMeta } from '../../../components/ui'
 
 const formatHeaderDate = (value) => {
   const parsedDate = dayjs(value)
@@ -65,70 +66,59 @@ export default function VehicleTrackingReportPage() {
   }
 
   return (
-    <main className="routes-page">
-      <div className="routes-page__inner">
-        <ReportHubBackLink />
-        <header className="routes-page__header">
-          <div className="flex flex-wrap items-start justify-between gap-4">
-            <div>
-              <div className="routes-page__title">
-                <BusFront size={20} color="#4f83ff" />
-                <h1>{VEHICLE_TRACKING_REPORT_COPY.title}</h1>
-              </div>
-              <p className="routes-page__subtitle">{VEHICLE_TRACKING_REPORT_COPY.subtitle}</p>
-            </div>
+    <PageContainer>
+      <PageHeader
+        icon={BusFront}
+        eyebrow="Fleet report"
+        title={VEHICLE_TRACKING_REPORT_COPY.title}
+        description={VEHICLE_TRACKING_REPORT_COPY.subtitle}
+        back={<ReportHubBackLink />}
+        meta={<PageHeaderMeta icon={BusFront}>{headerWindowLabel}</PageHeaderMeta>}
+      />
 
-            <div className="inline-flex h-10 items-center gap-2 rounded-lg border border-[#332d30] bg-[#171314] px-4 text-sm font-semibold text-[#c5d9f7]">
-              <BusFront size={16} />
-              <span>{headerWindowLabel}</span>
-            </div>
-          </div>
-        </header>
+      <VehicleTrackingReportOverview isLoading={isLoading} rows={rows} />
+      <Alert>{error}</Alert>
 
-        <VehicleTrackingReportOverview isLoading={isLoading} rows={rows} />
-        {error ? <p className="month-balance-alert">{error}</p> : null}
-
-        <AdminDataTable
-          actions={
-            <AdminTableButton className={isLoading ? 'opacity-60' : ''} disabled={isLoading} onClick={refresh}>
-              <RefreshCcw size={14} />
-              Refresh
-            </AdminTableButton>
+      <AdminDataTable
+        actions={
+          <AdminTableButton className={isLoading ? 'opacity-60' : ''} disabled={isLoading} onClick={refresh}>
+            <RefreshCcw size={14} />
+            Refresh
+          </AdminTableButton>
+        }
+        columns={vehicleTrackingReportColumns}
+        data={rows}
+        emptyMessage="No vehicle tracking records found for this filter."
+        filters={
+          <VehicleTrackingReportFilters
+            draftEndDate={draftEndDate}
+            draftStartDate={draftStartDate}
+            hasActiveRange={hasActiveRange}
+            isLoading={isLoading}
+            onApply={handleApplyFilters}
+            onClear={handleClearFilters}
+            onEndDateChange={setDraftEndDate}
+            onStartDateChange={setDraftStartDate}
+          />
+        }
+        isLoading={isLoading}
+        onPageChange={setPage}
+        onSearchChange={(value) => {
+          if (page !== 1) {
+            setPage(1)
           }
-          columns={vehicleTrackingReportColumns}
-          data={rows}
-          emptyMessage="No vehicle tracking records found for this filter."
-          filters={
-            <VehicleTrackingReportFilters
-              draftEndDate={draftEndDate}
-              draftStartDate={draftStartDate}
-              hasActiveRange={hasActiveRange}
-              isLoading={isLoading}
-              onApply={handleApplyFilters}
-              onClear={handleClearFilters}
-              onEndDateChange={setDraftEndDate}
-              onStartDateChange={setDraftStartDate}
-            />
-          }
-          isLoading={isLoading}
-          onPageChange={setPage}
-          onSearchChange={(value) => {
-            if (page !== 1) {
-              setPage(1)
-            }
 
-            setSearch(value)
-          }}
-          pagination={pagination}
-          resultLabel={
-            pagination
-              ? `Showing ${pagination.from}-${pagination.to} of ${pagination.total} tracking entries`
-              : `Showing ${rows.length} tracking entries`
-          }
-          search={search}
-          searchPlaceholder={VEHICLE_TRACKING_REPORT_COPY.searchPlaceholder}
-        />
-      </div>
-    </main>
+          setSearch(value)
+        }}
+        pagination={pagination}
+        resultLabel={
+          pagination
+            ? `Showing ${pagination.from}-${pagination.to} of ${pagination.total} tracking entries`
+            : `Showing ${rows.length} tracking entries`
+        }
+        search={search}
+        searchPlaceholder={VEHICLE_TRACKING_REPORT_COPY.searchPlaceholder}
+      />
+    </PageContainer>
   )
 }

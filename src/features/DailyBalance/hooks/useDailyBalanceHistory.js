@@ -1,9 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useToast } from '../../../components/common/Toaster'
-import {
-  emptyDailyBalanceHistory,
-  getDailyBalanceHistory,
-} from '../service/dailyBalanceService'
+import { emptyDailyBalanceHistory, getDailyBalanceHistory } from '../service/dailyBalanceService'
 
 export default function useDailyBalanceHistory() {
   const toast = useToast()

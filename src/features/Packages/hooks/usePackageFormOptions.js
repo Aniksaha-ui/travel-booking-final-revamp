@@ -1,9 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useToast } from '../../../components/common/Toaster'
-import {
-  fetchPackageGuideDropdown,
-  fetchPackageTripDropdown,
-} from '../service/packagesService'
+import { fetchPackageGuideDropdown, fetchPackageTripDropdown } from '../service/packagesService'
 
 export default function usePackageFormOptions() {
   const toast = useToast()
@@ -18,10 +15,7 @@ export default function usePackageFormOptions() {
       setIsLoading(true)
 
       try {
-        const [guideRows, tripRows] = await Promise.all([
-          fetchPackageGuideDropdown(),
-          fetchPackageTripDropdown(),
-        ])
+        const [guideRows, tripRows] = await Promise.all([fetchPackageGuideDropdown(), fetchPackageTripDropdown()])
 
         if (!mounted) {
           return
@@ -57,4 +51,3 @@ export default function usePackageFormOptions() {
     trips,
   }
 }
-

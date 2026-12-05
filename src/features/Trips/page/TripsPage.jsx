@@ -5,8 +5,8 @@ import { useToast } from '../../../components/common/Toaster'
 import { fetchRouteDropdown } from '../../Routes/service/routesService'
 import { fetchVehicleDropdown } from '../../Vehicles/service/vehiclesService'
 import { tripColumns } from '../component/column.jsx'
-import { TripUsersModal } from '../component/TripUserModal.jsx'
-import { TripSummaryModal } from '../component/TripSummaryModal.jsx'
+import { TripUsersDrawer } from '../component/TripUsersDrawer.jsx'
+import { TripSummaryDrawer } from '../component/TripSummaryDrawer.jsx'
 import { TRIPS_PAGE_COPY, toTripFormData, tripFields } from '../constants/trips.constants.jsx'
 import useTrips from '../hooks/useTrips'
 
@@ -154,8 +154,18 @@ export default function TripsPage() {
     return {
       ...trip,
       ...tripData,
-      vehicle_id: resolveOptionId(formOptions.vehicles, tripData.vehicle_id ?? trip.vehicle_id, tripData.vehicle_name ?? trip.vehicle_name, 'vehicle_name'),
-      route_id: resolveOptionId(formOptions.routes, tripData.route_id ?? trip.route_id, tripData.route_name ?? trip.route_name, 'route_name'),
+      vehicle_id: resolveOptionId(
+        formOptions.vehicles,
+        tripData.vehicle_id ?? trip.vehicle_id,
+        tripData.vehicle_name ?? trip.vehicle_name,
+        'vehicle_name',
+      ),
+      route_id: resolveOptionId(
+        formOptions.routes,
+        tripData.route_id ?? trip.route_id,
+        tripData.route_name ?? trip.route_name,
+        'route_name',
+      ),
       departure_time: formatDateInputValue(tripData.departure_time ?? trip.departure_time),
       arrival_time: formatDateInputValue(tripData.arrival_time ?? trip.arrival_time),
       departure_at: formatTimeInputValue(tripData.departure_at ?? trip.departure_at),
@@ -252,7 +262,7 @@ export default function TripsPage() {
       />
 
       {summaryState.open ? (
-        <TripSummaryModal
+        <TripSummaryDrawer
           data={summaryState.data}
           loading={summaryState.loading}
           onClose={() => setSummaryState((currentState) => ({ ...currentState, open: false }))}
@@ -261,7 +271,7 @@ export default function TripsPage() {
       ) : null}
 
       {usersState.open ? (
-        <TripUsersModal
+        <TripUsersDrawer
           loading={usersState.loading}
           onClose={() => setUsersState((currentState) => ({ ...currentState, open: false }))}
           trip={usersState.trip}

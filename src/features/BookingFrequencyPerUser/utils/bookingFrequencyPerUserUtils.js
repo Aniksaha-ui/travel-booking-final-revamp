@@ -35,9 +35,7 @@ const formatDate = (value) => {
 }
 
 const buildCustomerInitials = (name) => {
-  const parts = normalizeText(name, 'Customer')
-    .split(/\s+/)
-    .filter(Boolean)
+  const parts = normalizeText(name, 'Customer').split(/\s+/).filter(Boolean)
 
   if (!parts.length) {
     return 'CU'
@@ -98,7 +96,9 @@ export const buildBookingFrequencySummary = (rows = []) => {
     longestActiveCustomerLabel: longestActiveCustomer
       ? `${longestActiveCustomer.customerName} - ${longestActiveCustomer.activeDaysLabel}`
       : 'No active span',
-    topCustomerLabel: topCustomer ? `${topCustomer.customerName} - ${topCustomer.bookingCountLabel}` : 'No customer data',
+    topCustomerLabel: topCustomer
+      ? `${topCustomer.customerName} - ${topCustomer.bookingCountLabel}`
+      : 'No customer data',
     totalActiveDaysLabel: formatCompactCount(totalActiveDays),
     totalBookingsLabel: formatCompactCount(totalBookings),
     totalCustomersLabel: formatCompactCount(totalCustomers),

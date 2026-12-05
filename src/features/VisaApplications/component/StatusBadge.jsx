@@ -1,7 +1,4 @@
-import {
-  getPaymentStatusToneClassName,
-  getVisaStatusToneClassName,
-} from '../utils/visaApplicationsUtils'
+import { getPaymentStatusToneClassName, getVisaStatusToneClassName } from '../utils/visaApplicationsUtils'
 
 export function VisaApplicationStatusBadge({ status }) {
   return (

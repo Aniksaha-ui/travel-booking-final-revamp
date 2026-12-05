@@ -19,7 +19,6 @@ export const customerValueColumns = [
     id: 'netSpentLabel',
     label: 'Total Net Amount Spent',
     width: '18%',
-    render: (item) => <span className="font-bold text-emerald-300">{item.netSpentLabel}</span>,
+    render: (item) => <span className="font-bold text-emerald-600">{item.netSpentLabel}</span>,
   },
 ]
-

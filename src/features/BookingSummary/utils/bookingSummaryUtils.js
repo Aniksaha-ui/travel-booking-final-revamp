@@ -54,10 +54,7 @@ export const normalizeBookingSummaryRow = (item = {}, index = 0, totalBookings =
 }
 
 export const normalizeBookingSummaryRows = (items = []) => {
-  const totalBookings = items.reduce(
-    (sum, item) => sum + toNumber(item.total_booking ?? item.totalBooking),
-    0,
-  )
+  const totalBookings = items.reduce((sum, item) => sum + toNumber(item.total_booking ?? item.totalBooking), 0)
 
   return items.map((item, index) => normalizeBookingSummaryRow(item, index, totalBookings))
 }
@@ -68,9 +65,7 @@ export const buildBookingSummary = (rows = []) => {
   }
 
   const totalBookings = rows.reduce((sum, row) => sum + row.totalBooking, 0)
-  const highestBookingType = [...rows].sort(
-    (firstRow, secondRow) => secondRow.totalBooking - firstRow.totalBooking,
-  )[0]
+  const highestBookingType = [...rows].sort((firstRow, secondRow) => secondRow.totalBooking - firstRow.totalBooking)[0]
 
   return {
     chartRows: rows.map((row) => ({

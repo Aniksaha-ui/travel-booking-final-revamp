@@ -62,4 +62,3 @@ export const deleteBlog = async (blogId) =>
     }),
     'Unable to delete blog.',
   )
-

@@ -2,19 +2,19 @@ export const accountBalanceColumns = [
   {
     id: 'accountName',
     label: 'Account Name',
-    render: (item) => <span className="font-semibold text-white">{item.accountName}</span>,
+    render: (item) => <span className="font-semibold text-slate-900">{item.accountName}</span>,
     width: '240px',
   },
   {
     id: 'accountNumber',
     label: 'Account Number',
-    render: (item) => <span className="font-mono text-[#c5d9f7]">{item.accountNumber}</span>,
+    render: (item) => <span className="font-mono text-slate-700">{item.accountNumber}</span>,
     width: '180px',
   },
   {
     id: 'amount',
     label: 'Amount',
-    render: (item) => <span className="font-semibold text-white">{item.amountLabel}</span>,
+    render: (item) => <span className="font-semibold text-slate-900">{item.amountLabel}</span>,
     width: '150px',
   },
   {
@@ -30,4 +30,3 @@ export const accountBalanceColumns = [
     width: '150px',
   },
 ]
-

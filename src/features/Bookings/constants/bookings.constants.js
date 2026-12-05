@@ -22,9 +22,9 @@ export const BOOKING_TYPE_LABELS = {
 }
 
 export const BOOKING_TYPE_COLORS = {
-  hotel: '#22d3ee',
-  other: '#a78bfa',
-  package: '#f59e0b',
-  trip: '#60a5fa',
-  visa: '#34d399',
+  hotel: '#0891b2',
+  other: '#7c3aed',
+  package: '#d97706',
+  trip: '#6c93ce',
+  visa: '#059669',
 }

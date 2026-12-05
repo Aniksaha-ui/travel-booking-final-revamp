@@ -16,8 +16,8 @@ export const menuItemsColumns = [
     label: 'Menu Item',
     render: (item) => (
       <div className="space-y-1">
-        <p className="font-semibold text-white">{item.title}</p>
-        <p className="text-xs text-[#7d8ca5]">Menu ID: {item.id}</p>
+        <p className="font-semibold text-slate-900">{item.title}</p>
+        <p className="text-xs text-slate-500">Menu ID: {item.id}</p>
       </div>
     ),
     width: '22%',
@@ -27,8 +27,8 @@ export const menuItemsColumns = [
     label: 'Path',
     render: (item) => (
       <div className="space-y-1">
-        <code className="rounded-md bg-[#211d20] px-2 py-1 text-[11px] text-[#c5d9f7]">{item.path}</code>
-        <p className="text-xs text-[#7d8ca5]">{item.roleSummaryLabel}</p>
+        <code className="rounded-md bg-slate-50 px-2 py-1 text-[11px] text-slate-700">{item.path}</code>
+        <p className="text-xs text-slate-500">{item.roleSummaryLabel}</p>
       </div>
     ),
     width: '28%',
@@ -37,7 +37,7 @@ export const menuItemsColumns = [
     id: 'icon',
     label: 'Icon',
     render: (item) => (
-      <span className="inline-flex items-center rounded-full border border-blue-500/20 bg-blue-500/10 px-2.5 py-1 text-[11px] font-semibold text-blue-100">
+      <span className="inline-flex items-center rounded-full border border-primary-200 bg-primary-50 px-2.5 py-1 text-[11px] font-semibold text-primary-600">
         {item.icon}
       </span>
     ),
@@ -60,7 +60,7 @@ export const menuItemsColumns = [
   {
     id: 'order',
     label: 'Order',
-    render: (item) => <span className="text-sm font-semibold text-[#dbe7fb]">{item.order}</span>,
+    render: (item) => <span className="text-sm font-semibold text-slate-700">{item.order}</span>,
     width: '10%',
   },
   {

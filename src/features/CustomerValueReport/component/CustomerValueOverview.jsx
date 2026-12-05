@@ -1,6 +1,6 @@
 import { BarChart3, ReceiptText, Ticket, Trophy, Wallet } from 'lucide-react'
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
-import { DashboardMetricCard } from '../../../components/ui/DashboardMetricCard'
+import { DashboardMetricCard, MetricGrid } from '../../../components/ui'
 import { DashboardSection } from '../../../components/ui/DashboardSection'
 import { formatCurrency } from '../utils/customerValueReportUtils'
 
@@ -19,32 +19,32 @@ function TopCustomerTooltip({ active, payload }) {
   const item = payload[0]?.payload
 
   return (
-    <div className="min-w-[220px] rounded-lg border border-[#332d30] bg-[#171314] px-4 py-3 text-xs shadow-2xl">
-      <p className="mb-3 font-bold text-white">{item?.customerName}</p>
+    <div className="min-w-[220px] rounded-lg border border-slate-200 bg-white px-4 py-3 text-xs shadow-2xl">
+      <p className="mb-3 font-bold text-slate-900">{item?.customerName}</p>
       <div className="space-y-2">
         <div className="flex items-center justify-between gap-3">
-          <span className="text-[#b4c5df]">Net Spent</span>
-          <span className="font-semibold text-white">{item?.netSpentLabel ?? 'BDT 0.00'}</span>
+          <span className="text-slate-600">Net Spent</span>
+          <span className="font-semibold text-slate-900">{item?.netSpentLabel ?? 'BDT 0.00'}</span>
         </div>
         <div className="flex items-center justify-between gap-3">
-          <span className="text-[#b4c5df]">Paid</span>
-          <span className="font-semibold text-white">{formatCurrency(item?.totalPaid)}</span>
+          <span className="text-slate-600">Paid</span>
+          <span className="font-semibold text-slate-900">{formatCurrency(item?.totalPaid)}</span>
         </div>
         <div className="flex items-center justify-between gap-3">
-          <span className="text-[#b4c5df]">Refunded</span>
-          <span className="font-semibold text-white">{formatCurrency(item?.totalRefunded)}</span>
+          <span className="text-slate-600">Refunded</span>
+          <span className="font-semibold text-slate-900">{formatCurrency(item?.totalRefunded)}</span>
         </div>
       </div>
     </div>
   )
 }
 
-function SnapshotRow({ eyebrow, title, tone = 'text-white', value }) {
+function SnapshotRow({ eyebrow, title, tone = 'text-slate-900', value }) {
   return (
     <article className="px-5 py-4">
-      <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#7ea1ff]">{eyebrow}</p>
+      <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-primary-600">{eyebrow}</p>
       <div className="mt-2">
-        <h4 className="text-sm font-semibold text-white">{title}</h4>
+        <h4 className="text-sm font-semibold text-slate-900">{title}</h4>
         <p className={`mt-2 text-lg font-bold ${tone}`}>{value}</p>
       </div>
     </article>
@@ -53,7 +53,7 @@ function SnapshotRow({ eyebrow, title, tone = 'text-white', value }) {
 
 function EmptyState({ message }) {
   return (
-    <div className="flex min-h-[220px] items-center justify-center px-5 py-8 text-center text-sm font-medium text-[#8fa0bd]">
+    <div className="flex min-h-[220px] items-center justify-center px-5 py-8 text-center text-sm font-medium text-slate-500">
       {message}
     </div>
   )
@@ -89,7 +89,7 @@ export function CustomerValueOverview({ isLoading, summary }) {
 
   return (
     <>
-      <section className="month-balance-summary-grid" aria-label="Customer value summary">
+      <MetricGrid aria-label="Customer value summary">
         {metricItems.map((item) => (
           <DashboardMetricCard
             key={item.label}
@@ -99,32 +99,36 @@ export function CustomerValueOverview({ isLoading, summary }) {
             value={isLoading ? '...' : item.value}
           />
         ))}
-      </section>
+      </MetricGrid>
 
       <section className="mb-6 grid gap-4 xl:grid-cols-[minmax(0,1.75fr)_minmax(320px,0.95fr)] mt-4">
         <DashboardSection
           title="Top Customers by Net Spend"
-          icon={<BarChart3 size={16} className="text-cyan-400" />}
+          icon={<BarChart3 size={16} className="text-cyan-600" />}
           action={
-            <span className="rounded-full border border-[#332d30] bg-[#171314] px-2.5 py-1 text-[11px] font-bold text-[#9fb2d0]">
+            <span className="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-bold text-slate-500">
               Top {summary.chartItems.length || 0} customers
             </span>
           }
           className="min-w-0"
-          bodyClassName="border-t border-[#2d282b] p-5"
+          bodyClassName="border-t border-slate-200 p-5"
         >
           {isLoading ? (
             <EmptyState message="Loading top customer value..." />
           ) : summary.chartItems.length ? (
             <div className="h-[360px] w-full">
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={summary.chartItems} layout="vertical" margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
-                  <CartesianGrid stroke="#2d282b" strokeDasharray="3 3" horizontal={false} />
+                <BarChart
+                  data={summary.chartItems}
+                  layout="vertical"
+                  margin={{ top: 8, right: 12, left: 0, bottom: 0 }}
+                >
+                  <CartesianGrid stroke="#e2e8f0" strokeDasharray="3 3" horizontal={false} />
                   <XAxis
                     type="number"
                     axisLine={false}
                     tickLine={false}
-                    tick={{ fill: '#8fa0bd', fontSize: 11 }}
+                    tick={{ fill: '#64748b', fontSize: 11 }}
                     tickFormatter={formatCompactValue}
                   />
                   <YAxis
@@ -132,11 +136,11 @@ export function CustomerValueOverview({ isLoading, summary }) {
                     dataKey="shortName"
                     axisLine={false}
                     tickLine={false}
-                    tick={{ fill: '#8fa0bd', fontSize: 11 }}
+                    tick={{ fill: '#64748b', fontSize: 11 }}
                     width={120}
                   />
-                  <Tooltip cursor={{ fill: 'rgb(255 255 255 / 0.03)' }} content={<TopCustomerTooltip />} />
-                  <Bar dataKey="netSpent" name="Net Spent" fill="#34d399" radius={[0, 8, 8, 0]} maxBarSize={24} />
+                  <Tooltip cursor={{ fill: 'rgb(15 23 42 / 0.04)' }} content={<TopCustomerTooltip />} />
+                  <Bar dataKey="netSpent" name="Net Spent" fill="#059669" radius={[0, 8, 8, 0]} maxBarSize={24} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -147,13 +151,13 @@ export function CustomerValueOverview({ isLoading, summary }) {
 
         <DashboardSection
           title="Customer Snapshot"
-          icon={<Trophy size={16} className="text-amber-400" />}
-          bodyClassName="border-t border-[#2d282b]"
+          icon={<Trophy size={16} className="text-amber-700" />}
+          bodyClassName="border-t border-slate-200"
         >
           {isLoading ? (
             <EmptyState message="Preparing the latest customer snapshot..." />
           ) : (
-            <div className="divide-y divide-[#2d282b]">
+            <div className="divide-y divide-slate-100">
               <SnapshotRow
                 eyebrow="Top Trip Customer"
                 title="Most trip bookings in this view"
@@ -167,13 +171,13 @@ export function CustomerValueOverview({ isLoading, summary }) {
               <SnapshotRow
                 eyebrow="Refund Exposure"
                 title="Refund share of total paid"
-                tone="text-amber-300"
+                tone="text-amber-700"
                 value={summary.refundRatioLabel}
               />
               <SnapshotRow
                 eyebrow="Average Net Spend"
                 title="Average retained spend per customer"
-                tone="text-emerald-300"
+                tone="text-emerald-600"
                 value={summary.averageNetSpentLabel}
               />
               <SnapshotRow
@@ -188,4 +192,3 @@ export function CustomerValueOverview({ isLoading, summary }) {
     </>
   )
 }
-

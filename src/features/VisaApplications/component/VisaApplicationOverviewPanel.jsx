@@ -3,17 +3,17 @@ import { VISA_APPLICATIONS_EMPTY_STATE } from '../constants/visaApplications.con
 function InfoField({ label, value, wide = false }) {
   return (
     <div className={wide ? 'md:col-span-2' : ''}>
-      <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#8fa0bd]">{label}</p>
-      <p className="mt-2 text-sm font-semibold text-white">{value || '-'}</p>
+      <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-slate-500">{label}</p>
+      <p className="mt-2 text-sm font-semibold text-slate-900">{value || '-'}</p>
     </div>
   )
 }
 
 function OverviewCard({ children, title }) {
   return (
-    <article className="rounded-xl border border-[#2d282b] bg-[#171314] shadow-[0_14px_36px_rgba(0,0,0,0.2)]">
-      <header className="border-b border-[#2d282b] px-5 py-4">
-        <h2 className="text-sm font-bold text-white">{title}</h2>
+    <article className="rounded-xl border border-slate-200 bg-white shadow-sm">
+      <header className="border-b border-slate-200 px-5 py-4">
+        <h2 className="text-sm font-bold text-slate-900">{title}</h2>
       </header>
       <div className="grid gap-4 p-5 md:grid-cols-2">{children}</div>
     </article>
@@ -55,19 +55,19 @@ export function VisaApplicationOverviewPanel({ application }) {
         <InfoField label="Payment Status" value={application.paymentStatusLabel} />
         <InfoField label="Admin Note" value={application.adminNote} wide />
         <div className="md:col-span-2">
-          <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#8fa0bd]">Required Documents</p>
+          <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-slate-500">Required Documents</p>
           <div className="mt-3 flex flex-wrap gap-2">
             {application.requiredDocuments.length ? (
               application.requiredDocuments.map((document) => (
                 <span
                   key={document.id}
-                  className="inline-flex rounded-full border border-slate-500/20 bg-slate-500/10 px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.08em] text-slate-200"
+                  className="inline-flex rounded-full border border-slate-200 bg-slate-100 px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.08em] text-slate-700"
                 >
                   {document.label}
                 </span>
               ))
             ) : (
-              <span className="text-sm text-[#8fa0bd]">{VISA_APPLICATIONS_EMPTY_STATE.noRequirements}</span>
+              <span className="text-sm text-slate-500">{VISA_APPLICATIONS_EMPTY_STATE.noRequirements}</span>
             )}
           </div>
         </div>

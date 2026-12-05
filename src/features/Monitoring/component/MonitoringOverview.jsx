@@ -1,5 +1,5 @@
 import { Activity, AlertTriangle, Clock3, Route } from 'lucide-react'
-import { DashboardMetricCard } from '../../../components/ui/DashboardMetricCard'
+import { DashboardMetricCard, MetricGrid } from '../../../components/ui'
 
 export function MonitoringOverview({ isLoading, summary }) {
   const summaryItems = [
@@ -30,7 +30,7 @@ export function MonitoringOverview({ isLoading, summary }) {
   ]
 
   return (
-    <section className="mb-5 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
+    <MetricGrid>
       {summaryItems.map((item) => (
         <DashboardMetricCard
           key={item.label}
@@ -40,6 +40,6 @@ export function MonitoringOverview({ isLoading, summary }) {
           value={isLoading ? '...' : item.value}
         />
       ))}
-    </section>
+    </MetricGrid>
   )
 }

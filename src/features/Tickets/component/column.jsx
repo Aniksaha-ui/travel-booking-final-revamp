@@ -24,4 +24,3 @@ export const ticketApprovalColumns = [
     label: 'Action',
   },
 ]
-

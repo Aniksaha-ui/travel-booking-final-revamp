@@ -16,4 +16,3 @@ export const financialReportColumns = [
   { id: 'costingAmountLabel', label: 'Costing', width: '16%', className: 'routes-table__muted' },
   { id: 'netAmountLabel', label: 'Net', width: '20%', className: 'routes-table__muted' },
 ]
-

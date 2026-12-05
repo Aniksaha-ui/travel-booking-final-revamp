@@ -45,13 +45,15 @@ const formatDateLabel = (value) => {
 }
 
 const resolveTransactionTypeMeta = (value) => {
-  const normalizedValue = String(value ?? '').trim().toLowerCase()
+  const normalizedValue = String(value ?? '')
+    .trim()
+    .toLowerCase()
 
   if (normalizedValue === 'c' || normalizedValue.includes('credit')) {
     return {
       key: 'credit',
       label: 'Credit',
-      toneClassName: 'border-emerald-500/20 bg-emerald-500/10 text-emerald-200',
+      toneClassName: 'border-emerald-200 bg-emerald-50 text-emerald-600',
     }
   }
 
@@ -59,14 +61,14 @@ const resolveTransactionTypeMeta = (value) => {
     return {
       key: 'debit',
       label: 'Debit',
-      toneClassName: 'border-amber-500/20 bg-amber-500/10 text-amber-200',
+      toneClassName: 'border-amber-200 bg-amber-50 text-amber-700',
     }
   }
 
   return {
     key: 'other',
     label: 'Other',
-    toneClassName: 'border-slate-500/20 bg-slate-500/10 text-slate-200',
+    toneClassName: 'border-slate-200 bg-slate-100 text-slate-700',
   }
 }
 
@@ -76,28 +78,28 @@ const resolveGatewayMeta = (value) => {
 
   if (normalizedValue.includes('bkash')) {
     return {
-      color: '#f472b6',
+      color: '#db2777',
       label: 'Bkash',
     }
   }
 
   if (normalizedValue.includes('nagad')) {
     return {
-      color: '#fb923c',
+      color: '#ea580c',
       label: 'Nagad',
     }
   }
 
   if (normalizedValue.includes('rocket')) {
     return {
-      color: '#c084fc',
+      color: '#7c3aed',
       label: 'Rocket',
     }
   }
 
   if (normalizedValue.includes('bank')) {
     return {
-      color: '#60a5fa',
+      color: '#6c93ce',
       label: toTitleCase(rawValue),
     }
   }
@@ -109,7 +111,7 @@ const resolveGatewayMeta = (value) => {
     normalizedValue.includes('amex')
   ) {
     return {
-      color: '#22d3ee',
+      color: '#0891b2',
       label: toTitleCase(rawValue),
     }
   }
@@ -158,7 +160,10 @@ export const buildAccountHistoryMetrics = ({ creditedAmount = 0, rows = [] } = {
   const debitRows = rows.filter((row) => row.transactionTypeKey === 'debit')
   const latestTransaction = [...rows]
     .filter((row) => row.transactionDateLabel && row.transactionDateLabel !== '-')
-    .sort((firstRow, secondRow) => dayjs(secondRow.transactionDateLabel).valueOf() - dayjs(firstRow.transactionDateLabel).valueOf())[0]
+    .sort(
+      (firstRow, secondRow) =>
+        dayjs(secondRow.transactionDateLabel).valueOf() - dayjs(firstRow.transactionDateLabel).valueOf(),
+    )[0]
 
   const gatewayBreakdown = Object.values(
     rows.reduce((collection, row) => {
@@ -207,4 +212,3 @@ export const buildAccountHistoryMetrics = ({ creditedAmount = 0, rows = [] } = {
     ),
   }
 }
-

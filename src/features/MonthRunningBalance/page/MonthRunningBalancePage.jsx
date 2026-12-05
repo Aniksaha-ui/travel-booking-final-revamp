@@ -1,17 +1,12 @@
-import {
-  ArrowDownCircle,
-  ArrowUpCircle,
-  CalendarRange,
-  Landmark,
-  Wallet,
-} from 'lucide-react'
+import { ArrowDownCircle, ArrowUpCircle, CalendarRange, Landmark, Wallet } from 'lucide-react'
 import AdminDataTable from '../../../components/ui/AdminDataTable'
-import { DashboardMetricCard } from '../../../components/ui/DashboardMetricCard'
+import { DashboardMetricCard, MetricGrid } from '../../../components/ui'
 import { ReportHubBackLink } from '../../Reports/component/ReportHubBackLink.jsx'
 import { MonthBalanceManagementOverview } from '../component/MonthBalanceManagementOverview'
 import { monthRunningBalanceColumns } from '../component/column.jsx'
 import { MONTH_RUNNING_BALANCE_COPY } from '../constants/monthRunningBalance.constants.jsx'
 import useMonthRunningBalance from '../hooks/useMonthRunningBalance'
+import { Alert, PageContainer, PageHeader } from '../../../components/ui'
 
 function MonthRunningBalanceSummary({ summary }) {
   const items = [
@@ -42,17 +37,11 @@ function MonthRunningBalanceSummary({ summary }) {
   ]
 
   return (
-    <section className="month-balance-summary-grid" aria-label="Monthly balance summary">
+    <MetricGrid aria-label="Monthly balance summary">
       {items.map((item) => (
-        <DashboardMetricCard
-          key={item.label}
-          icon={item.icon}
-          label={item.label}
-          tone={item.tone}
-          value={item.value}
-        />
+        <DashboardMetricCard key={item.label} icon={item.icon} label={item.label} tone={item.tone} value={item.value} />
       ))}
-    </section>
+    </MetricGrid>
   )
 }
 
@@ -61,45 +50,42 @@ export default function MonthRunningBalancePage() {
   const { pagination, rows, summary } = data
 
   return (
-    <main className="routes-page">
-      <div className="routes-page__inner">
-        <ReportHubBackLink />
-        <header className="routes-page__header">
-          <div className="routes-page__title">
-            <CalendarRange size={20} color="#4f83ff" />
-            <h1>{MONTH_RUNNING_BALANCE_COPY.title}</h1>
-          </div>
-          <p className="routes-page__subtitle">{MONTH_RUNNING_BALANCE_COPY.subtitle}</p>
-        </header>
+    <PageContainer>
+      <PageHeader
+        icon={CalendarRange}
+        eyebrow="Finance report"
+        title={MONTH_RUNNING_BALANCE_COPY.title}
+        description={MONTH_RUNNING_BALANCE_COPY.subtitle}
+        back={<ReportHubBackLink />}
+      />
 
-        <MonthRunningBalanceSummary summary={summary} />
-        <MonthBalanceManagementOverview isLoading={isLoading} rows={rows} summary={summary} />
+      <MonthRunningBalanceSummary summary={summary} />
+      <MonthBalanceManagementOverview isLoading={isLoading} rows={rows} summary={summary} />
 
-        {error ? <p className="month-balance-alert">{error}</p> : null}
+      <Alert>{error}</Alert>
 
-        <AdminDataTable
-          columns={monthRunningBalanceColumns}
-          data={rows}
-          emptyMessage="No monthly running balance records found."
-          isLoading={isLoading}
-          onPageChange={setPage}
-          onSearchChange={(value) => {
-            if (page !== 1) {
-              setPage(1)
-            }
-
-            setSearch(value)
-          }}
-          pagination={pagination}
-          resultLabel={
-            pagination
-              ? `Showing ${pagination.from}-${pagination.to} of ${pagination.total} months`
-              : `Showing ${rows.length} months`
+      <AdminDataTable
+        columns={monthRunningBalanceColumns}
+        data={rows}
+        emptyMessage="No monthly running balance records found."
+        isLoading={isLoading}
+        onPageChange={setPage}
+        onSearchChange={(value) => {
+          if (page !== 1) {
+            setPage(1)
           }
-          search={search}
-          searchPlaceholder={MONTH_RUNNING_BALANCE_COPY.searchPlaceholder}
-        />
-      </div>
-    </main>
+
+          setSearch(value)
+        }}
+        pagination={pagination}
+        resultLabel={
+          pagination
+            ? `Showing ${pagination.from}-${pagination.to} of ${pagination.total} months`
+            : `Showing ${rows.length} months`
+        }
+        search={search}
+        searchPlaceholder={MONTH_RUNNING_BALANCE_COPY.searchPlaceholder}
+      />
+    </PageContainer>
   )
 }

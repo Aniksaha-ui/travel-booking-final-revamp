@@ -12,12 +12,7 @@ function EmptyRows({ colSpan, message }) {
 
 export function MonitoringTable({ columns, emptyMessage = 'No records found.', getRowClassName, icon, rows, title }) {
   return (
-    <DashboardSection
-      className="mb-5 overflow-hidden"
-      title={title}
-      icon={icon}
-      bodyClassName="border-t border-[#2d282b]"
-    >
+    <DashboardSection className="overflow-hidden" title={title} icon={icon} bodyClassName="border-t border-slate-200">
       <div className="monitoring-table-wrap">
         <table className="monitoring-table">
           <thead>

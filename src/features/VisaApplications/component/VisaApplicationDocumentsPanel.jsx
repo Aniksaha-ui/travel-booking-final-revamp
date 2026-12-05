@@ -11,30 +11,29 @@ export function VisaApplicationDocumentsPanel({
   requiredCount = 0,
 }) {
   return (
-    <section className="rounded-[24px] border border-[#2d282b] bg-[#171314] shadow-[0_18px_40px_rgba(0,0,0,0.18)]">
-      <header className="flex flex-col gap-3 border-b border-[#2d282b] px-5 py-4 lg:flex-row lg:items-start lg:justify-between">
+    <section className="rounded-xl border border-slate-200 bg-white shadow-sm">
+      <header className="flex flex-col gap-3 border-b border-slate-200 px-5 py-4 lg:flex-row lg:items-start lg:justify-between">
         <div>
-          <h2 className="text-sm font-bold text-white">Documents</h2>
-          <p className="mt-2 text-sm text-[#8fa0bd]">
-            Review uploads, leave verification notes, and approve or reject files without leaving
-            the case workspace.
+          <h2 className="text-sm font-bold text-slate-900">Documents</h2>
+          <p className="mt-2 text-sm text-slate-500">
+            Review uploads, leave verification notes, and approve or reject files without leaving the case workspace.
           </p>
         </div>
 
         <div className="flex flex-wrap gap-2 text-xs font-semibold">
-          <span className="inline-flex items-center rounded-full border border-[#3a3337] bg-[#211d20] px-3 py-1 text-[#c5d9f7]">
+          <span className="inline-flex items-center rounded-full border border-slate-300 bg-slate-50 px-3 py-1 text-slate-700">
             {documents.length} uploaded
           </span>
-          <span className="inline-flex items-center rounded-full border border-[#3a3337] bg-[#211d20] px-3 py-1 text-[#8fa0bd]">
+          <span className="inline-flex items-center rounded-full border border-slate-300 bg-slate-50 px-3 py-1 text-slate-500">
             {requiredCount} required
           </span>
         </div>
       </header>
 
       <div className="overflow-x-auto p-5">
-        <table className="w-full min-w-[940px] border-collapse overflow-hidden rounded-xl border border-[#2d282b] bg-[#100d0e]">
+        <table className="w-full min-w-[940px] border-collapse overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
           <thead>
-            <tr className="bg-[#171314] text-left text-[11px] font-bold uppercase tracking-[0.08em] text-[#8fa0bd]">
+            <tr className="bg-white text-left text-[11px] font-bold uppercase tracking-[0.08em] text-slate-500">
               <th className="px-4 py-3">Document</th>
               <th className="px-4 py-3">Uploaded By</th>
               <th className="px-4 py-3">Status</th>
@@ -54,27 +53,27 @@ export function VisaApplicationDocumentsPanel({
                 return (
                   <tr
                     key={document.id}
-                    className="border-t border-[#2d282b] align-top text-sm text-slate-200 transition hover:bg-white/[0.02]"
+                    className="border-t border-slate-200 align-top text-sm text-slate-700 transition hover:bg-slate-50"
                   >
                     <td className="px-4 py-4">
-                      <div className="font-semibold text-white">{document.label}</div>
-                      <div className="mt-1 text-xs text-[#8fa0bd]">{document.originalName}</div>
-                      <div className="text-xs text-[#8fa0bd]">{document.fileSizeLabel}</div>
+                      <div className="font-semibold text-slate-900">{document.label}</div>
+                      <div className="mt-1 text-xs text-slate-500">{document.originalName}</div>
+                      <div className="text-xs text-slate-500">{document.fileSizeLabel}</div>
                     </td>
                     <td className="px-4 py-4">
                       <div>{document.uploadedByName}</div>
-                      <div className="mt-1 text-xs text-[#8fa0bd]">{document.createdAtLabel}</div>
+                      <div className="mt-1 text-xs text-slate-500">{document.createdAtLabel}</div>
                     </td>
                     <td className="px-4 py-4">
                       <VisaApplicationStatusBadge status={document.reviewStatusLabel} />
                       {document.reviewedByName && document.reviewedByName !== '-' ? (
-                        <div className="mt-2 text-xs text-[#8fa0bd]">By {document.reviewedByName}</div>
+                        <div className="mt-2 text-xs text-slate-500">By {document.reviewedByName}</div>
                       ) : null}
                     </td>
                     <td className="px-4 py-4">
                       <div className="space-y-2">
                         <select
-                          className="h-9 w-full rounded-lg border border-[#332d30] bg-[#171314] px-3 text-sm text-white outline-none"
+                          className="h-9 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-900 outline-none"
                           value={review.status}
                           onChange={(event) => onDocumentReviewChange(document.id, 'status', event.target.value)}
                         >
@@ -86,7 +85,7 @@ export function VisaApplicationDocumentsPanel({
                         </select>
                         <textarea
                           rows={2}
-                          className="w-full rounded-lg border border-[#332d30] bg-[#171314] px-3 py-2 text-sm text-white outline-none"
+                          className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 outline-none"
                           placeholder="Enter remarks"
                           value={review.remarks}
                           onChange={(event) => onDocumentReviewChange(document.id, 'remarks', event.target.value)}
@@ -101,7 +100,7 @@ export function VisaApplicationDocumentsPanel({
                             href={document.filePath}
                             target="_blank"
                             rel="noreferrer"
-                            className="inline-flex h-9 items-center gap-2 rounded-lg border border-[#332d30] bg-[#211d20] px-3 text-xs font-bold uppercase tracking-[0.08em] text-[#c5d9f7]"
+                            className="inline-flex h-9 items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 text-xs font-bold uppercase tracking-[0.08em] text-slate-700"
                           >
                             <ExternalLink size={14} />
                             View File
@@ -122,7 +121,7 @@ export function VisaApplicationDocumentsPanel({
               })
             ) : (
               <tr>
-                <td colSpan={6} className="px-4 py-8 text-center text-sm text-[#8fa0bd]">
+                <td colSpan={6} className="px-4 py-8 text-center text-sm text-slate-500">
                   {VISA_APPLICATIONS_EMPTY_STATE.noDocuments}
                 </td>
               </tr>

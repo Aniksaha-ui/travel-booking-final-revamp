@@ -11,12 +11,12 @@ const currencyFormatter = new Intl.NumberFormat('en-US', {
 })
 
 const typeColorMap = {
-  bank: '#60a5fa',
-  bkash: '#f472b6',
-  card: '#22d3ee',
-  cash: '#34d399',
-  nagad: '#fb923c',
-  rocket: '#c084fc',
+  bank: '#6c93ce',
+  bkash: '#db2777',
+  card: '#0891b2',
+  cash: '#059669',
+  nagad: '#ea580c',
+  rocket: '#7c3aed',
   other: '#94a3b8',
 }
 
@@ -64,7 +64,7 @@ const resolveTypeMeta = (value) => {
       color: typeColorMap.bkash,
       key: 'bkash',
       label: 'Bkash',
-      toneClassName: 'border-pink-500/20 bg-pink-500/10 text-pink-200',
+      toneClassName: 'border-pink-200 bg-pink-50 text-pink-600',
     }
   }
 
@@ -73,7 +73,7 @@ const resolveTypeMeta = (value) => {
       color: typeColorMap.nagad,
       key: 'nagad',
       label: 'Nagad',
-      toneClassName: 'border-orange-500/20 bg-orange-500/10 text-orange-200',
+      toneClassName: 'border-orange-200 bg-orange-50 text-orange-700',
     }
   }
 
@@ -82,7 +82,7 @@ const resolveTypeMeta = (value) => {
       color: typeColorMap.rocket,
       key: 'rocket',
       label: 'Rocket',
-      toneClassName: 'border-purple-500/20 bg-purple-500/10 text-purple-200',
+      toneClassName: 'border-purple-200 bg-purple-50 text-purple-600',
     }
   }
 
@@ -91,7 +91,7 @@ const resolveTypeMeta = (value) => {
       color: typeColorMap.bank,
       key: 'bank',
       label: toTitleCase(rawValue),
-      toneClassName: 'border-blue-500/20 bg-blue-500/10 text-blue-200',
+      toneClassName: 'border-primary-200 bg-primary-50 text-primary-600',
     }
   }
 
@@ -105,7 +105,7 @@ const resolveTypeMeta = (value) => {
       color: typeColorMap.card,
       key: 'card',
       label: toTitleCase(rawValue),
-      toneClassName: 'border-cyan-500/20 bg-cyan-500/10 text-cyan-200',
+      toneClassName: 'border-cyan-200 bg-cyan-50 text-cyan-600',
     }
   }
 
@@ -114,7 +114,7 @@ const resolveTypeMeta = (value) => {
       color: typeColorMap.cash,
       key: 'cash',
       label: 'Cash',
-      toneClassName: 'border-emerald-500/20 bg-emerald-500/10 text-emerald-200',
+      toneClassName: 'border-emerald-200 bg-emerald-50 text-emerald-600',
     }
   }
 
@@ -122,7 +122,7 @@ const resolveTypeMeta = (value) => {
     color: typeColorMap.other,
     key: toKey(rawValue) || 'other',
     label: toTitleCase(rawValue) || 'Other',
-    toneClassName: 'border-slate-500/20 bg-slate-500/10 text-slate-200',
+    toneClassName: 'border-slate-200 bg-slate-100 text-slate-700',
   }
 }
 
@@ -228,7 +228,8 @@ export const buildAccountHistorySummary = (rows = []) => {
   const latestTransaction = [...rows]
     .filter((row) => row.transactionDateValue > 0)
     .sort((firstRow, secondRow) => secondRow.transactionDateValue - firstRow.transactionDateValue)[0]
-  const uniqueAccounts = new Set(rows.map((row) => row.userAccountNumber).filter((value) => value && value !== '-')).size
+  const uniqueAccounts = new Set(rows.map((row) => row.userAccountNumber).filter((value) => value && value !== '-'))
+    .size
 
   return {
     latestTransactionLabel: latestTransaction?.transactionDateLabel ?? 'No transaction date',

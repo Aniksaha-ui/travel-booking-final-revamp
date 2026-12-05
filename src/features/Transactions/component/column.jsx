@@ -8,7 +8,7 @@ export const transactionsColumns = [
   {
     id: 'transactionId',
     label: 'Transaction ID',
-    render: (item) => <span className="font-semibold text-white">{item.transactionIdLabel}</span>,
+    render: (item) => <span className="font-semibold text-slate-900">{item.transactionIdLabel}</span>,
     width: '160px',
   },
   {
@@ -50,8 +50,7 @@ export const transactionsColumns = [
   {
     id: 'amount',
     label: 'Amount',
-    render: (item) => <span className="font-semibold text-white">{item.amountLabel}</span>,
+    render: (item) => <span className="font-semibold text-slate-900">{item.amountLabel}</span>,
     width: '140px',
   },
 ]
-

@@ -1,222 +1,318 @@
-import { ChevronRight, GalleryVerticalEnd, LogOut, RefreshCcw, X } from 'lucide-react'
-import { useState } from 'react'
+import { clsx } from 'clsx'
+import { ChevronDown, PanelLeftClose, PanelLeftOpen, Plane, RefreshCcw, X } from 'lucide-react'
+import { useEffect, useMemo, useState } from 'react'
 import { NavLink } from 'react-router-dom'
+import { Tooltip } from '../components/ui/Tooltip'
+import { BRAND } from '../constants/brand'
 import { useAuthContext } from '../contexts/AuthContext'
 import { getSupportedRoute, hasChildren } from '../features/menu/utils/menuHelpers'
 import { MenuIcon } from '../features/menu/utils/menuIcons'
 
-function MenuSection({ isCollapsed, items, onClose, onExpandRequest }) {
-  const [expandedItems, setExpandedItems] = useState({})
+const itemBase = 'flex w-full items-center rounded-lg text-sm font-medium transition-colors'
+const itemActive = 'bg-white text-primary-600 shadow-sm ring-1 ring-slate-200'
+const itemIdle = 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
 
-  const toggleExpanded = (itemId) => {
-    setExpandedItems((currentItems) => ({
-      ...currentItems,
-      [itemId]: !currentItems[itemId],
-    }))
-  }
+function SidebarItem({ item, level, isCompact, isMobile, activeRoute, expandedIds, onToggle, onRequestExpand }) {
+  const route = getSupportedRoute(item.path)
+  const children = hasChildren(item) ? item.children : null
+  const isExpanded = expandedIds.has(item.id)
+  const isActive = route !== null && route === activeRoute
+  const icon = <MenuIcon name={item.icon} size={level > 0 ? 16 : 18} />
 
-  const renderItems = (menuItems, level = 0) =>
-    menuItems.map((item) => {
-      const supportedRoute = getSupportedRoute(item.path)
-      const expanded = Boolean(expandedItems[item.id])
-      const childItems = hasChildren(item) ? renderItems(item.children, level + 1) : null
+  if (isCompact) {
+    const compactClassName = clsx(
+      'flex h-10 w-full items-center justify-center rounded-lg transition-colors',
+      isActive ? itemActive : itemIdle,
+      isExpanded && !isActive && 'bg-slate-100 text-primary-600',
+    )
 
-      if (supportedRoute) {
-        return (
-          <div key={item.id}>
-            <NavLink
-              to={supportedRoute}
-              onClick={onClose}
-              title={item.title}
-              className={({ isActive }) =>
-                `flex h-10 items-center rounded-lg text-sm font-medium transition ${
-                  isCollapsed ? 'justify-center px-0' : 'gap-3 px-3'
-                } ${
-                  isActive ? 'bg-[#17214a] text-[#7ea1ff]' : 'text-[#969baa] hover:bg-[#211c1f] hover:text-white'
-                }`
-              }
-              style={isCollapsed ? undefined : { paddingLeft: `${12 + level * 18}px` }}
-            >
-              <MenuIcon name={item.icon} size={17} />
-              {isCollapsed ? null : <span className="truncate">{item.title}</span>}
-            </NavLink>
-            {isCollapsed ? null : childItems}
-          </div>
-        )
-      }
-
-      return (
-        <div key={item.id}>
+    return (
+      <Tooltip content={item.title} position="right" className="w-full">
+        {route && !children ? (
+          <NavLink to={route} className={compactClassName} aria-label={item.title}>
+            {icon}
+          </NavLink>
+        ) : (
           <button
             type="button"
-            onClick={() => {
-              if (!hasChildren(item)) {
-                return
-              }
-
-              if (isCollapsed) {
-                onExpandRequest?.()
-                return
-              }
-
-              toggleExpanded(item.id)
-            }}
-            className={`flex h-10 w-full items-center rounded-lg text-left text-sm font-medium text-[#969baa] transition hover:bg-[#211c1f] hover:text-white disabled:cursor-not-allowed disabled:opacity-60 ${
-              isCollapsed ? 'justify-center px-0' : 'gap-3 px-3'
-            }`}
-            style={isCollapsed ? undefined : { paddingLeft: `${12 + level * 18}px` }}
-            disabled={!hasChildren(item)}
-            title={
-              hasChildren(item)
-                ? isCollapsed
-                  ? `Expand sidebar to open ${item.title}`
-                  : item.title
-                : 'Page is not available in this revamp yet'
-            }
+            className={compactClassName}
+            aria-label={item.title}
+            onClick={() => onRequestExpand(item.id)}
+            disabled={!children && !route}
           >
-            <MenuIcon name={item.icon} size={17} />
-            {isCollapsed ? null : <span className="min-w-0 flex-1 truncate">{item.title}</span>}
-            {!isCollapsed && hasChildren(item) ? (
-              <ChevronRight size={15} className={`transition ${expanded ? 'rotate-90' : ''}`} />
-            ) : null}
+            {icon}
           </button>
-          {!isCollapsed && expanded ? childItems : null}
-        </div>
-      )
-    })
+        )}
+      </Tooltip>
+    )
+  }
 
-  return <>{renderItems(items)}</>
+  const rowPadding = isMobile ? 'min-h-11 py-2.5' : 'py-2'
+  const indent = level > 0 ? { paddingLeft: `${0.75 + Math.min(level, 3) * 0.5}rem` } : undefined
+
+  if (!children) {
+    if (!route) {
+      return (
+        <span
+          className={clsx(itemBase, rowPadding, 'cursor-not-allowed gap-3 px-3 text-slate-400')}
+          style={indent}
+          title="This page is not available yet"
+        >
+          {icon}
+          <span className="truncate">{item.title}</span>
+        </span>
+      )
+    }
+
+    return (
+      <NavLink
+        to={route}
+        className={clsx(itemBase, rowPadding, 'gap-3 px-3', isActive ? itemActive : itemIdle)}
+        style={indent}
+        aria-current={isActive ? 'page' : undefined}
+      >
+        {icon}
+        <span className="truncate">{item.title}</span>
+      </NavLink>
+    )
+  }
+
+  return (
+    <div>
+      <button
+        type="button"
+        onClick={() => onToggle(item.id)}
+        aria-expanded={isExpanded}
+        className={clsx(
+          itemBase,
+          rowPadding,
+          'justify-between gap-3 px-3',
+          isExpanded ? 'bg-white text-slate-900 shadow-sm ring-1 ring-slate-200' : itemIdle,
+        )}
+        style={indent}
+      >
+        <span className="flex min-w-0 items-center gap-3">
+          {icon}
+          <span className="truncate">{item.title}</span>
+        </span>
+        <ChevronDown
+          className={clsx('h-4 w-4 shrink-0 transition-transform duration-200', isExpanded && 'rotate-180')}
+        />
+      </button>
+
+      <div
+        className={clsx(
+          'grid transition-all duration-200 ease-in-out',
+          isExpanded ? 'mb-1 grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0',
+        )}
+      >
+        <div className="overflow-hidden">
+          <div className={clsx('mt-1 space-y-0.5', level === 0 && 'ml-4 border-l border-slate-200 pl-2')}>
+            {route ? (
+              <NavLink
+                to={route}
+                className={clsx(itemBase, rowPadding, 'gap-3 px-3', isActive ? itemActive : itemIdle)}
+              >
+                <span className="truncate">Overview</span>
+              </NavLink>
+            ) : null}
+            {children.map((child) => (
+              <SidebarItem
+                key={child.id}
+                item={child}
+                level={level + 1}
+                isCompact={false}
+                isMobile={isMobile}
+                activeRoute={activeRoute}
+                expandedIds={expandedIds}
+                onToggle={onToggle}
+                onRequestExpand={onRequestExpand}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  )
 }
 
-export function Sidebar({ isCollapsed, isOpen, onClose, onExpand }) {
-  const { auth, loadMenu, logout, logoutState, menu } = useAuthContext()
-  const userInitial = auth.user?.name?.charAt(0)?.toUpperCase() || auth.user?.email?.charAt(0)?.toUpperCase() || 'A'
-  const userName = auth.user?.name ?? 'admin'
-  const userEmail = auth.user?.email ?? ''
+function SidebarGroup({ label, items, isCompact, showDivider, ...itemProps }) {
+  if (!items.length) return null
+
+  return (
+    <div className={clsx(showDivider && isCompact && 'mt-3 border-t border-slate-200 pt-3')}>
+      {!isCompact ? (
+        <p
+          className={clsx(
+            'px-3 pb-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400',
+            showDivider ? 'pt-5' : 'pt-1',
+          )}
+        >
+          {label}
+        </p>
+      ) : null}
+      <div className="space-y-0.5">
+        {items.map((item) => (
+          <SidebarItem key={item.id} item={item} level={0} isCompact={isCompact} {...itemProps} />
+        ))}
+      </div>
+    </div>
+  )
+}
+
+export function Sidebar({ isCollapsed, onToggleCollapse, isMobileOpen, onMobileClose, activeRoute, entries }) {
+  const { loadMenu, menu } = useAuthContext()
   const hasMenu = menu.mainMenuItems.length > 0 || menu.bottomMenuItems.length > 0
-  const isLoggingOut = logoutState.status === 'loading'
+  // A phone drawer always shows labels; the collapse preference only affects the desktop rail.
+  const isCompact = isCollapsed && !isMobileOpen
+  const activeAncestors = useMemo(
+    () => entries.find((entry) => entry.route === activeRoute)?.ancestors ?? [],
+    [activeRoute, entries],
+  )
+  const [expandedIds, setExpandedIds] = useState(() => new Set(activeAncestors))
+  const [openedFor, setOpenedFor] = useState(activeAncestors)
+
+  // Keep the active branch open when navigating, without collapsing branches the user opened.
+  if (openedFor !== activeAncestors) {
+    setOpenedFor(activeAncestors)
+    if (!activeAncestors.every((id) => expandedIds.has(id))) {
+      setExpandedIds(new Set([...expandedIds, ...activeAncestors]))
+    }
+  }
+
+  useEffect(() => {
+    if (!isMobileOpen) return undefined
+    const previous = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = previous
+    }
+  }, [isMobileOpen])
+
+  const toggleExpanded = (id) => {
+    setExpandedIds((current) => {
+      const next = new Set(current)
+      if (next.has(id)) next.delete(id)
+      else next.add(id)
+      return next
+    })
+  }
+
+  const requestExpand = (id) => {
+    onToggleCollapse()
+    setExpandedIds((current) => new Set([...current, id]))
+  }
+
+  const handleNavigation = (event) => {
+    if (isMobileOpen && event.target.closest('a')) onMobileClose()
+  }
+
+  const itemProps = {
+    isCompact,
+    isMobile: isMobileOpen,
+    activeRoute,
+    expandedIds,
+    onToggle: toggleExpanded,
+    onRequestExpand: requestExpand,
+  }
 
   return (
     <>
-      {isOpen && (
-        <button
-          aria-label="Close sidebar"
-          className="fixed inset-0 z-30 bg-black/60 md:hidden"
-          onClick={onClose}
-        />
-      )}
+      <button
+        type="button"
+        aria-label="Close navigation"
+        tabIndex={isMobileOpen ? 0 : -1}
+        onClick={onMobileClose}
+        className={clsx(
+          'fixed inset-0 z-[90] bg-slate-950/35 transition-opacity md:hidden',
+          isMobileOpen ? 'opacity-100' : 'pointer-events-none opacity-0',
+        )}
+      />
       <aside
-        className={`fixed inset-y-0 left-0 z-40 flex w-[280px] max-w-[86vw] flex-col border-r border-[#2d282b] bg-[#171314] text-[#969baa] transition-[width,transform] duration-200 md:static md:w-[256px] md:max-w-none md:translate-x-0 ${
-          isCollapsed ? 'md:w-[88px]' : 'md:w-[256px]'
-        } ${isOpen ? 'translate-x-0' : '-translate-x-full'}`}
+        className={clsx(
+          'sidebar-container fixed left-0 top-0 z-[100] flex h-dvh w-[min(18rem,86vw)] flex-col border-r border-slate-200 bg-slate-50 shadow-2xl transition-all duration-300 ease-in-out md:translate-x-0 md:shadow-none',
+          isMobileOpen ? 'translate-x-0' : '-translate-x-full',
+          isCollapsed ? 'is-collapsed md:w-20' : 'md:w-64',
+        )}
+        aria-label="Primary navigation"
       >
-        <div className="flex min-h-0 flex-1 flex-col">
-          <div
-            className={`flex h-[74px] items-center border-b border-[#2d282b] ${
-              isCollapsed ? 'justify-center px-3 md:px-0' : 'gap-3 px-4'
-            }`}
-          >
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-orange-200 bg-white text-orange-600">
-              <GalleryVerticalEnd size={22} />
+        <div
+          className={clsx(
+            'flex h-16 shrink-0 items-center border-b border-slate-200/70 transition-all duration-300',
+            isCompact ? 'justify-center px-4' : 'justify-between px-5',
+          )}
+        >
+          {!isCompact ? (
+            <div className="flex min-w-0 items-center gap-2.5">
+              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-primary-600 text-white shadow-sm">
+                <Plane className="h-4 w-4" />
+              </span>
+              <span className="min-w-0">
+                <span className="block truncate text-base font-bold leading-tight tracking-tight text-slate-900">
+                  {BRAND.name}
+                </span>
+                <span className="block truncate text-[11px] font-medium text-slate-500">{BRAND.tagline}</span>
+              </span>
             </div>
-            {isCollapsed ? null : (
-              <div className="min-w-0">
-                <p className="truncate text-sm font-bold leading-none text-white">VeltraxCRM</p>
-                <p className="mt-1 truncate text-xs text-[#686b77]">Manage everything in one place</p>
-              </div>
-            )}
-            <button
-              type="button"
-              onClick={onClose}
-              className="ml-auto rounded-lg p-2 text-[#969baa] transition hover:bg-[#211c1f] hover:text-white md:hidden"
-              aria-label="Close sidebar"
-            >
-              <X size={18} />
-            </button>
-          </div>
-
-          <nav className="min-h-0 flex-1 space-y-2 overflow-y-auto px-3 py-5">
-            {menu.status === 'loading' && !hasMenu && !isCollapsed ? (
-              <div className="rounded-lg border border-[#2d282b] px-3 py-4 text-sm font-medium text-[#969baa]">
-                Loading menu items...
-              </div>
-            ) : null}
-
-            {menu.status === 'failed' && !hasMenu && !isCollapsed ? (
-              <div className="space-y-3 rounded-lg border border-red-900/60 bg-red-950/20 px-3 py-4 text-sm text-red-200">
-                <p>{menu.error || 'Unable to load menu items.'}</p>
-                <button
-                  type="button"
-                  onClick={() => loadMenu({ force: true }).catch(() => {})}
-                  className="inline-flex items-center gap-2 text-xs font-bold text-red-100 hover:text-white"
-                >
-                  <RefreshCcw size={14} />
-                  Retry
-                </button>
-              </div>
-            ) : null}
-
-            {hasMenu ? (
-              <>
-                <MenuSection
-                  isCollapsed={isCollapsed}
-                  items={menu.mainMenuItems}
-                  onClose={onClose}
-                  onExpandRequest={onExpand}
-                />
-                {menu.bottomMenuItems.length && !isCollapsed ? (
-                  <div className="pt-4">
-                    <p className="mb-2 px-3 text-[11px] font-bold uppercase tracking-[0.18em] text-[#686b77]">
-                      More tools
-                    </p>
-                    <MenuSection
-                      isCollapsed={isCollapsed}
-                      items={menu.bottomMenuItems}
-                      onClose={onClose}
-                      onExpandRequest={onExpand}
-                    />
-                  </div>
-                ) : null}
-                {menu.bottomMenuItems.length && isCollapsed ? (
-                  <div className="border-t border-[#2d282b] pt-4">
-                    <MenuSection
-                      isCollapsed={isCollapsed}
-                      items={menu.bottomMenuItems}
-                      onClose={onClose}
-                      onExpandRequest={onExpand}
-                    />
-                  </div>
-                ) : null}
-              </>
-            ) : null}
-          </nav>
-        </div>
-
-        <div className={`border-t border-[#2d282b] p-4 ${isCollapsed ? 'flex flex-col items-center gap-3' : ''}`}>
-          <div className={`flex items-center gap-3 ${isCollapsed ? 'mb-0 flex-col text-center' : 'mb-3'}`}>
-            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-900 text-sm font-bold text-white">
-              {userInitial}
-            </div>
-            {isCollapsed ? null : (
-              <div className="min-w-0">
-                <p className="truncate text-xs font-bold text-white">{userName}</p>
-                <p className="truncate text-xs text-[#686b77]">{userEmail}</p>
-              </div>
-            )}
-          </div>
+          ) : null}
           <button
             type="button"
-            onClick={() => void logout()}
-            disabled={isLoggingOut}
-            title={isCollapsed ? 'Sign out' : undefined}
-            className={`flex h-9 items-center justify-center gap-2 rounded-lg border border-red-800/70 text-xs font-semibold text-red-300 transition hover:bg-red-950/30 disabled:cursor-not-allowed disabled:opacity-60 ${
-              isCollapsed ? 'w-9' : 'w-full'
-            }`}
+            onClick={onToggleCollapse}
+            className="hidden rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600 md:block"
+            title={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+            aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           >
-            <LogOut size={15} />
-            {isCollapsed ? null : isLoggingOut ? 'Signing out...' : 'Sign Out'}
+            {isCollapsed ? <PanelLeftOpen className="h-5 w-5" /> : <PanelLeftClose className="h-5 w-5" />}
+          </button>
+          <button
+            type="button"
+            onClick={onMobileClose}
+            className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 md:hidden"
+            aria-label="Close navigation"
+          >
+            <X className="h-5 w-5" />
           </button>
         </div>
+
+        <nav
+          className={clsx(
+            'min-h-0 flex-1 py-3',
+            isCompact ? 'space-y-1 overflow-visible px-3' : 'overflow-y-auto px-3 pb-6',
+          )}
+          onClick={handleNavigation}
+        >
+          {menu.status === 'loading' && !hasMenu ? (
+            <div className="space-y-2 px-1" aria-label="Loading menu">
+              {Array.from({ length: 7 }, (_, index) => (
+                <div
+                  key={index}
+                  className={clsx('h-9 animate-pulse rounded-lg bg-slate-200/70', isCompact ? 'w-10' : 'w-full')}
+                />
+              ))}
+            </div>
+          ) : null}
+
+          {menu.status === 'failed' && !hasMenu && !isCompact ? (
+            <div className="space-y-3 rounded-xl border border-rose-200 bg-rose-50 px-3 py-4 text-sm text-rose-700">
+              <p>{menu.error || 'Unable to load menu items.'}</p>
+              <button
+                type="button"
+                onClick={() => loadMenu({ force: true }).catch(() => {})}
+                className="inline-flex items-center gap-2 text-xs font-semibold text-rose-700 hover:text-rose-900"
+              >
+                <RefreshCcw size={14} />
+                Retry
+              </button>
+            </div>
+          ) : null}
+
+          {hasMenu ? (
+            <>
+              <SidebarGroup label="Workspace" items={menu.mainMenuItems} {...itemProps} />
+              <SidebarGroup label="More tools" items={menu.bottomMenuItems} showDivider {...itemProps} />
+            </>
+          ) : null}
+        </nav>
       </aside>
     </>
   )

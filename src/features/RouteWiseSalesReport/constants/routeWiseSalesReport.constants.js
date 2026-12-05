@@ -4,4 +4,4 @@ export const ROUTE_WISE_SALES_REPORT_COPY = {
   title: 'Route Wise Sales Report',
 }
 
-export const ROUTE_WISE_SALES_COLORS = ['#60a5fa', '#34d399', '#f59e0b', '#fb7185', '#a78bfa', '#22d3ee']
+export const ROUTE_WISE_SALES_COLORS = ['#6c93ce', '#059669', '#d97706', '#e11d48', '#7c3aed', '#0891b2']

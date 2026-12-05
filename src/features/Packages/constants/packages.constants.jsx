@@ -41,4 +41,3 @@ export const EMPTY_PACKAGE_DETAILS = {
     tripName: '-',
   },
 }
-

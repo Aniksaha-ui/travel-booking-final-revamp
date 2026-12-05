@@ -1,9 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useToast } from '../../../components/common/Toaster'
-import {
-  emptyAvgBookingValueReportData,
-  getAvgBookingValueReport,
-} from '../service/avgBookingValueReportService'
+import { emptyAvgBookingValueReportData, getAvgBookingValueReport } from '../service/avgBookingValueReportService'
 
 export default function useAvgBookingValueReport() {
   const toast = useToast()

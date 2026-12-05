@@ -18,11 +18,7 @@ const defaultPagination = {
 
 const ensureUsersPayload = (payload, fallbackMessage) => {
   const executionStatus =
-    payload?.status ??
-    payload?.isExecute ??
-    payload?.isExecture ??
-    payload?.data?.status ??
-    payload?.data?.data?.status
+    payload?.status ?? payload?.isExecute ?? payload?.isExecture ?? payload?.data?.status ?? payload?.data?.data?.status
 
   if (executionStatus === false) {
     throw new Error(payload?.message || fallbackMessage)
@@ -98,11 +94,7 @@ export const emptyUsersCollection = {
   rows: [],
 }
 
-const extractUserProfileRecord = (payload) =>
-  payload?.data?.data ??
-  payload?.data ??
-  payload ??
-  {}
+const extractUserProfileRecord = (payload) => payload?.data?.data ?? payload?.data ?? payload ?? {}
 
 export const getUserProfile = async (userId) => {
   const payload = ensureUsersPayload(

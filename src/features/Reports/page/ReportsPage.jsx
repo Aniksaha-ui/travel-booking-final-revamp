@@ -1,4 +1,18 @@
-import { ArrowLeft, ArrowRight, BarChart3, FolderKanban, Layers3 } from 'lucide-react'
+import {
+  ArrowRight,
+  BarChart3,
+  BusFront,
+  CalendarCheck,
+  FolderKanban,
+  Gauge,
+  Landmark,
+  Package,
+  Layers3,
+  Route,
+  Sparkles,
+  TrendingUp,
+  UsersRound,
+} from 'lucide-react'
 import { useMemo } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import {
@@ -9,6 +23,43 @@ import {
 import { APP_ROUTES } from '../../../constants/routes'
 import { useAuthContext } from '../../../contexts/AuthContext'
 import { getSupportedRoute } from '../../menu/utils/menuHelpers'
+import { PageBackLink, PageContainer, PageHeader, PageHeaderMeta } from '../../../components/ui'
+
+const CATEGORY_ICONS = [
+  [/account|financ|balance/i, Landmark],
+  [/customer|user/i, UsersRound],
+  [/sales|revenue/i, TrendingUp],
+  [/booking|ticket/i, CalendarCheck],
+  [/vehicle|fleet|seat/i, BusFront],
+  [/package/i, Package],
+  [/trip|route/i, Route],
+  [/performance|occupancy/i, Gauge],
+]
+
+const getCategoryIcon = (name = '') => CATEGORY_ICONS.find(([pattern]) => pattern.test(name))?.[1] ?? FolderKanban
+
+function DirectoryCard({ as: Tag, icon: Icon, title, description, cta, ...props }) {
+  return (
+    <Tag
+      {...props}
+      className="reports-directory-card group relative block overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-primary-300 hover:shadow-md"
+    >
+      <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-primary-500 to-primary-300 opacity-0 transition group-hover:opacity-100" />
+      <div className="flex items-start justify-between gap-4">
+        <span className="grid h-11 w-11 place-items-center rounded-xl bg-primary-50 text-primary-600">
+          <Icon className="h-5 w-5" />
+        </span>
+        <ArrowRight className="h-5 w-5 text-slate-400 transition group-hover:translate-x-1 group-hover:text-primary-600" />
+      </div>
+      <h2 className="mt-5 text-lg font-semibold text-slate-900">{title}</h2>
+      <p className="mt-2 min-h-12 text-sm leading-6 text-slate-500">{description}</p>
+      <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary-600">
+        {cta}
+        <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+      </span>
+    </Tag>
+  )
+}
 
 const flattenReportItems = (items = []) => {
   const flattenedItems = []
@@ -101,99 +152,55 @@ export default function ReportsPage() {
   const visibleReports = selectedCategory?.reports ?? []
 
   const handleCategoryOpen = (slug) => setSearchParams({ category: slug })
-  const handleCategoryReset = () => setSearchParams({})
 
   return (
-    <main className="routes-page">
-      <div className="routes-page__inner">
-        <header className="routes-page__header rounded-[28px] border border-[#2d282b] bg-[#171314] p-5 shadow-[0_24px_60px_rgba(0,0,0,0.24)]">
-          <div className="flex flex-wrap items-start justify-between gap-4">
-            <div>
-              <div className="routes-page__title">
-                <FolderKanban size={20} color="#4f83ff" />
-                <h1>{selectedCategory ? selectedCategory.name : 'Reports'}</h1>
-              </div>
-              <p className="routes-page__subtitle">
-                {selectedCategory
-                  ? 'Choose a report to open its preview page.'
-                  : 'Step 1: open a report category. Step 2: choose a report from that category.'}
-              </p>
-            </div>
+    <PageContainer className="reports-hub-page">
+      <PageHeader
+        icon={selectedCategory ? getCategoryIcon(selectedCategory.name) : BarChart3}
+        eyebrow="Insights"
+        title={selectedCategory ? selectedCategory.name : 'Reports'}
+        description={
+          selectedCategory
+            ? 'Choose a report to open its preview page.'
+            : 'Explore sales, bookings, customers, fleet and finance performance. Open a category to see its reports.'
+        }
+        back={selectedCategory ? <PageBackLink to={APP_ROUTES.reports}>Back to categories</PageBackLink> : null}
+        meta={
+          <PageHeaderMeta icon={selectedCategory ? Sparkles : Layers3}>
+            {selectedCategory
+              ? `${visibleReports.length} ${visibleReports.length === 1 ? 'report' : 'reports'}`
+              : `${categoryCards.length} ${categoryCards.length === 1 ? 'category' : 'categories'}`}
+          </PageHeaderMeta>
+        }
+      />
 
-            <div className="inline-flex h-11 items-center gap-2 rounded-2xl border border-[#2d282b] bg-[#100d0e] px-4 text-sm font-semibold text-[#c5d9f7]">
-              {selectedCategory ? <BarChart3 size={16} /> : <Layers3 size={16} />}
-              <span>
-                {selectedCategory
-                  ? `${visibleReports.length} ${visibleReports.length === 1 ? 'report' : 'reports'}`
-                  : `${categoryCards.length} ${categoryCards.length === 1 ? 'category' : 'categories'}`}
-              </span>
-            </div>
-          </div>
-        </header>
-
-        {selectedCategory ? (
-          <>
-            <button
-              type="button"
-              onClick={handleCategoryReset}
-              className="mb-4 inline-flex h-10 items-center gap-2 rounded-xl border border-[#2d282b] bg-[#171314] px-4 text-sm font-semibold text-[#c5d9f7] transition duration-200 hover:border-[#426dff] hover:bg-[#1d181a] hover:text-white"
-            >
-              <ArrowLeft size={16} />
-              <span>Back to Categories</span>
-            </button>
-
-            <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-              {visibleReports.map((report) => (
-                <Link
-                  key={report.path}
-                  to={report.path}
-                  state={{ reportCategory: selectedCategory.slug }}
-                  className="group rounded-[24px] border border-[#2d282b] bg-[#171314] p-5 shadow-[0_18px_40px_rgba(0,0,0,0.18)] transition duration-200 hover:-translate-y-1 hover:border-[#426dff] hover:bg-[#1d181a]"
-                >
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#2f2a2d] bg-[#211d20] text-[#7ea1ff]">
-                      <BarChart3 size={20} />
-                    </div>
-                    <ArrowRight
-                      size={18}
-                      className="mt-1 text-[#6d7486] transition group-hover:translate-x-1 group-hover:text-white"
-                    />
-                  </div>
-
-                  <h2 className="mt-5 text-lg font-bold text-white">{report.title}</h2>
-                  <p className="mt-2 text-sm leading-6 text-[#8fa0bd]">{report.description}</p>
-                  <p className="mt-5 text-xs font-bold uppercase tracking-[0.18em] text-[#7ea1ff]">Open report</p>
-                </Link>
-              ))}
-            </section>
-          </>
-        ) : (
-          <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {categoryCards.map((category) => (
-              <button
+      <section className="reports-directory-grid grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        {selectedCategory
+          ? visibleReports.map((report) => (
+              <DirectoryCard
+                key={report.path}
+                as={Link}
+                to={report.path}
+                state={{ reportCategory: selectedCategory.slug }}
+                icon={BarChart3}
+                title={report.title}
+                description={report.description}
+                cta="Open report"
+              />
+            ))
+          : categoryCards.map((category) => (
+              <DirectoryCard
                 key={category.slug}
+                as="button"
                 type="button"
                 onClick={() => handleCategoryOpen(category.slug)}
-                className="group rounded-[24px] border border-[#2d282b] bg-[#171314] p-5 text-left shadow-[0_18px_40px_rgba(0,0,0,0.18)] transition duration-200 hover:-translate-y-1 hover:border-[#426dff] hover:bg-[#1d181a]"
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#2f2a2d] bg-[#211d20] text-[#7ea1ff]">
-                    <FolderKanban size={20} />
-                  </div>
-                  <ArrowRight
-                    size={18}
-                    className="mt-1 text-[#6d7486] transition group-hover:translate-x-1 group-hover:text-white"
-                  />
-                </div>
-
-                <h2 className="mt-5 text-lg font-bold text-white">{category.name}</h2>
-                <p className="mt-2 text-sm leading-6 text-[#8fa0bd]">{category.description}</p>
-                <p className="mt-5 text-xs font-bold uppercase tracking-[0.18em] text-[#7ea1ff]">Open category</p>
-              </button>
+                icon={getCategoryIcon(category.name)}
+                title={category.name}
+                description={category.description}
+                cta="Open category"
+              />
             ))}
-          </section>
-        )}
-      </div>
-    </main>
+      </section>
+    </PageContainer>
   )
 }

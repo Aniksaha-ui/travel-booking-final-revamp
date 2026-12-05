@@ -3,11 +3,12 @@ import { useState } from 'react'
 import AdminDataTable, { AdminTableButton } from '../../../components/ui/AdminDataTable'
 import { useToast } from '../../../components/common/Toaster'
 import { ReportHubBackLink } from '../../Reports/component/ReportHubBackLink.jsx'
-import { VehicleSeatLayoutModal } from '../component/VehicleSeatLayoutModal.jsx'
+import { VehicleSeatLayoutDrawer } from '../component/VehicleSeatLayoutDrawer.jsx'
 import { VehicleWiseSeatReportOverview } from '../component/VehicleWiseSeatReportOverview.jsx'
 import { vehicleWiseSeatReportColumns } from '../component/column.jsx'
 import { VEHICLE_WISE_SEAT_REPORT_COPY } from '../constants/vehicleWiseSeatReport.constants'
 import useVehicleWiseSeatReport from '../hooks/useVehicleWiseSeatReport'
+import { Alert, PageContainer, PageHeader, PageHeaderMeta } from '../../../components/ui'
 
 const emptySeatLayoutState = {
   isLoading: false,
@@ -46,74 +47,63 @@ export default function VehicleWiseSeatReportPage() {
   }
 
   return (
-    <main className="routes-page">
-      <div className="routes-page__inner">
-        <ReportHubBackLink />
-        <header className="routes-page__header">
-          <div className="flex flex-wrap items-start justify-between gap-4">
-            <div>
-              <div className="routes-page__title">
-                <BusFront size={20} color="#4f83ff" />
-                <h1>{VEHICLE_WISE_SEAT_REPORT_COPY.title}</h1>
-              </div>
-              <p className="routes-page__subtitle">{VEHICLE_WISE_SEAT_REPORT_COPY.subtitle}</p>
-            </div>
+    <PageContainer>
+      <PageHeader
+        icon={BusFront}
+        eyebrow="Fleet report"
+        title={VEHICLE_WISE_SEAT_REPORT_COPY.title}
+        description={VEHICLE_WISE_SEAT_REPORT_COPY.subtitle}
+        back={<ReportHubBackLink />}
+        meta={<PageHeaderMeta icon={BusFront}>{summary.totalSeatsLabel} on this page</PageHeaderMeta>}
+      />
 
-            <div className="inline-flex h-10 items-center gap-2 rounded-lg border border-[#332d30] bg-[#171314] px-4 text-sm font-semibold text-[#c5d9f7]">
-              <BusFront size={16} />
-              <span>{summary.totalSeatsLabel} on this page</span>
-            </div>
+      <VehicleWiseSeatReportOverview isLoading={isLoading} rows={rows} />
+      <Alert>{error}</Alert>
+
+      <AdminDataTable
+        actions={
+          <AdminTableButton className={isLoading ? 'opacity-60' : ''} disabled={isLoading} onClick={refresh}>
+            <RefreshCcw size={14} />
+            Refresh
+          </AdminTableButton>
+        }
+        columns={vehicleWiseSeatReportColumns}
+        data={rows}
+        emptyMessage="No vehicle seat report records found."
+        isLoading={isLoading}
+        onPageChange={setPage}
+        onSearchChange={(value) => {
+          if (page !== 1) {
+            setPage(1)
+          }
+
+          setSearch(value)
+        }}
+        pagination={pagination}
+        renderRowActions={(vehicle) => (
+          <div className="routes-table__actions">
+            <button
+              type="button"
+              className="routes-icon-button"
+              aria-label={`View seat layout for ${vehicle.vehicleName}`}
+              onClick={() => handleOpenSeatLayout(vehicle)}
+            >
+              <Eye size={15} />
+            </button>
           </div>
-        </header>
-
-        <VehicleWiseSeatReportOverview isLoading={isLoading} rows={rows} />
-        {error ? <p className="month-balance-alert">{error}</p> : null}
-
-        <AdminDataTable
-          actions={
-            <AdminTableButton className={isLoading ? 'opacity-60' : ''} disabled={isLoading} onClick={refresh}>
-              <RefreshCcw size={14} />
-              Refresh
-            </AdminTableButton>
-          }
-          columns={vehicleWiseSeatReportColumns}
-          data={rows}
-          emptyMessage="No vehicle seat report records found."
-          isLoading={isLoading}
-          onPageChange={setPage}
-          onSearchChange={(value) => {
-            if (page !== 1) {
-              setPage(1)
-            }
-
-            setSearch(value)
-          }}
-          pagination={pagination}
-          renderRowActions={(vehicle) => (
-            <div className="routes-table__actions">
-              <button
-                type="button"
-                className="routes-icon-button"
-                aria-label={`View seat layout for ${vehicle.vehicleName}`}
-                onClick={() => handleOpenSeatLayout(vehicle)}
-              >
-                <Eye size={15} />
-              </button>
-            </div>
-          )}
-          resultLabel={
-            pagination
-              ? `Showing ${pagination.from}-${pagination.to} of ${pagination.total} vehicles`
-              : `Showing ${rows.length} vehicles`
-          }
-          rowActionsWidth="64px"
-          search={search}
-          searchPlaceholder={VEHICLE_WISE_SEAT_REPORT_COPY.searchPlaceholder}
-        />
-      </div>
+        )}
+        resultLabel={
+          pagination
+            ? `Showing ${pagination.from}-${pagination.to} of ${pagination.total} vehicles`
+            : `Showing ${rows.length} vehicles`
+        }
+        rowActionsWidth="64px"
+        search={search}
+        searchPlaceholder={VEHICLE_WISE_SEAT_REPORT_COPY.searchPlaceholder}
+      />
 
       {seatLayoutState.open ? (
-        <VehicleSeatLayoutModal
+        <VehicleSeatLayoutDrawer
           isLoading={seatLayoutState.isLoading}
           onClose={() => setSeatLayoutState(emptySeatLayoutState)}
           seats={seatLayoutState.seats}
@@ -121,6 +111,6 @@ export default function VehicleWiseSeatReportPage() {
           key={seatLayoutState.vehicle?.vehicleId ?? 'vehicle-seat-layout'}
         />
       ) : null}
-    </main>
+    </PageContainer>
   )
 }

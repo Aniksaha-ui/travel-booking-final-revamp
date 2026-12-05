@@ -18,7 +18,7 @@ import {
   Ticket,
   UserRound,
   Users,
-} from "lucide-react";
+} from 'lucide-react'
 
 const iconMap = {
   BookingManagementIcon: CalendarCheck,
@@ -41,10 +41,10 @@ const iconMap = {
   VisaManagementIcon: BriefcaseBusiness,
   TransactionsIcon: ReceiptText,
   SettingsIcon: Settings,
-};
+}
 
 export function MenuIcon({ name, size = 18 }) {
-  const Icon = iconMap[name] ?? GalleryVerticalEnd;
+  const Icon = iconMap[name] ?? GalleryVerticalEnd
 
-  return <Icon size={size} />;
+  return <Icon size={size} />
 }

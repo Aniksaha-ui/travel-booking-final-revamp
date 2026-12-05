@@ -186,9 +186,7 @@ export const buildTripPerformanceSummary = (rows = []) => {
 
 export const buildTripPerformanceMetrics = (rows = []) => {
   const summary = buildTripPerformanceSummary(rows)
-  const chartItems = [...rows]
-    .sort((firstRow, secondRow) => secondRow.totalRevenue - firstRow.totalRevenue)
-    .slice(0, 8)
+  const chartItems = [...rows].sort((firstRow, secondRow) => secondRow.totalRevenue - firstRow.totalRevenue).slice(0, 8)
 
   return {
     ...summary,

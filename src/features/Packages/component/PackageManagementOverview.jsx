@@ -1,6 +1,6 @@
 import { BusFront, Hotel, MapPinned, Package, UtensilsCrossed } from 'lucide-react'
 import { useMemo } from 'react'
-import { DashboardMetricCard } from '../../../components/ui/DashboardMetricCard'
+import { DashboardMetricCard, MetricGrid } from '../../../components/ui'
 import { DashboardSection } from '../../../components/ui/DashboardSection'
 import { buildPackageMetrics } from '../utils/packageUtils'
 
@@ -36,7 +36,7 @@ export function PackageManagementOverview({ packages }) {
 
   return (
     <>
-      <section className="month-balance-summary-grid">
+      <MetricGrid>
         {summaryItems.map((item) => (
           <DashboardMetricCard
             key={item.label}
@@ -46,28 +46,25 @@ export function PackageManagementOverview({ packages }) {
             value={item.value}
           />
         ))}
-      </section>
+      </MetricGrid>
 
       <section className="mb-6 grid gap-4 xl:grid-cols-[minmax(0,1.5fr)_minmax(320px,0.9fr)]">
         <DashboardSection
           title="Service Coverage"
-          icon={<BusFront size={16} className="text-blue-400" />}
-          bodyClassName="border-t border-[#2d282b] p-5"
+          icon={<BusFront size={16} className="text-primary-600" />}
+          bodyClassName="border-t border-slate-200 p-5"
         >
           <div className="space-y-4">
             {metrics.serviceMix.map((item) => (
               <div key={item.label}>
                 <div className="mb-2 flex items-center justify-between gap-3">
-                  <span className="text-sm font-semibold text-white">{item.label}</span>
-                  <span className="text-xs font-bold text-[#9fb2d0]">
+                  <span className="text-sm font-semibold text-slate-900">{item.label}</span>
+                  <span className="text-xs font-bold text-slate-500">
                     {item.count} / {metrics.totalPackages}
                   </span>
                 </div>
-                <div className="h-2 rounded-full bg-[#171314]">
-                  <div
-                    className={`h-2 rounded-full ${item.accentClassName}`}
-                    style={{ width: `${item.ratio}%` }}
-                  />
+                <div className="h-2 rounded-full bg-white">
+                  <div className={`h-2 rounded-full ${item.accentClassName}`} style={{ width: `${item.ratio}%` }} />
                 </div>
               </div>
             ))}
@@ -76,21 +73,21 @@ export function PackageManagementOverview({ packages }) {
 
         <DashboardSection
           title="Portfolio Snapshot"
-          icon={<Package size={16} className="text-emerald-400" />}
-          bodyClassName="border-t border-[#2d282b]"
+          icon={<Package size={16} className="text-emerald-600" />}
+          bodyClassName="border-t border-slate-200"
         >
-          <div className="divide-y divide-[#2d282b]">
+          <div className="divide-y divide-slate-100">
             <div className="px-5 py-4">
-              <p className="text-[11px] font-bold uppercase text-[#7ea1ff]">Guided Packages</p>
-              <p className="mt-2 text-lg font-semibold text-white">{metrics.guidedPackagesLabel}</p>
+              <p className="text-[11px] font-bold uppercase text-primary-600">Guided Packages</p>
+              <p className="mt-2 text-lg font-semibold text-slate-900">{metrics.guidedPackagesLabel}</p>
             </div>
             <div className="px-5 py-4">
-              <p className="text-[11px] font-bold uppercase text-[#7ea1ff]">Vehicle Included</p>
-              <p className="mt-2 text-lg font-semibold text-white">{metrics.withVehicleLabel}</p>
+              <p className="text-[11px] font-bold uppercase text-primary-600">Vehicle Included</p>
+              <p className="mt-2 text-lg font-semibold text-slate-900">{metrics.withVehicleLabel}</p>
             </div>
             <div className="px-5 py-4">
-              <p className="text-[11px] font-bold uppercase text-[#7ea1ff]">Trip Coverage</p>
-              <p className="mt-2 text-sm font-semibold text-[#c5d9f7]">
+              <p className="text-[11px] font-bold uppercase text-primary-600">Trip Coverage</p>
+              <p className="mt-2 text-sm font-semibold text-slate-700">
                 {metrics.uniqueTrips} unique trips represented in the current result set.
               </p>
             </div>
@@ -100,4 +97,3 @@ export function PackageManagementOverview({ packages }) {
     </>
   )
 }
-

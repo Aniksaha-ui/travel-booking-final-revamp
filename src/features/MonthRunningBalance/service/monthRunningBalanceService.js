@@ -10,8 +10,7 @@ const formatCurrency = (value) =>
 
 const toNumber = (value) => Number(value) || 0
 
-const getMonthLabel = (item, index) =>
-  item.month ?? item.month_name ?? item.name ?? item.label ?? `Month ${index + 1}`
+const getMonthLabel = (item, index) => item.month ?? item.month_name ?? item.name ?? item.label ?? `Month ${index + 1}`
 
 const createDefaultSummary = () => ({
   averageClosingBalance: 0,
@@ -28,9 +27,7 @@ const createDefaultSummary = () => ({
 })
 
 export const getMonthRunningBalanceReport = async ({ page = 1, search = '' } = {}) => {
-  const payload = await apiRequest(
-    buildQueryPath(API_URLS.reports.monthRunningBalance, { page, search }),
-  )
+  const payload = await apiRequest(buildQueryPath(API_URLS.reports.monthRunningBalance, { page, search }))
   const collection = unwrapCollection(payload, 'Unable to load monthly running balance.')
   const rows = collection.rows.map((item, index) => {
     const totalCredit = toNumber(item.total_credit)

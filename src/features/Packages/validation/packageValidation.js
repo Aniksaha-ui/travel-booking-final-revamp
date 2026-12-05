@@ -38,4 +38,3 @@ export const packageFieldRules = {
     required: 'Trip is required.',
   },
 }
-

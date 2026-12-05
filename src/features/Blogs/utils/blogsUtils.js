@@ -1,9 +1,5 @@
 import dayjs from 'dayjs'
-import {
-  BLOG_COMPONENT_TYPES,
-  BLOG_FORM_DEFAULT_VALUES,
-  BLOGS_EMPTY_STATE,
-} from '../constants/blogs.constants'
+import { BLOG_COMPONENT_TYPES, BLOG_FORM_DEFAULT_VALUES, BLOGS_EMPTY_STATE } from '../constants/blogs.constants'
 
 const integerFormatter = new Intl.NumberFormat('en-US')
 
@@ -30,7 +26,9 @@ const normalizeText = (value, fallback = '-') => {
 }
 
 const normalizeStatusKey = (value) => {
-  const normalizedValue = String(value ?? 'draft').trim().toLowerCase()
+  const normalizedValue = String(value ?? 'draft')
+    .trim()
+    .toLowerCase()
 
   if (['draft', 'published', 'archived'].includes(normalizedValue)) {
     return normalizedValue
@@ -89,8 +87,7 @@ const parseComponents = (value) => {
   }
 }
 
-export const createBlogComponentId = () =>
-  `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`
+export const createBlogComponentId = () => `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`
 
 export const createEmptyBlogComponent = (type = 'paragraph') => ({
   content: '',
@@ -115,12 +112,12 @@ export const formatBlogStatusLabel = (status) =>
 export const getBlogStatusToneClassName = (status) => {
   switch (normalizeStatusKey(status)) {
     case 'published':
-      return 'border-emerald-500/20 bg-emerald-500/10 text-emerald-100'
+      return 'border-emerald-200 bg-emerald-50 text-emerald-600'
     case 'archived':
-      return 'border-slate-500/20 bg-slate-500/10 text-slate-200'
+      return 'border-slate-200 bg-slate-100 text-slate-700'
     case 'draft':
     default:
-      return 'border-amber-500/20 bg-amber-500/10 text-amber-100'
+      return 'border-amber-200 bg-amber-50 text-amber-700'
   }
 }
 
@@ -171,15 +168,8 @@ export const generateBlogHtml = (components = []) => {
         break
       case 'image':
         if (component.content) {
-          const figureStyle = buildStyleParts(component.settings, [
-            'margin: 0',
-            'display: grid',
-            'gap: 10px',
-          ])
-          const captionStyle = buildStyleParts(component.settings, [
-            'font-size: 13px',
-            'opacity: 0.75',
-          ])
+          const figureStyle = buildStyleParts(component.settings, ['margin: 0', 'display: grid', 'gap: 10px'])
+          const captionStyle = buildStyleParts(component.settings, ['font-size: 13px', 'opacity: 0.75'])
 
           htmlContent += `<figure${figureStyle ? ` style="${figureStyle}"` : ''}><img src="${escapeHtml(
             component.content,
@@ -288,9 +278,7 @@ export const buildBlogFormState = (blog = {}) => ({
   content: blog.content || '',
   coverImage: blog.coverImage || '',
   metaDescription:
-    blog.metaDescription && blog.metaDescription !== BLOGS_EMPTY_STATE.noMetaDescription
-      ? blog.metaDescription
-      : '',
+    blog.metaDescription && blog.metaDescription !== BLOGS_EMPTY_STATE.noMetaDescription ? blog.metaDescription : '',
   publishDate: formatDateInputValue(blog.publishDate),
   slug: blog.slug && blog.slug !== BLOGS_EMPTY_STATE.noSlug ? blog.slug : '',
   status: normalizeStatusKey(blog.status),
@@ -314,9 +302,7 @@ export const buildBlogMetrics = (rows = []) => {
   const draftCount = rows.filter((row) => row.status === 'draft').length
   const archivedCount = rows.filter((row) => row.status === 'archived').length
   const authors = new Set(
-    rows
-      .map((row) => row.author)
-      .filter((author) => author && author !== '-' && author !== BLOGS_EMPTY_STATE.noAuthor),
+    rows.map((row) => row.author).filter((author) => author && author !== '-' && author !== BLOGS_EMPTY_STATE.noAuthor),
   )
 
   return {
@@ -332,4 +318,3 @@ export const buildBlogMetrics = (rows = []) => {
     totalCountLabel: integerFormatter.format(rows.length),
   }
 }
-

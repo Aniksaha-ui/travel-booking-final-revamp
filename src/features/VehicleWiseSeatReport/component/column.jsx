@@ -13,7 +13,7 @@ export const vehicleWiseSeatReportColumns = [
         <span className="routes-table__avatar">{item.vehicleName.charAt(0)}</span>
         <div>
           <div className="routes-table__name-text">{item.vehicleName}</div>
-          <div className="mt-1 text-xs text-[#8fa0bd]">ID #{item.vehicleId ?? '-'}</div>
+          <div className="mt-1 text-xs text-slate-500">ID #{item.vehicleId ?? '-'}</div>
         </div>
       </div>
     ),
@@ -30,8 +30,8 @@ export const vehicleWiseSeatReportColumns = [
     label: 'Seat Capacity',
     render: (item) => (
       <div>
-        <div className="font-semibold text-white">{item.seatCapacityLabel}</div>
-        <div className="mt-1 text-xs text-[#8fa0bd]">Registered seats</div>
+        <div className="font-semibold text-slate-900">{item.seatCapacityLabel}</div>
+        <div className="mt-1 text-xs text-slate-500">Registered seats</div>
       </div>
     ),
     width: '170px',

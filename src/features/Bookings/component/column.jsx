@@ -8,13 +8,13 @@ export const bookingsColumns = [
   {
     id: 'userName',
     label: 'Customer',
-    render: (item) => <span className="font-semibold text-white">{item.userName}</span>,
+    render: (item) => <span className="font-semibold text-slate-900">{item.userName}</span>,
     width: '190px',
   },
   {
     id: 'tripName',
     label: 'Trip Name',
-    render: (item) => <span className="text-[#d5def0]">{item.tripNameLabel}</span>,
+    render: (item) => <span className="text-slate-600">{item.tripNameLabel}</span>,
     width: '220px',
   },
   {
@@ -23,7 +23,7 @@ export const bookingsColumns = [
     render: (item) => (
       <div className="flex items-center gap-3">
         <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: item.typeColor }} />
-        <span className="font-semibold text-white">{item.bookingTypeLabel}</span>
+        <span className="font-semibold text-slate-900">{item.bookingTypeLabel}</span>
       </div>
     ),
     width: '180px',
@@ -31,7 +31,7 @@ export const bookingsColumns = [
   {
     id: 'productName',
     label: 'Product / Hotel / Visa',
-    render: (item) => <span className="text-[#c5d9f7]">{item.productNameLabel}</span>,
+    render: (item) => <span className="text-slate-700">{item.productNameLabel}</span>,
     width: '220px',
   },
   {

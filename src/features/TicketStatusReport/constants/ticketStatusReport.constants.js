@@ -5,9 +5,9 @@ export const TICKET_STATUS_REPORT_COPY = {
 }
 
 export const TICKET_STATUS_REPORT_COLORS = {
-  accepted: '#60a5fa',
-  declined: '#fb7185',
-  pending: '#f59e0b',
-  processing: '#22d3ee',
-  resolved: '#34d399',
+  accepted: '#6c93ce',
+  declined: '#e11d48',
+  pending: '#d97706',
+  processing: '#0891b2',
+  resolved: '#059669',
 }

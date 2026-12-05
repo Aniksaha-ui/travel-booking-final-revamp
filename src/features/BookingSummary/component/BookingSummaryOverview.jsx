@@ -1,6 +1,6 @@
 import { BarChart3, BookOpenCheck, Layers3, Trophy } from 'lucide-react'
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts'
-import { DashboardMetricCard } from '../../../components/ui/DashboardMetricCard'
+import { DashboardMetricCard, MetricGrid } from '../../../components/ui'
 import { DashboardSection } from '../../../components/ui/DashboardSection'
 
 function BookingSummaryTooltip({ active, payload }) {
@@ -11,7 +11,7 @@ function BookingSummaryTooltip({ active, payload }) {
   const item = payload[0]?.payload
 
   return (
-    <div className="rounded-md border border-[#332d30] bg-[#171314] px-3 py-2 text-xs font-bold text-white shadow-lg">
+    <div className="rounded-md border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-900 shadow-lg">
       {item?.label}: {item?.value}
     </div>
   )
@@ -41,7 +41,7 @@ export function BookingSummaryOverview({ isLoading, summary }) {
 
   return (
     <>
-      <section className="mb-5 grid gap-3 md:grid-cols-3">
+      <MetricGrid columns={3}>
         {metricItems.map((item) => (
           <DashboardMetricCard
             key={item.label}
@@ -51,16 +51,16 @@ export function BookingSummaryOverview({ isLoading, summary }) {
             value={isLoading ? '...' : item.value}
           />
         ))}
-      </section>
+      </MetricGrid>
 
       <DashboardSection
         className="mb-6"
         title="Booking Mix"
-        icon={<BarChart3 size={16} className="text-blue-400" />}
-        bodyClassName="border-t border-[#2d282b] p-5"
+        icon={<BarChart3 size={16} className="text-primary-600" />}
+        bodyClassName="border-t border-slate-200 p-5"
       >
         {isLoading ? (
-          <div className="flex min-h-[260px] items-center justify-center text-sm font-semibold text-[#8fa0bd]">
+          <div className="flex min-h-[260px] items-center justify-center text-sm font-semibold text-slate-500">
             Loading booking summary...
           </div>
         ) : summary.chartRows.length ? (
@@ -84,23 +84,26 @@ export function BookingSummaryOverview({ isLoading, summary }) {
                 </PieChart>
               </ResponsiveContainer>
               <div className="absolute inset-0 flex flex-col items-center justify-center">
-                <span className="text-xs font-semibold text-[#8fa0bd]">Total</span>
-                <span className="text-3xl font-bold text-white">{summary.totalBookingsLabel}</span>
+                <span className="text-xs font-semibold text-slate-500">Total</span>
+                <span className="text-3xl font-bold text-slate-900">{summary.totalBookingsLabel}</span>
               </div>
             </div>
 
             <div className="grid gap-3 md:grid-cols-2">
               {summary.chartRows.map((item) => (
-                <div key={item.label} className="flex items-center gap-3 rounded-lg border border-[#332d30] bg-[#171314] px-4 py-3">
+                <div
+                  key={item.label}
+                  className="flex items-center gap-3 rounded-lg border border-slate-200 bg-white px-4 py-3"
+                >
                   <span className="h-3 w-3 shrink-0 rounded-sm" style={{ backgroundColor: item.color }} />
-                  <span className="truncate text-sm font-semibold text-[#c5d9f7]">{item.label}</span>
-                  <span className="ml-auto text-sm font-bold text-white">{item.value}</span>
+                  <span className="truncate text-sm font-semibold text-slate-700">{item.label}</span>
+                  <span className="ml-auto text-sm font-bold text-slate-900">{item.value}</span>
                 </div>
               ))}
             </div>
           </div>
         ) : (
-          <div className="flex min-h-[260px] items-center justify-center text-sm font-semibold text-[#8fa0bd]">
+          <div className="flex min-h-[260px] items-center justify-center text-sm font-semibold text-slate-500">
             No booking summary data found.
           </div>
         )}

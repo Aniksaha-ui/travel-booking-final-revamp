@@ -1,10 +1,7 @@
 import { useEffect } from 'react'
 import { Globe2, Sparkles } from 'lucide-react'
 import { useForm } from 'react-hook-form'
-import {
-  VISA_COUNTRY_FORM_COPY,
-  VISA_COUNTRY_FORM_DEFAULT_VALUES,
-} from '../constants/visaCountries.constants'
+import { VISA_COUNTRY_FORM_COPY, VISA_COUNTRY_FORM_DEFAULT_VALUES } from '../constants/visaCountries.constants'
 import { toVisaCountryFormValues } from '../utils/visaCountriesUtils'
 
 const requiredTextRule = (label) => ({
@@ -53,19 +50,19 @@ export function VisaCountryFormModal({
         </header>
 
         {isLoading ? (
-          <div className="flex min-h-[280px] items-center justify-center p-6 text-sm font-semibold text-[#8fa0bd]">
+          <div className="flex min-h-[280px] items-center justify-center p-6 text-sm font-semibold text-slate-500">
             Loading visa country details...
           </div>
         ) : (
           <div className="max-h-[72vh] overflow-y-auto p-5">
-            <section className="rounded-xl border border-[#2d282b] bg-[#171314] p-5">
+            <section className="rounded-xl border border-slate-200 bg-white p-5">
               <div className="mb-5 flex items-start gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-blue-500/20 bg-blue-500/10 text-blue-200">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-primary-200 bg-primary-50 text-primary-600">
                   <Globe2 size={18} />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-white">Country Information</h3>
-                  <p className="mt-1 text-sm text-[#8fa0bd]">
+                  <h3 className="text-sm font-bold text-slate-900">Country Information</h3>
+                  <p className="mt-1 text-sm text-slate-500">
                     Keep the core country label and ISO code aligned with the visa catalog.
                   </p>
                 </div>
@@ -95,14 +92,14 @@ export function VisaCountryFormModal({
             </section>
 
             {isEdit ? (
-              <section className="mt-4 rounded-xl border border-[#2d282b] bg-[#171314] p-5">
+              <section className="mt-4 rounded-xl border border-slate-200 bg-white p-5">
                 <div className="flex items-start gap-3">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-500/20 bg-slate-500/10 text-slate-200">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-slate-100 text-slate-700">
                     <Sparkles size={18} />
                   </div>
                   <div>
-                    <h3 className="text-sm font-bold text-white">Update Scope</h3>
-                    <p className="mt-1 text-sm text-[#8fa0bd]">
+                    <h3 className="text-sm font-bold text-slate-900">Update Scope</h3>
+                    <p className="mt-1 text-sm text-slate-500">
                       This update flow matches the legacy admin module and only edits the country name and ISO code.
                     </p>
                   </div>
@@ -110,14 +107,14 @@ export function VisaCountryFormModal({
               </section>
             ) : (
               <>
-                <section className="mt-4 rounded-xl border border-[#2d282b] bg-[#171314] p-5">
+                <section className="mt-4 rounded-xl border border-slate-200 bg-white p-5">
                   <div className="mb-5 flex items-start gap-3">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-cyan-500/20 bg-cyan-500/10 text-cyan-200">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-cyan-200 bg-cyan-50 text-cyan-600">
                       <Sparkles size={18} />
                     </div>
                     <div>
-                      <h3 className="text-sm font-bold text-white">Create Settings</h3>
-                      <p className="mt-1 text-sm text-[#8fa0bd]">
+                      <h3 className="text-sm font-bold text-slate-900">Create Settings</h3>
+                      <p className="mt-1 text-sm text-slate-500">
                         These fields are only available when creating a new visa country, just like the original module.
                       </p>
                     </div>
@@ -129,27 +126,27 @@ export function VisaCountryFormModal({
                       <input type="text" placeholder="Enter flag URL" {...register('flag')} />
                     </label>
 
-                    <label className="flex items-start gap-3 rounded-lg border border-[#332d30] bg-[#211d20] p-4">
+                    <label className="flex items-start gap-3 rounded-lg border border-slate-200 bg-slate-50 p-4">
                       <input
                         type="checkbox"
-                        className="mt-1 h-4 w-4 rounded border-[#40537a] bg-[#171314] text-blue-500"
+                        className="mt-1 h-4 w-4 rounded border-slate-300 bg-white text-primary-600"
                         {...register('is_popular')}
                       />
                       <span className="min-w-0">
-                        <strong className="block text-sm text-white">Popular Country</strong>
-                        <small className="mt-1 block text-xs font-medium text-[#8fa0bd]">Mark as popular</small>
+                        <strong className="block text-sm text-slate-900">Popular Country</strong>
+                        <small className="mt-1 block text-xs font-medium text-slate-500">Mark as popular</small>
                       </span>
                     </label>
 
-                    <label className="flex items-start gap-3 rounded-lg border border-[#332d30] bg-[#211d20] p-4">
+                    <label className="flex items-start gap-3 rounded-lg border border-slate-200 bg-slate-50 p-4">
                       <input
                         type="checkbox"
-                        className="mt-1 h-4 w-4 rounded border-[#40537a] bg-[#171314] text-blue-500"
+                        className="mt-1 h-4 w-4 rounded border-slate-300 bg-white text-primary-600"
                         {...register('status')}
                       />
                       <span className="min-w-0">
-                        <strong className="block text-sm text-white">Status</strong>
-                        <small className="mt-1 block text-xs font-medium text-[#8fa0bd]">Active</small>
+                        <strong className="block text-sm text-slate-900">Status</strong>
+                        <small className="mt-1 block text-xs font-medium text-slate-500">Active</small>
                       </span>
                     </label>
                   </div>

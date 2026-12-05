@@ -1,14 +1,8 @@
-import {
-  BriefcaseBusiness,
-  CheckCheck,
-  ClipboardList,
-  KanbanSquare,
-  RefreshCcw,
-} from 'lucide-react'
+import { BriefcaseBusiness, CheckCheck, ClipboardList, KanbanSquare } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { useToast } from '../../../components/common/Toaster'
-import { DashboardMetricCard } from '../../../components/ui/DashboardMetricCard'
+import { DashboardMetricCard, MetricGrid, PageContainer, PageLoadingState } from '../../../components/ui'
 import { APP_ROUTES } from '../../../constants/routes'
 import {
   DEFAULT_ADMIN_UPDATE_DATA,
@@ -270,9 +264,7 @@ export default function VisaApplicationDetailsPage() {
       return []
     }
 
-    const reviewedDocuments = application.documents.filter(
-      (document) => document.reviewStatus !== 'pending',
-    ).length
+    const reviewedDocuments = application.documents.filter((document) => document.reviewStatus !== 'pending').length
     const documentTarget = Math.max(application.documents.length, application.requiredDocuments.length)
 
     return [
@@ -304,109 +296,88 @@ export default function VisaApplicationDetailsPage() {
   }, [application])
 
   if (isLoading || !application) {
-    return (
-      <main className="routes-page">
-        <div className="routes-page__inner">
-          <div className="flex min-h-[420px] items-center justify-center rounded-xl border border-[#2d282b] bg-[#171314] text-sm font-semibold text-[#8fa0bd]">
-            Loading visa application details...
-          </div>
-        </div>
-      </main>
-    )
+    return <PageLoadingState message="Loading visa application details..." />
   }
 
   return (
-    <main className="routes-page">
-      <div className="routes-page__inner space-y-4">
-        <VisaApplicationDetailsHeader
-          application={application}
-          isPrinting={isPrinting}
-          onBack={() => navigate(APP_ROUTES.visaApplications)}
-          onPrint={handlePrint}
-        />
+    <PageContainer>
+      <VisaApplicationDetailsHeader
+        application={application}
+        isPrinting={isPrinting}
+        onBack={() => navigate(APP_ROUTES.visaApplications)}
+        onPrint={handlePrint}
+      />
 
-        <section className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
-          {summaryCards.map((item) => (
-            <DashboardMetricCard
-              key={item.label}
-              icon={item.icon}
-              label={item.label}
-              tone={item.tone}
-              value={item.value}
-            />
-          ))}
-        </section>
-
-        <VisaApplicationReviewGuide
-          application={application}
-          onOpenDocuments={() => setActiveTab('documents')}
-          onOpenWorkflow={() => setActiveTab('workflow')}
-        />
-
-        <VisaApplicationWorkspaceTabs
-          activeTab={activeTab}
-          application={application}
-          onChange={setActiveTab}
-          selectedStatus={statusData.status}
-        />
-
-        {activeTab === 'workflow' ? (
-          <div className="space-y-4">
-            <VisaApplicationKanbanBoard
-              application={application}
-              isUpdatingStatus={activeAction === 'status'}
-              onMoveStatus={handleBoardStatusMove}
-              selectedStatus={statusData.status}
-            />
-
-            <VisaApplicationWorkflowPanel
-              activeAction={activeAction}
-              adminUpdateData={adminUpdateData}
-              application={application}
-              assignmentData={assignmentData}
-              officers={officers}
-              onAdminUpdate={handleAdminUpdate}
-              onAdminUpdateChange={handleAdminUpdateChange}
-              onAssign={handleAssign}
-              onAssignmentChange={handleAssignmentChange}
-              onStatusChange={handleStatusChange}
-              onStatusUpdate={handleStatusUpdate}
-              statusData={statusData}
-            />
-          </div>
-        ) : null}
-
-        {activeTab === 'overview' ? <VisaApplicationOverviewPanel application={application} /> : null}
-
-        {activeTab === 'documents' ? (
-          <VisaApplicationDocumentsPanel
-            activeAction={activeAction}
-            documentReviews={documentReviews}
-            documents={application.documents}
-            onDocumentReviewChange={handleDocumentReviewChange}
-            onVerifyDocument={handleVerifyDocument}
-            requiredCount={application.requiredDocuments.length}
+      <MetricGrid>
+        {summaryCards.map((item) => (
+          <DashboardMetricCard
+            key={item.label}
+            icon={item.icon}
+            label={item.label}
+            tone={item.tone}
+            value={item.value}
           />
-        ) : null}
+        ))}
+      </MetricGrid>
 
-        {activeTab === 'activity' ? (
-          <section className="grid gap-4 xl:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
-            <VisaApplicationStatusLogsPanel statusLogs={application.statusLogs} />
-            <VisaApplicationPaymentsPanel payments={application.payments} />
-          </section>
-        ) : null}
+      <VisaApplicationReviewGuide
+        application={application}
+        onOpenDocuments={() => setActiveTab('documents')}
+        onOpenWorkflow={() => setActiveTab('workflow')}
+      />
 
-        <div className="flex justify-end">
-          <button
-            type="button"
-            className="inline-flex h-10 items-center gap-2 rounded-lg border border-[#332d30] bg-[#211d20] px-4 text-sm font-semibold text-[#c5d9f7]"
-            onClick={() => navigate(APP_ROUTES.visaApplications)}
-          >
-            <RefreshCcw size={15} />
-            Back to applications
-          </button>
+      <VisaApplicationWorkspaceTabs
+        activeTab={activeTab}
+        application={application}
+        onChange={setActiveTab}
+        selectedStatus={statusData.status}
+      />
+
+      {activeTab === 'workflow' ? (
+        <div className="space-y-4">
+          <VisaApplicationKanbanBoard
+            application={application}
+            isUpdatingStatus={activeAction === 'status'}
+            onMoveStatus={handleBoardStatusMove}
+            selectedStatus={statusData.status}
+          />
+
+          <VisaApplicationWorkflowPanel
+            activeAction={activeAction}
+            adminUpdateData={adminUpdateData}
+            application={application}
+            assignmentData={assignmentData}
+            officers={officers}
+            onAdminUpdate={handleAdminUpdate}
+            onAdminUpdateChange={handleAdminUpdateChange}
+            onAssign={handleAssign}
+            onAssignmentChange={handleAssignmentChange}
+            onStatusChange={handleStatusChange}
+            onStatusUpdate={handleStatusUpdate}
+            statusData={statusData}
+          />
         </div>
-      </div>
-    </main>
+      ) : null}
+
+      {activeTab === 'overview' ? <VisaApplicationOverviewPanel application={application} /> : null}
+
+      {activeTab === 'documents' ? (
+        <VisaApplicationDocumentsPanel
+          activeAction={activeAction}
+          documentReviews={documentReviews}
+          documents={application.documents}
+          onDocumentReviewChange={handleDocumentReviewChange}
+          onVerifyDocument={handleVerifyDocument}
+          requiredCount={application.requiredDocuments.length}
+        />
+      ) : null}
+
+      {activeTab === 'activity' ? (
+        <section className="grid gap-4 xl:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
+          <VisaApplicationStatusLogsPanel statusLogs={application.statusLogs} />
+          <VisaApplicationPaymentsPanel payments={application.payments} />
+        </section>
+      ) : null}
+    </PageContainer>
   )
 }

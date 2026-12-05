@@ -12,11 +12,7 @@ const defaultPagination = {
 
 const ensureBookingFrequencyPayload = (payload, fallbackMessage) => {
   const executionStatus =
-    payload?.status ??
-    payload?.isExecute ??
-    payload?.isExecture ??
-    payload?.data?.status ??
-    payload?.data?.data?.status
+    payload?.status ?? payload?.isExecute ?? payload?.isExecture ?? payload?.data?.status ?? payload?.data?.data?.status
 
   if (executionStatus === false) {
     throw new Error(payload?.message || fallbackMessage)

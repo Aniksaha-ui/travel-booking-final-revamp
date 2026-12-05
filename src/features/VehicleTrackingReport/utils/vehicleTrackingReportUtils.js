@@ -87,10 +87,7 @@ export const createEmptyVehicleTrackingSummary = () => ({
 export const normalizeVehicleTrackingRow = (item, index = 0, pagination = {}) => {
   const startDate = dayjs(item.travel_start_date)
   const endDate = dayjs(item.travel_end_date)
-  const durationDays =
-    startDate.isValid() && endDate.isValid()
-      ? Math.max(endDate.diff(startDate, 'day') + 1, 1)
-      : 0
+  const durationDays = startDate.isValid() && endDate.isValid() ? Math.max(endDate.diff(startDate, 'day') + 1, 1) : 0
   const departureTime = normalizeText(item.departure_at, '-')
   const arrivalTime = normalizeText(item.arrival_at, '-')
   const travelStartDateLabel = formatDateLabel(item.travel_start_date)
@@ -131,12 +128,8 @@ export const buildVehicleTrackingSummary = (rows = []) => {
   const uniqueTrips = new Set(rows.map((row) => row.tripName)).size
   const activeCount = rows.filter((row) => row.status === 'active').length
 
-  const validStartDates = rows
-    .map((row) => dayjs(row.travelStartDate))
-    .filter((dateValue) => dateValue.isValid())
-  const validEndDates = rows
-    .map((row) => dayjs(row.travelEndDate))
-    .filter((dateValue) => dateValue.isValid())
+  const validStartDates = rows.map((row) => dayjs(row.travelStartDate)).filter((dateValue) => dateValue.isValid())
+  const validEndDates = rows.map((row) => dayjs(row.travelEndDate)).filter((dateValue) => dateValue.isValid())
 
   const earliestStart = validStartDates.length
     ? validStartDates.reduce((bestDate, dateValue) => (dateValue.isBefore(bestDate) ? dateValue : bestDate))

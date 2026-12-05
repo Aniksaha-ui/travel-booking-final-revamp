@@ -10,14 +10,14 @@ export const lowPerformingPackagesColumns = [
   {
     id: 'package',
     label: 'Package Name',
-    render: (item) => <span className="font-semibold text-white">{item.packageName}</span>,
+    render: (item) => <span className="font-semibold text-slate-900">{item.packageName}</span>,
     width: '280px',
   },
   {
     id: 'recentBookings',
     label: 'Recent Bookings',
     render: (item) => (
-      <span className="inline-flex min-w-12 items-center justify-center rounded-full border border-rose-500/25 bg-rose-500/10 px-3 py-1 text-xs font-bold text-rose-100">
+      <span className="inline-flex min-w-12 items-center justify-center rounded-full border border-rose-200 bg-rose-50 px-3 py-1 text-xs font-bold text-rose-600">
         {item.recentBookingCountLabel}
       </span>
     ),

@@ -4,7 +4,7 @@ export const highCancellationPackagesColumns = [
   {
     id: 'package',
     label: 'Package Name',
-    render: (item) => <span className="font-semibold text-white">{item.packageName}</span>,
+    render: (item) => <span className="font-semibold text-slate-900">{item.packageName}</span>,
     width: '280px',
   },
   {
@@ -16,7 +16,7 @@ export const highCancellationPackagesColumns = [
   {
     id: 'cancellations',
     label: 'Cancellations',
-    render: (item) => <span className="font-bold text-rose-200">{item.cancelledCountLabel}</span>,
+    render: (item) => <span className="font-bold text-rose-600">{item.cancelledCountLabel}</span>,
     width: '150px',
   },
   {

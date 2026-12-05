@@ -42,7 +42,14 @@ export const parseMenuItemRoles = (value) => {
   }
 
   if (typeof value === 'string') {
-    return [...new Set(value.split(',').map((role) => normalizeText(role).toLowerCase()).filter(Boolean))]
+    return [
+      ...new Set(
+        value
+          .split(',')
+          .map((role) => normalizeText(role).toLowerCase())
+          .filter(Boolean),
+      ),
+    ]
   }
 
   return []
@@ -61,25 +68,25 @@ export const formatMenuItemRoleLabel = (role) => {
 export const getMenuItemRoleToneClassName = (role) => {
   switch (normalizeText(role).toLowerCase()) {
     case 'admin':
-      return 'border-blue-500/20 bg-blue-500/10 text-blue-100'
+      return 'border-primary-200 bg-primary-50 text-primary-600'
     case 'guide':
-      return 'border-emerald-500/20 bg-emerald-500/10 text-emerald-100'
+      return 'border-emerald-200 bg-emerald-50 text-emerald-600'
     default:
-      return 'border-slate-500/20 bg-slate-500/10 text-slate-200'
+      return 'border-slate-200 bg-slate-100 text-slate-700'
   }
 }
 
 export const getMenuItemLocationToneClassName = (location) => {
   switch (normalizeText(location, 'sidebar').toLowerCase()) {
     case 'sidebar':
-      return 'border-emerald-500/20 bg-emerald-500/10 text-emerald-100'
+      return 'border-emerald-200 bg-emerald-50 text-emerald-600'
     case 'main':
-      return 'border-blue-500/20 bg-blue-500/10 text-blue-100'
+      return 'border-primary-200 bg-primary-50 text-primary-600'
     case 'bottom':
     case 'footer':
-      return 'border-amber-500/20 bg-amber-500/10 text-amber-100'
+      return 'border-amber-200 bg-amber-50 text-amber-700'
     default:
-      return 'border-slate-500/20 bg-slate-500/10 text-slate-200'
+      return 'border-slate-200 bg-slate-100 text-slate-700'
   }
 }
 

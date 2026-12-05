@@ -88,7 +88,10 @@ export const createResourceApi = ({ endpoint, updateEndpoint }) => ({
     unwrapCollection(await apiRequest(buildQueryPath(endpoint, { page, search })), 'Unable to load records.'),
   create: async (payload) =>
     assertSuccessfulExecution(
-      await apiRequest(endpoint, { method: 'POST', body: payload instanceof FormData ? payload : JSON.stringify(payload) }),
+      await apiRequest(endpoint, {
+        method: 'POST',
+        body: payload instanceof FormData ? payload : JSON.stringify(payload),
+      }),
       'Unable to create record.',
     ),
   update: async (id, payload) =>
@@ -106,5 +109,5 @@ export const createResourceApi = ({ endpoint, updateEndpoint }) => ({
 export const fetchDropdown = async (endpoint) => {
   const payload = await apiRequest(endpoint)
   const data = unwrapResponseData(payload, 'Unable to load dropdown options.')
-  return Array.isArray(data) ? data : data?.data ?? []
+  return Array.isArray(data) ? data : (data?.data ?? [])
 }

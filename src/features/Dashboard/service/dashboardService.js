@@ -7,8 +7,7 @@ import {
   DASHBOARD_TRIP_SALES_FALLBACK_RESPONSE,
 } from '../constants/dashboard.constants'
 
-const formatNumber = (value) =>
-  new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(Number(value) || 0)
+const formatNumber = (value) => new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(Number(value) || 0)
 
 const formatCurrency = (value) => `BDT ${formatNumber(value)}`
 
@@ -220,8 +219,7 @@ export const getDashboardOverview = async () => {
     apiRequest(API_URLS.dashboard.packageProfitMargin),
   ])
 
-  const overviewPayload =
-    overviewResult.status === 'fulfilled' ? overviewResult.value : DASHBOARD_FALLBACK_RESPONSE
+  const overviewPayload = overviewResult.status === 'fulfilled' ? overviewResult.value : DASHBOARD_FALLBACK_RESPONSE
   const tripSalesPayload =
     tripSalesResult.status === 'fulfilled' ? tripSalesResult.value : DASHBOARD_TRIP_SALES_FALLBACK_RESPONSE
   const packageProfitPayload =

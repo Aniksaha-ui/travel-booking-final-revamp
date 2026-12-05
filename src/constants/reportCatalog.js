@@ -157,9 +157,7 @@ export const REPORT_CATALOG = [
 
 export const REPORT_ROUTE_SET = new Set(REPORT_CATALOG.map((report) => report.path))
 
-export const REPORT_CATALOG_BY_PATH = Object.fromEntries(
-  REPORT_CATALOG.map((report) => [report.path, report]),
-)
+export const REPORT_CATALOG_BY_PATH = Object.fromEntries(REPORT_CATALOG.map((report) => [report.path, report]))
 
 export const slugifyReportCategory = (value = '') =>
   value

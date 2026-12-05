@@ -1,43 +1,90 @@
-import LoginForm from "../component/LoginForm";
+import { BarChart3, CalendarCheck, Plane, ShieldCheck } from 'lucide-react'
+import { useState } from 'react'
+import { BRAND } from '../../../constants/brand'
+import LoginForm from '../component/LoginForm'
+
+function InfoTile({ icon: Icon, label, text }) {
+  return (
+    <div className="rounded-xl border border-white/15 bg-white/10 p-3 backdrop-blur-sm">
+      <span className="mb-3 grid h-7 w-7 place-items-center rounded-lg bg-white/15 text-primary-50">
+        <Icon className="h-4 w-4" />
+      </span>
+      <p className="text-sm font-semibold">{label}</p>
+      <p className="mt-0.5 text-xs leading-5 text-primary-100">{text}</p>
+    </div>
+  )
+}
+
+function BrandLogo() {
+  const [failed, setFailed] = useState(false)
+
+  return (
+    <span className="inline-flex min-h-11 items-center rounded-xl bg-white px-3 py-2 shadow-sm ring-1 ring-slate-200/60">
+      {failed ? (
+        <span className="flex items-center gap-2 text-base font-bold tracking-tight text-slate-900">
+          <Plane className="h-5 w-5 text-primary-600" />
+          {BRAND.logoAlt}
+        </span>
+      ) : (
+        <img src={BRAND.logoUrl} alt={BRAND.logoAlt} className="h-7 w-auto sm:h-8" onError={() => setFailed(true)} />
+      )}
+    </span>
+  )
+}
 
 export default function LoginPage() {
   return (
-    <main className="flex min-h-dvh items-center justify-center bg-[#100d0e] px-4 py-6 text-white sm:px-6 sm:py-8 lg:px-8 lg:py-10">
-      <section className="grid w-full max-w-[1120px] grid-cols-1 overflow-hidden rounded-xl border border-[#2d282b] bg-[#171314] lg:grid-cols-[1fr_440px]">
-        <div className="relative flex min-h-[320px] flex-col justify-between border-b border-[#2d282b] bg-[#120f10] p-6 sm:min-h-[420px] sm:p-8 lg:min-h-[620px] lg:border-b-0 lg:border-r lg:p-10">
-          <div>
-            <img
-              src="https://flynextbd.com/wp-content/uploads/2023/09/Fly-Next-PNG-abhaya-Lib-Font.png"
-              alt="Fly Next"
-              className="h-9 w-auto sm:h-11"
-            />
-          </div>
+    <div className="relative flex min-h-dvh justify-center overflow-x-hidden bg-slate-100/90 p-0 sm:items-center sm:p-6 lg:p-8">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -left-32 -top-28 h-96 w-96 rounded-full bg-[rgba(74,117,186,0.14)] blur-3xl"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -bottom-40 -right-24 h-[28rem] w-[28rem] rounded-full bg-[rgba(153,181,223,0.34)] blur-3xl"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/70 blur-3xl"
+      />
 
-          <div className="max-w-[520px]">
-            <p className="text-sm font-semibold uppercase tracking-[0.24em] text-blue-400">
-              Travel operations
+      <main className="relative z-10 grid w-full min-w-0 max-w-5xl self-stretch overflow-hidden rounded-none border-y border-white/70 bg-white shadow-2xl shadow-primary-900/10 sm:self-auto sm:rounded-2xl sm:border lg:grid-cols-[1.08fr_0.92fr]">
+        <section className="relative hidden min-h-[620px] overflow-hidden bg-primary-800 p-10 text-white lg:flex lg:flex-col">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_15%,rgba(255,255,255,.18),transparent_30%),radial-gradient(circle_at_90%_88%,rgba(110,160,234,.42),transparent_38%)]" />
+          <div className="relative">
+            <BrandLogo />
+          </div>
+          <div className="relative my-auto max-w-md">
+            <span className="mb-5 inline-flex rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold tracking-wide text-primary-50">
+              TRAVEL OPERATIONS
+            </span>
+            <h1 className="text-4xl font-bold leading-tight tracking-tight">
+              Manage routes, bookings, and reports from one workspace.
+            </h1>
+            <p className="mt-5 max-w-sm text-sm leading-6 text-primary-100">
+              Secure access for daily travel administration — trips, tickets, visas, payments and finance.
             </p>
-            <h2 className="mt-5 text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-5xl">
-              Manage routes, bookings, and admin tools from one workspace.
-            </h2>
-            <p className="mt-4 text-sm leading-6 text-[#b4c5df] sm:mt-5 sm:text-base sm:leading-7">
-              Secure access for daily travel administration.
-            </p>
           </div>
-
-          <div className="grid grid-cols-1 gap-3 text-sm sm:grid-cols-3">
-            {["Bookings", "Routes", "Reports"].map((item) => (
-              <div key={item} className="rounded-md border border-[#2d282b] bg-[#1d181a] px-4 py-3 font-semibold text-white">
-                {item}
-              </div>
-            ))}
+          <div className="relative grid grid-cols-3 gap-3">
+            <InfoTile icon={CalendarCheck} label="Bookings" text="Trips, seats and tickets." />
+            <InfoTile icon={BarChart3} label="Reports" text="Sales and finance insights." />
+            <InfoTile icon={ShieldCheck} label="Secure" text="Role-based access." />
           </div>
-        </div>
+        </section>
 
-        <div className="flex items-center justify-center bg-[#171314] p-4 sm:p-6 lg:p-8">
+        <section className="flex min-h-dvh min-w-0 flex-col justify-center px-4 py-7 sm:min-h-[min(680px,calc(100dvh-3rem))] sm:px-10 sm:py-10 lg:min-h-[620px] lg:px-12">
+          <div className="mb-6 lg:hidden">
+            <BrandLogo />
+          </div>
           <LoginForm />
-        </div>
-      </section>
-    </main>
-  );
+          <div className="mt-6 border-t border-slate-100 pt-4 text-center sm:mt-7 sm:pt-5">
+            <p className="text-xs leading-5 text-slate-500">
+              <ShieldCheck className="-mt-0.5 mr-1 inline-block h-3.5 w-3.5" />
+              We will never ask for your password via phone or email.
+            </p>
+          </div>
+        </section>
+      </main>
+    </div>
+  )
 }

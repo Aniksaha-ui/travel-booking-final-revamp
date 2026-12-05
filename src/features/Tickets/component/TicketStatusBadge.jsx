@@ -9,4 +9,3 @@ export function TicketStatusBadge({ ticket }) {
     </span>
   )
 }
-

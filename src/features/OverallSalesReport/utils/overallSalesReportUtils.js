@@ -43,10 +43,7 @@ export const createEmptyOverallSalesSummary = () => ({
 })
 
 export const normalizeOverallSalesRows = (items = []) => {
-  const totalSales = items.reduce(
-    (sum, item) => sum + toNumber(item.total_amount ?? item.totalAmount),
-    0,
-  )
+  const totalSales = items.reduce((sum, item) => sum + toNumber(item.total_amount ?? item.totalAmount), 0)
 
   return items.map((item = {}, index) => {
     const totalAmount = toNumber(item.total_amount ?? item.totalAmount)
@@ -74,10 +71,7 @@ export const buildOverallSalesSummary = (rows = []) => {
   const totalSales = rows.reduce((sum, row) => sum + row.totalAmount, 0)
   const totalSources = rows.length
   const averageSourceSales = totalSources ? totalSales / totalSources : 0
-  const topSource = rows.reduce(
-    (bestRow, row) => (row.totalAmount > bestRow.totalAmount ? row : bestRow),
-    rows[0],
-  )
+  const topSource = rows.reduce((bestRow, row) => (row.totalAmount > bestRow.totalAmount ? row : bestRow), rows[0])
 
   return {
     averageSourceSales,

@@ -24,9 +24,7 @@ export const emptyTripPerformanceData = {
 export const getTripPerformanceReport = async ({ page = 1, search = '' } = {}) => {
   const payload = await apiRequest(buildQueryPath(API_URLS.reports.tripPerformance, { page, search }))
   const collection = unwrapCollection(payload, 'Unable to load trip performance report.')
-  const rows = collection.rows.map((item, index) =>
-    normalizeTripPerformanceRow(item, index, collection.pagination),
-  )
+  const rows = collection.rows.map((item, index) => normalizeTripPerformanceRow(item, index, collection.pagination))
 
   return {
     pagination: collection.pagination,

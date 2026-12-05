@@ -18,24 +18,27 @@ export default function useResourceCrud({ api, resourceName }) {
   const [isLoading, setIsLoading] = useState(true)
   const [isMutating, setIsMutating] = useState(false)
 
-  const loadItems = useCallback(async (overrides = {}) => {
-    const nextPage = overrides.page ?? page
-    const nextSearch = overrides.search ?? search
+  const loadItems = useCallback(
+    async (overrides = {}) => {
+      const nextPage = overrides.page ?? page
+      const nextSearch = overrides.search ?? search
 
-    setIsLoading(true)
+      setIsLoading(true)
 
-    try {
-      const response = await api.list({ page: nextPage, search: nextSearch })
-      setItems(response.rows)
-      setPagination(response.pagination)
-    } catch (error) {
-      toast.error(error.message || `Unable to load ${resourceName}.`)
-      setItems([])
-      setPagination(defaultPagination)
-    } finally {
-      setIsLoading(false)
-    }
-  }, [api, page, resourceName, search, toast])
+      try {
+        const response = await api.list({ page: nextPage, search: nextSearch })
+        setItems(response.rows)
+        setPagination(response.pagination)
+      } catch (error) {
+        toast.error(error.message || `Unable to load ${resourceName}.`)
+        setItems([])
+        setPagination(defaultPagination)
+      } finally {
+        setIsLoading(false)
+      }
+    },
+    [api, page, resourceName, search, toast],
+  )
 
   useEffect(() => {
     const timeoutId = window.setTimeout(() => {

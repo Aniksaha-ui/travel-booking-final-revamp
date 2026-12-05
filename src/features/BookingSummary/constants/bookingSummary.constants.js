@@ -4,4 +4,4 @@ export const BOOKING_SUMMARY_COPY = {
   title: 'Booking Summary Report',
 }
 
-export const BOOKING_SUMMARY_COLORS = ['#60a5fa', '#34d399', '#f59e0b', '#fb7185', '#a78bfa', '#22d3ee']
+export const BOOKING_SUMMARY_COLORS = ['#6c93ce', '#059669', '#d97706', '#e11d48', '#7c3aed', '#0891b2']

@@ -14,11 +14,7 @@ const defaultPagination = {
 
 const ensureTransactionPayload = (payload, fallbackMessage) => {
   const executionStatus =
-    payload?.status ??
-    payload?.isExecute ??
-    payload?.isExecture ??
-    payload?.data?.status ??
-    payload?.data?.data?.status
+    payload?.status ?? payload?.isExecute ?? payload?.isExecture ?? payload?.data?.status ?? payload?.data?.data?.status
 
   if (executionStatus === false) {
     throw new Error(payload?.message || fallbackMessage)
@@ -95,10 +91,7 @@ const buildTransactionsRequestPath = ({ fromDate = '', page = 1, search = '', to
 }
 
 const fetchTransactionsPayload = async (options) =>
-  ensureTransactionPayload(
-    await apiRequest(buildTransactionsRequestPath(options)),
-    'Unable to load transactions.',
-  )
+  ensureTransactionPayload(await apiRequest(buildTransactionsRequestPath(options)), 'Unable to load transactions.')
 
 const parseTransactionDate = (item = {}) => {
   const parsedDate = dayjs(item.created_at ?? item.transaction_date ?? item.date)
@@ -167,10 +160,7 @@ const fetchAllFilteredTransactions = async ({ fromDate = '', page = 1, search = 
       }),
     ),
   )
-  const allRows = [
-    ...firstRows,
-    ...additionalPayloads.flatMap((payload) => extractRowsAndMeta(payload).rows),
-  ]
+  const allRows = [...firstRows, ...additionalPayloads.flatMap((payload) => extractRowsAndMeta(payload).rows)]
   const filteredRows = allRows.filter((item) => isWithinSelectedRange(item, fromDate, toDate))
   const filteredPagination = buildFilteredPagination({
     currentPage: page,

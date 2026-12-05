@@ -1,8 +1,5 @@
 import { Boxes, BriefcaseBusiness, ClipboardList, KanbanSquare } from 'lucide-react'
-import {
-  formatVisaStatusLabel,
-  getVisaStatusToneClassName,
-} from '../utils/visaApplicationsUtils'
+import { formatVisaStatusLabel, getVisaStatusToneClassName } from '../utils/visaApplicationsUtils'
 
 const WORKSPACE_TABS = [
   {
@@ -46,20 +43,17 @@ const buildTabMetaLabel = (application, key) => {
   }
 }
 
-export function VisaApplicationWorkspaceTabs({
-  activeTab,
-  application,
-  onChange,
-  selectedStatus,
-}) {
+export function VisaApplicationWorkspaceTabs({ activeTab, application, onChange, selectedStatus }) {
   const hasStagedStatus = selectedStatus && selectedStatus !== application.status
 
   return (
-    <section className="rounded-2xl border border-[#2d282b] bg-[#171314] p-4 shadow-[0_12px_30px_rgba(0,0,0,0.16)]">
+    <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div>
-          <p className="text-sm font-bold text-white">Case workspace</p>
-          <p className="mt-1 text-sm text-[#8fa0bd]">Review the applicant, documents, case actions, and history in order.</p>
+          <p className="text-sm font-bold text-slate-900">Case workspace</p>
+          <p className="mt-1 text-sm text-slate-500">
+            Review the applicant, documents, case actions, and history in order.
+          </p>
         </div>
         <div className="flex flex-wrap gap-2 text-xs font-semibold">
           <span
@@ -96,16 +90,23 @@ export function VisaApplicationWorkspaceTabs({
               aria-selected={isActive}
               className={`inline-flex min-w-max items-center gap-2 rounded-xl border px-3 py-2.5 text-left transition ${
                 isActive
-                  ? 'border-blue-500/35 bg-blue-500/15 text-white'
-                  : 'border-[#332d30] bg-[#201c1e] text-[#c5d9f7] hover:border-[#3f383c] hover:bg-[#262123]'
+                  ? 'border-primary-200 bg-primary-50 text-slate-900'
+                  : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-100'
               }`}
               id={`visa-application-tab-${tab.key}`}
               onClick={() => onChange(tab.key)}
               role="tab"
               type="button"
             >
-              <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${isActive ? 'bg-white/12 text-white' : 'bg-[#171314] text-[#8fa0bd]'}`}><Icon size={16} /></span>
-              <span><span className="block text-sm font-bold">{tab.label}</span><span className="block text-xs text-[#8fa0bd]">{buildTabMetaLabel(application, tab.key)}</span></span>
+              <span
+                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${isActive ? 'bg-white/12 text-slate-900' : 'bg-white text-slate-500'}`}
+              >
+                <Icon size={16} />
+              </span>
+              <span>
+                <span className="block text-sm font-bold">{tab.label}</span>
+                <span className="block text-xs text-slate-500">{buildTabMetaLabel(application, tab.key)}</span>
+              </span>
             </button>
           )
         })}

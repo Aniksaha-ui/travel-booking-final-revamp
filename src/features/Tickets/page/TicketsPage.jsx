@@ -2,30 +2,19 @@ import { LifeBuoy } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { TICKET_PAGE_COPY } from '../constants/tickets.constants'
 import useTickets from '../hooks/useTickets'
-import {
-  filterTicketsBySearch,
-  isPendingApprovalTicket,
-  sortTicketsByNewest,
-} from '../utils/ticketUtils'
+import { filterTicketsBySearch, isPendingApprovalTicket, sortTicketsByNewest } from '../utils/ticketUtils'
 import { TicketApprovalTable } from '../component/TicketApprovalTable.jsx'
 import { TicketKanbanBoard } from '../component/TicketKanbanBoard.jsx'
 import { TicketManagementOverview } from '../component/TicketManagementOverview.jsx'
-import { TicketWorkflowDetailModal } from '../component/TicketWorkflowDetailModal.jsx'
+import { TicketWorkflowDrawer } from '../component/TicketWorkflowDrawer.jsx'
 import { TicketWorkspaceToolbar } from '../component/TicketWorkspaceToolbar.jsx'
+import { Alert, PageContainer, PageHeader, PageHeaderMeta } from '../../../components/ui'
 
 export default function TicketsPage() {
   const [activeView, setActiveView] = useState('queue')
   const [search, setSearch] = useState('')
   const [selectedTicketId, setSelectedTicketId] = useState(null)
-  const {
-    approveTicket,
-    declineTicket,
-    error,
-    isLoading,
-    isMutating,
-    moveTicket,
-    tickets,
-  } = useTickets()
+  const { approveTicket, declineTicket, error, isLoading, isMutating, moveTicket, tickets } = useTickets()
 
   const filteredTickets = useMemo(() => filterTicketsBySearch(tickets, search), [search, tickets])
   const pendingTickets = useMemo(
@@ -67,60 +56,49 @@ export default function TicketsPage() {
   }
 
   return (
-    <main className="routes-page">
-      <div className="routes-page__inner">
-        <header className="routes-page__header">
-          <div className="flex flex-wrap items-start justify-between gap-4">
-            <div>
-              <div className="routes-page__title">
-                <LifeBuoy size={20} color="#4f83ff" />
-                <h1>{TICKET_PAGE_COPY.title}</h1>
-              </div>
-              <p className="routes-page__subtitle">{TICKET_PAGE_COPY.subtitle}</p>
-            </div>
+    <PageContainer>
+      <PageHeader
+        icon={LifeBuoy}
+        eyebrow="Operations"
+        title={TICKET_PAGE_COPY.title}
+        description={TICKET_PAGE_COPY.subtitle}
+        meta={<PageHeaderMeta icon={LifeBuoy}>{pendingTickets.length} awaiting approval</PageHeaderMeta>}
+      />
 
-            <div className="inline-flex h-10 items-center gap-2 rounded-lg border border-[#332d30] bg-[#171314] px-4 text-sm font-semibold text-[#c5d9f7]">
-              <LifeBuoy size={16} />
-              <span>{pendingTickets.length} awaiting approval</span>
-            </div>
-          </div>
-        </header>
+      <TicketManagementOverview isLoading={isLoading} tickets={tickets} />
 
-        <TicketManagementOverview isLoading={isLoading} tickets={tickets} />
+      <Alert>{error}</Alert>
 
-        {error ? <p className="month-balance-alert">{error}</p> : null}
+      <TicketWorkspaceToolbar
+        activeView={activeView}
+        boardCount={boardTickets.length}
+        pendingCount={pendingTickets.length}
+        search={search}
+        setActiveView={setActiveView}
+        setSearch={setSearch}
+      />
 
-        <TicketWorkspaceToolbar
-          activeView={activeView}
-          boardCount={boardTickets.length}
-          pendingCount={pendingTickets.length}
-          search={search}
-          setActiveView={setActiveView}
-          setSearch={setSearch}
+      {activeView === 'queue' ? (
+        <TicketApprovalTable
+          isLoading={isLoading}
+          isMutating={isMutating}
+          onApprove={handleApprove}
+          onDecline={handleDecline}
+          onOpen={(ticket) => setSelectedTicketId(ticket.id)}
+          tickets={pendingTickets}
         />
-
-        {activeView === 'queue' ? (
-          <TicketApprovalTable
-            isLoading={isLoading}
-            isMutating={isMutating}
-            onApprove={handleApprove}
-            onDecline={handleDecline}
-            onOpen={(ticket) => setSelectedTicketId(ticket.id)}
-            tickets={pendingTickets}
-          />
-        ) : (
-          <TicketKanbanBoard
-            isLoading={isLoading}
-            isMutating={isMutating}
-            onMoveTicket={handleMove}
-            onOpenTicket={(ticket) => setSelectedTicketId(ticket.id)}
-            tickets={boardTickets}
-          />
-        )}
-      </div>
+      ) : (
+        <TicketKanbanBoard
+          isLoading={isLoading}
+          isMutating={isMutating}
+          onMoveTicket={handleMove}
+          onOpenTicket={(ticket) => setSelectedTicketId(ticket.id)}
+          tickets={boardTickets}
+        />
+      )}
 
       {selectedTicket ? (
-        <TicketWorkflowDetailModal
+        <TicketWorkflowDrawer
           isMutating={isMutating}
           onApprove={handleApprove}
           onClose={() => setSelectedTicketId(null)}
@@ -130,6 +108,6 @@ export default function TicketsPage() {
           key={selectedTicket.id}
         />
       ) : null}
-    </main>
+    </PageContainer>
   )
 }

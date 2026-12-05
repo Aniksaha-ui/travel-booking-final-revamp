@@ -12,6 +12,7 @@ import {
   buildOnlinePaymentStatusFilters,
   filterOnlinePaymentConfigByStatus,
 } from '../utils/onlinePaymentConfigUtils'
+import { Alert, Button, PageContainer, PageHeader, PageHeaderMeta } from '../../../components/ui'
 
 export default function OnlinePaymentConfigPage() {
   const navigate = useNavigate()
@@ -48,101 +49,77 @@ export default function OnlinePaymentConfigPage() {
   ])
 
   return (
-    <main className="routes-page">
-      <div className="routes-page__inner">
-        <header className="routes-page__header">
-          <div className="flex flex-wrap items-start justify-between gap-4">
-            <div>
-              <div className="routes-page__title">
-                <CreditCard size={20} color="#4f83ff" />
-                <h1>{ONLINE_PAYMENT_CONFIG_PAGE_COPY.title}</h1>
-              </div>
-              <p className="routes-page__subtitle">{ONLINE_PAYMENT_CONFIG_PAGE_COPY.subtitle}</p>
-            </div>
+    <PageContainer>
+      <PageHeader
+        icon={CreditCard}
+        eyebrow="Settings"
+        title={ONLINE_PAYMENT_CONFIG_PAGE_COPY.title}
+        description={ONLINE_PAYMENT_CONFIG_PAGE_COPY.subtitle}
+        meta={
+          <PageHeaderMeta icon={CreditCard}>
+            {apiState.pagination.total || apiState.items.length} matched configs
+          </PageHeaderMeta>
+        }
+        actions={
+          <Button icon={Plus} onClick={() => navigate(`${APP_ROUTES.onlinePaymentConfig}/add`)}>
+            {ONLINE_PAYMENT_CONFIG_PAGE_COPY.newButtonLabel}
+          </Button>
+        }
+      />
 
-            <div className="flex flex-wrap items-center gap-3">
-              <div className="inline-flex h-10 items-center gap-2 rounded-lg border border-[#332d30] bg-[#171314] px-4 text-sm font-semibold text-[#c5d9f7]">
-                <CreditCard size={16} />
-                <span>{apiState.pagination.total || apiState.items.length} matched configs</span>
-              </div>
+      <OnlinePaymentConfigOverview isLoading={apiState.isLoading} metrics={metrics} />
+      <Alert>{apiState.error}</Alert>
 
+      <AdminDataTable
+        actions={
+          <AdminTableButton
+            className={apiState.isLoading ? 'opacity-60' : ''}
+            disabled={apiState.isLoading}
+            onClick={() => apiState.refresh()}
+          >
+            <RefreshCcw size={14} />
+            Refresh
+          </AdminTableButton>
+        }
+        columns={onlinePaymentConfigColumns}
+        data={visibleConfigurations}
+        emptyMessage="No configurations found."
+        filters={
+          <div className="refund-filter-group">
+            {statusFilters.map((filter) => (
               <button
+                key={filter.key}
                 type="button"
-                className="routes-new-button"
-                onClick={() => navigate(`${APP_ROUTES.onlinePaymentConfig}/add`)}
+                className={`refund-filter-button ${statusFilter === filter.key ? 'is-active' : ''}`}
+                onClick={() => setStatusFilter(filter.key)}
               >
-                <Plus size={15} />
-                {ONLINE_PAYMENT_CONFIG_PAGE_COPY.newButtonLabel}
+                {filter.label}
               </button>
-            </div>
+            ))}
           </div>
-        </header>
-
-        <OnlinePaymentConfigOverview isLoading={apiState.isLoading} metrics={metrics} />
-        {apiState.error ? <p className="month-balance-alert">{apiState.error}</p> : null}
-
-        <AdminDataTable
-          actions={
-            <>
-              <AdminTableButton
-                className={apiState.isLoading ? 'opacity-60' : ''}
-                disabled={apiState.isLoading}
-                onClick={() => apiState.refresh()}
-              >
-                <RefreshCcw size={14} />
-                Refresh
-              </AdminTableButton>
-              <button
-                type="button"
-                className="routes-new-button"
-                onClick={() => navigate(`${APP_ROUTES.onlinePaymentConfig}/add`)}
-              >
-                <Plus size={15} />
-                {ONLINE_PAYMENT_CONFIG_PAGE_COPY.newButtonLabel}
-              </button>
-            </>
-          }
-          columns={onlinePaymentConfigColumns}
-          data={visibleConfigurations}
-          emptyMessage="No configurations found."
-          filters={
-            <div className="refund-filter-group">
-              {statusFilters.map((filter) => (
-                <button
-                  key={filter.key}
-                  type="button"
-                  className={`refund-filter-button ${statusFilter === filter.key ? 'is-active' : ''}`}
-                  onClick={() => setStatusFilter(filter.key)}
-                >
-                  {filter.label}
-                </button>
-              ))}
-            </div>
-          }
-          isLoading={apiState.isLoading}
-          onPageChange={apiState.setPage}
-          onSearchChange={(value) => {
-            apiState.setPage(1)
-            apiState.setSearch(value)
-          }}
-          pagination={apiState.pagination}
-          renderRowActions={(configuration) => (
-            <button
-              type="button"
-              className="inline-flex h-8 items-center gap-1 rounded-lg border border-[#332d30] bg-[#211d20] px-2.5 text-xs font-semibold text-[#dbe7fb] transition hover:bg-white/5"
-              onClick={() => navigate(`${APP_ROUTES.onlinePaymentConfig}/update/${configuration.id}`)}
-            >
-              <Pencil size={13} />
-              Edit
-            </button>
-          )}
-          resultLabel={resultLabel}
-          rowActionsWidth="96px"
-          search={apiState.search}
-          searchPlaceholder={ONLINE_PAYMENT_CONFIG_PAGE_COPY.searchPlaceholder}
-        />
-      </div>
-    </main>
+        }
+        isLoading={apiState.isLoading}
+        onPageChange={apiState.setPage}
+        onSearchChange={(value) => {
+          apiState.setPage(1)
+          apiState.setSearch(value)
+        }}
+        pagination={apiState.pagination}
+        renderRowActions={(configuration) => (
+          <button
+            type="button"
+            className="inline-flex h-8 items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50"
+            onClick={() => navigate(`${APP_ROUTES.onlinePaymentConfig}/update/${configuration.id}`)}
+          >
+            <Pencil size={13} />
+            Edit
+          </button>
+        )}
+        resultLabel={resultLabel}
+        rowActionsWidth="96px"
+        search={apiState.search}
+        searchPlaceholder={ONLINE_PAYMENT_CONFIG_PAGE_COPY.searchPlaceholder}
+      />
+    </PageContainer>
   )
 }
-

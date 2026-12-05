@@ -1,9 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useToast } from '../../../components/common/Toaster'
-import {
-  emptyLowPerformingPackagesData,
-  getLowPerformingPackages,
-} from '../service/lowPerformingPackagesService'
+import { emptyLowPerformingPackagesData, getLowPerformingPackages } from '../service/lowPerformingPackagesService'
 
 export default function useLowPerformingPackages() {
   const toast = useToast()

@@ -5,12 +5,12 @@ export const OVERALL_SALES_REPORT_COPY = {
 }
 
 export const OVERALL_SALES_REPORT_COLORS = [
-  '#60a5fa',
-  '#34d399',
-  '#f59e0b',
-  '#fb7185',
-  '#a78bfa',
-  '#22d3ee',
-  '#f97316',
-  '#14b8a6',
+  '#6c93ce',
+  '#059669',
+  '#d97706',
+  '#e11d48',
+  '#7c3aed',
+  '#0891b2',
+  '#ea580c',
+  '#0d9488',
 ]

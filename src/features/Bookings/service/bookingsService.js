@@ -1,11 +1,7 @@
 import dayjs from 'dayjs'
 import { API_URLS } from '../../../constants/apiUrls'
 import { apiRequest } from '../../../services/apiClient'
-import {
-  createEmptyBookingInvoice,
-  normalizeBooking,
-  normalizeBookingInvoice,
-} from '../utils/bookingsUtils'
+import { createEmptyBookingInvoice, normalizeBooking, normalizeBookingInvoice } from '../utils/bookingsUtils'
 
 const defaultPagination = {
   currentPage: 1,
@@ -18,11 +14,7 @@ const defaultPagination = {
 
 const ensureBookingPayload = (payload, fallbackMessage) => {
   const executionStatus =
-    payload?.status ??
-    payload?.isExecute ??
-    payload?.isExecture ??
-    payload?.data?.status ??
-    payload?.data?.data?.status
+    payload?.status ?? payload?.isExecute ?? payload?.isExecture ?? payload?.data?.status ?? payload?.data?.data?.status
 
   if (executionStatus === false) {
     throw new Error(payload?.message || fallbackMessage)
@@ -99,10 +91,7 @@ const buildBookingsRequestPath = ({ fromDate = '', page = 1, search = '', toDate
 }
 
 const fetchBookingsPayload = async (options) =>
-  ensureBookingPayload(
-    await apiRequest(buildBookingsRequestPath(options)),
-    'Unable to load bookings.',
-  )
+  ensureBookingPayload(await apiRequest(buildBookingsRequestPath(options)), 'Unable to load bookings.')
 
 const parseBookingDate = (item = {}) => {
   const parsedDate = dayjs(item.created_at ?? item.booking_date ?? item.date)
@@ -171,10 +160,7 @@ const fetchAllFilteredBookings = async ({ fromDate = '', page = 1, search = '', 
       }),
     ),
   )
-  const allRows = [
-    ...firstRows,
-    ...additionalPayloads.flatMap((payload) => extractRowsAndMeta(payload).rows),
-  ]
+  const allRows = [...firstRows, ...additionalPayloads.flatMap((payload) => extractRowsAndMeta(payload).rows)]
   const filteredRows = allRows.filter((item) => isWithinSelectedRange(item, fromDate, toDate))
   const filteredPagination = buildFilteredPagination({
     currentPage: page,
@@ -213,10 +199,7 @@ const fetchCompleteFilteredBookings = async ({ fromDate = '', search = '', toDat
       }),
     ),
   )
-  const allRows = [
-    ...firstRows,
-    ...additionalPayloads.flatMap((payload) => extractRowsAndMeta(payload).rows),
-  ]
+  const allRows = [...firstRows, ...additionalPayloads.flatMap((payload) => extractRowsAndMeta(payload).rows)]
   const filteredRows = allRows.filter((item) => isWithinSelectedRange(item, fromDate, toDate))
   const pagination = buildFilteredPagination({
     currentPage: 1,

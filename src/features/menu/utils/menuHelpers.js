@@ -1,10 +1,10 @@
-import { APP_ROUTES } from "../../../constants/routes";
+import { APP_ROUTES } from '../../../constants/routes'
 
 const toOrderNumber = (value) => {
-  const parsedValue = Number(value);
+  const parsedValue = Number(value)
 
-  return Number.isNaN(parsedValue) ? 0 : parsedValue;
-};
+  return Number.isNaN(parsedValue) ? 0 : parsedValue
+}
 
 export const sortMenuItems = (items = []) =>
   [...items]
@@ -13,9 +13,9 @@ export const sortMenuItems = (items = []) =>
       ...item,
       children: sortMenuItems(item.children ?? []),
       reportChildren: sortMenuItems(item.reportChildren ?? []),
-    }));
+    }))
 
-export const hasChildren = (item) => Array.isArray(item?.children) && item.children.length > 0;
+export const hasChildren = (item) => Array.isArray(item?.children) && item.children.length > 0
 
 // The API is the source of truth for a user's navigation. In particular, do
 // not add frontend fallback modules here: doing so can expose items that the
@@ -23,342 +23,332 @@ export const hasChildren = (item) => Array.isArray(item?.children) && item.child
 const normalizeMenu = ({ mainMenuItems = [], bottomMenuItems = [] }) => ({
   mainMenuItems: sortMenuItems(mainMenuItems),
   bottomMenuItems: sortMenuItems(bottomMenuItems),
-});
+})
 
 export const normalizeMenuResponse = (payload) => {
-  const menuData = payload?.data;
+  const menuData = payload?.data
 
   return normalizeMenu({
     mainMenuItems: menuData?.MAIN_MENU_ITEMS ?? [],
     bottomMenuItems: menuData?.BOTTOM_MENU_ITEMS ?? [],
-  });
-};
+  })
+}
 
 export const normalizeStoredMenuState = (payload) => {
   if (!payload) {
-    return { mainMenuItems: [], bottomMenuItems: [] };
+    return { mainMenuItems: [], bottomMenuItems: [] }
   }
 
   if (Array.isArray(payload)) {
-    return normalizeMenu({ mainMenuItems: payload, bottomMenuItems: [] });
+    return normalizeMenu({ mainMenuItems: payload, bottomMenuItems: [] })
   }
 
   if (payload.mainMenuItems || payload.bottomMenuItems) {
     return normalizeMenu({
       mainMenuItems: payload.mainMenuItems ?? [],
       bottomMenuItems: payload.bottomMenuItems ?? [],
-    });
+    })
   }
 
   if (payload.data?.MAIN_MENU_ITEMS || payload.data?.BOTTOM_MENU_ITEMS) {
-    return normalizeMenuResponse(payload);
+    return normalizeMenuResponse(payload)
   }
 
-  return { mainMenuItems: [], bottomMenuItems: [] };
-};
+  return { mainMenuItems: [], bottomMenuItems: [] }
+}
 
 export const getSupportedRoute = (path) => {
   if (path === '/guide/myAssignPackages' || path === 'guide/myAssignPackages') {
-    return APP_ROUTES.guidePackages;
+    return APP_ROUTES.guidePackages
+  }
+
+  if (path === '/admin/reports' || path === '/reports' || path === 'admin/reports' || path === 'reports') {
+    return APP_ROUTES.reports
   }
 
   if (
-    path === "/admin/reports" ||
-    path === "/reports" ||
-    path === "admin/reports" ||
-    path === "reports"
+    path === '/admin/visa/applications' ||
+    path === '/visa/applications' ||
+    path === 'admin/visa/applications' ||
+    path === 'visa/applications' ||
+    path === '/admin/visa/applications/:id' ||
+    path?.startsWith('/admin/visa/applications/')
   ) {
-    return APP_ROUTES.reports;
+    return APP_ROUTES.visaApplications
   }
 
   if (
-    path === "/admin/visa/applications" ||
-    path === "/visa/applications" ||
-    path === "admin/visa/applications" ||
-    path === "visa/applications" ||
-    path === "/admin/visa/applications/:id" ||
-    path?.startsWith("/admin/visa/applications/")
+    path === '/admin/visa/requirements' ||
+    path === '/visa/requirements' ||
+    path === 'admin/visa/requirements' ||
+    path === 'visa/requirements' ||
+    path === '/admin/visa/requirements/add' ||
+    path === '/admin/visa/requirements/update/:id' ||
+    path?.startsWith('/admin/visa/requirements/update/')
   ) {
-    return APP_ROUTES.visaApplications;
+    return APP_ROUTES.visaRequirements
   }
 
   if (
-    path === "/admin/visa/requirements" ||
-    path === "/visa/requirements" ||
-    path === "admin/visa/requirements" ||
-    path === "visa/requirements" ||
-    path === "/admin/visa/requirements/add" ||
-    path === "/admin/visa/requirements/update/:id" ||
-    path?.startsWith("/admin/visa/requirements/update/")
+    path === '/admin/visa/types' ||
+    path === '/visa/types' ||
+    path === 'admin/visa/types' ||
+    path === 'visa/types' ||
+    path === '/admin/visa/types/add' ||
+    path === '/admin/visa/types/update/:id' ||
+    path?.startsWith('/admin/visa/types/update/')
   ) {
-    return APP_ROUTES.visaRequirements;
+    return APP_ROUTES.visaTypes
   }
 
   if (
-    path === "/admin/visa/types" ||
-    path === "/visa/types" ||
-    path === "admin/visa/types" ||
-    path === "visa/types" ||
-    path === "/admin/visa/types/add" ||
-    path === "/admin/visa/types/update/:id" ||
-    path?.startsWith("/admin/visa/types/update/")
+    path === '/admin/visa/countries' ||
+    path === '/visa/countries' ||
+    path === 'admin/visa/countries' ||
+    path === 'visa/countries' ||
+    path === '/admin/visa/countries/add' ||
+    path === '/admin/visa/countries/update/:id' ||
+    path?.startsWith('/admin/visa/countries/update/')
   ) {
-    return APP_ROUTES.visaTypes;
+    return APP_ROUTES.visaCountries
+  }
+
+  if (path === '/admin/avg-booking-value-report' || path === '/avg-booking-value-report') {
+    return APP_ROUTES.avgBookingValueReport
   }
 
   if (
-    path === "/admin/visa/countries" ||
-    path === "/visa/countries" ||
-    path === "admin/visa/countries" ||
-    path === "visa/countries" ||
-    path === "/admin/visa/countries/add" ||
-    path === "/admin/visa/countries/update/:id" ||
-    path?.startsWith("/admin/visa/countries/update/")
+    path === '/admin/blog-list' ||
+    path === '/blog-list' ||
+    path === 'admin/blog-list' ||
+    path === 'blog-list' ||
+    path === '/admin/blogs' ||
+    path === '/blogs' ||
+    path === '/admin/blog/add' ||
+    path === '/admin/blog/update/:id' ||
+    path?.startsWith('/admin/blog/update/')
   ) {
-    return APP_ROUTES.visaCountries;
-  }
-
-  if (path === "/admin/avg-booking-value-report" || path === "/avg-booking-value-report") {
-    return APP_ROUTES.avgBookingValueReport;
+    return APP_ROUTES.blogs
   }
 
   if (
-    path === "/admin/blog-list" ||
-    path === "/blog-list" ||
-    path === "admin/blog-list" ||
-    path === "blog-list" ||
-    path === "/admin/blogs" ||
-    path === "/blogs" ||
-    path === "/admin/blog/add" ||
-    path === "/admin/blog/update/:id" ||
-    path?.startsWith("/admin/blog/update/")
+    path === '/admin/menu-items' ||
+    path === '/menu-items' ||
+    path === 'admin/menu-items' ||
+    path === 'menu-items' ||
+    path === '/admin/menu-items/add' ||
+    path === '/admin/menu-items/update/:id' ||
+    path?.startsWith('/admin/menu-items/update/')
   ) {
-    return APP_ROUTES.blogs;
+    return APP_ROUTES.menuItems
+  }
+
+  if (path === '/admin/users' || path === '/users' || path === 'admin/users' || path === 'users') {
+    return APP_ROUTES.users
   }
 
   if (
-    path === "/admin/menu-items" ||
-    path === "/menu-items" ||
-    path === "admin/menu-items" ||
-    path === "menu-items" ||
-    path === "/admin/menu-items/add" ||
-    path === "/admin/menu-items/update/:id" ||
-    path?.startsWith("/admin/menu-items/update/")
+    path === '/admin/bookings' ||
+    path === '/bookings' ||
+    path === 'admin/bookings' ||
+    path === 'bookings' ||
+    path === '/admin/booking' ||
+    path === '/booking'
   ) {
-    return APP_ROUTES.menuItems;
+    return APP_ROUTES.bookings
   }
 
   if (
-    path === "/admin/users" ||
-    path === "/users" ||
-    path === "admin/users" ||
-    path === "users"
+    path === '/admin/hotel' ||
+    path === '/hotel' ||
+    path === 'admin/hotel' ||
+    path === 'hotel' ||
+    path === '/admin/hotel/add' ||
+    path === '/admin/hotel/update/:id' ||
+    path?.startsWith('/admin/hotel/update/')
   ) {
-    return APP_ROUTES.users;
+    return APP_ROUTES.hotels
   }
 
   if (
-    path === "/admin/bookings" ||
-    path === "/bookings" ||
-    path === "admin/bookings" ||
-    path === "bookings" ||
-    path === "/admin/booking" ||
-    path === "/booking"
+    path === '/admin/online-payment-configure' ||
+    path === '/online-payment-configure' ||
+    path === 'admin/online-payment-configure' ||
+    path === 'online-payment-configure' ||
+    path === '/admin/online-payment-configure/add' ||
+    path === '/admin/online-payment-configure/update/:id' ||
+    path?.startsWith('/admin/online-payment-configure/update/') ||
+    path === '/admin/online-configure' ||
+    path === '/online-configure' ||
+    path === 'admin/online-configure' ||
+    path === 'online-configure'
   ) {
-    return APP_ROUTES.bookings;
+    return APP_ROUTES.onlinePaymentConfig
   }
 
   if (
-    path === "/admin/hotel" ||
-    path === "/hotel" ||
-    path === "admin/hotel" ||
-    path === "hotel" ||
-    path === "/admin/hotel/add" ||
-    path === "/admin/hotel/update/:id" ||
-    path?.startsWith("/admin/hotel/update/")
+    path === '/admin/bookings/summary' ||
+    path === '/bookings/summary' ||
+    path === '/admin/booking-summary' ||
+    path === '/booking-summary'
   ) {
-    return APP_ROUTES.hotels;
+    return APP_ROUTES.bookingSummary
+  }
+
+  if (path === '/admin/account/daily-balance' || path === '/account/daily-balance') {
+    return APP_ROUTES.dailyBalance
   }
 
   if (
-    path === "/admin/online-payment-configure" ||
-    path === "/online-payment-configure" ||
-    path === "admin/online-payment-configure" ||
-    path === "online-payment-configure" ||
-    path === "/admin/online-payment-configure/add" ||
-    path === "/admin/online-payment-configure/update/:id" ||
-    path?.startsWith("/admin/online-payment-configure/update/") ||
-    path === "/admin/online-configure" ||
-    path === "/online-configure" ||
-    path === "admin/online-configure" ||
-    path === "online-configure"
+    path === '/admin/customerValueReport' ||
+    path === '/customerValueReport' ||
+    path === 'admin/customerValueReport' ||
+    path === 'customerValueReport' ||
+    path === '/admin/customerValue'
   ) {
-    return APP_ROUTES.onlinePaymentConfig;
+    return APP_ROUTES.customerValueReport
   }
 
   if (
-    path === "/admin/bookings/summary" ||
-    path === "/bookings/summary" ||
-    path === "/admin/booking-summary" ||
-    path === "/booking-summary"
+    path === '/admin/top-active-customers' ||
+    path === '/top-active-customers' ||
+    path === 'admin/top-active-customers' ||
+    path === 'top-active-customers'
   ) {
-    return APP_ROUTES.bookingSummary;
-  }
-
-  if (path === "/admin/account/daily-balance" || path === "/account/daily-balance") {
-    return APP_ROUTES.dailyBalance;
+    return APP_ROUTES.topActiveCustomers
   }
 
   if (
-    path === "/admin/customerValueReport" ||
-    path === "/customerValueReport" ||
-    path === "admin/customerValueReport" ||
-    path === "customerValueReport" ||
-    path === "/admin/customerValue"
+    path === '/admin/booking-frequency-per-user' ||
+    path === '/booking-frequency-per-user' ||
+    path === 'admin/booking-frequency-per-user' ||
+    path === 'booking-frequency-per-user'
   ) {
-    return APP_ROUTES.customerValueReport;
+    return APP_ROUTES.bookingFrequencyPerUser
   }
 
   if (
-    path === "/admin/top-active-customers" ||
-    path === "/top-active-customers" ||
-    path === "admin/top-active-customers" ||
-    path === "top-active-customers"
+    path === '/admin/financialReport' ||
+    path === '/financialReport' ||
+    path === 'admin/financialReport' ||
+    path === 'financialReport' ||
+    path === '/admin/financial_report'
   ) {
-    return APP_ROUTES.topActiveCustomers;
+    return APP_ROUTES.financialReport
   }
 
   if (
-    path === "/admin/booking-frequency-per-user" ||
-    path === "/booking-frequency-per-user" ||
-    path === "admin/booking-frequency-per-user" ||
-    path === "booking-frequency-per-user"
+    path === '/admin/account/balance' ||
+    path === '/account/balance' ||
+    path === 'admin/account/balance' ||
+    path === 'account/balance'
   ) {
-    return APP_ROUTES.bookingFrequencyPerUser;
+    return APP_ROUTES.accountBalance
   }
 
   if (
-    path === "/admin/financialReport" ||
-    path === "/financialReport" ||
-    path === "admin/financialReport" ||
-    path === "financialReport" ||
-    path === "/admin/financial_report"
+    path === '/admin/account/history' ||
+    path === '/account/history' ||
+    path === 'admin/account/history' ||
+    path === 'account/history'
   ) {
-    return APP_ROUTES.financialReport;
+    return APP_ROUTES.accountHistory
+  }
+
+  if (path === '/admin/account/overall-sales' || path === '/account/overall-sales') {
+    return APP_ROUTES.overallSales
+  }
+
+  if (path === '/admin/account/route-wise-sales' || path === '/account/route-wise-sales') {
+    return APP_ROUTES.routeWiseSales
+  }
+
+  if (path === '/admin/account/ticket-status-report' || path === '/account/ticket-status-report') {
+    return APP_ROUTES.ticketStatusReport
+  }
+
+  if (path === '/admin/high-cancellation-packages' || path === '/high-cancellation-packages') {
+    return APP_ROUTES.highCancellationPackages
+  }
+
+  if (path === '/admin/refunds' || path === '/admin/refund' || path === '/refunds') {
+    return APP_ROUTES.refunds
   }
 
   if (
-    path === "/admin/account/balance" ||
-    path === "/account/balance" ||
-    path === "admin/account/balance" ||
-    path === "account/balance"
+    path === '/admin/transactions' ||
+    path === '/transactions' ||
+    path === 'admin/transactions' ||
+    path === 'transactions' ||
+    path === '/admin/transaction' ||
+    path === '/transaction'
   ) {
-    return APP_ROUTES.accountBalance;
+    return APP_ROUTES.transactions
   }
 
-  if (
-    path === "/admin/account/history" ||
-    path === "/account/history" ||
-    path === "admin/account/history" ||
-    path === "account/history"
-  ) {
-    return APP_ROUTES.accountHistory;
+  if (path === '/admin/vehicletrackingreport' || path === '/vehicletrackingreport') {
+    return APP_ROUTES.vehicleTrackingReport
   }
 
-  if (path === "/admin/account/overall-sales" || path === "/account/overall-sales") {
-    return APP_ROUTES.overallSales;
+  if (path === '/admin/low-occupancy-report' || path === '/low-occupancy-report') {
+    return APP_ROUTES.lowOccupancyReport
   }
 
-  if (path === "/admin/account/route-wise-sales" || path === "/account/route-wise-sales") {
-    return APP_ROUTES.routeWiseSales;
+  if (path === '/admin/low-performing-packages' || path === '/low-performing-packages') {
+    return APP_ROUTES.lowPerformingPackages
   }
 
-  if (path === "/admin/account/ticket-status-report" || path === "/account/ticket-status-report") {
-    return APP_ROUTES.ticketStatusReport;
+  if (path === '/admin/monitoring' || path === '/monitoring') {
+    return APP_ROUTES.monitoring
   }
 
-  if (path === "/admin/high-cancellation-packages" || path === "/high-cancellation-packages") {
-    return APP_ROUTES.highCancellationPackages;
+  if (path === '/admin/tripPerformance' || path === '/tripPerformance') {
+    return APP_ROUTES.tripPerformance
   }
 
-  if (path === "/admin/refunds" || path === "/admin/refund" || path === "/refunds") {
-    return APP_ROUTES.refunds;
+  if (path === '/admin/vehiclewiseseatreport' || path === '/vehiclewiseseatreport') {
+    return APP_ROUTES.vehicleWiseSeatReport
   }
 
-  if (
-    path === "/admin/transactions" ||
-    path === "/transactions" ||
-    path === "admin/transactions" ||
-    path === "transactions" ||
-    path === "/admin/transaction" ||
-    path === "/transaction"
-  ) {
-    return APP_ROUTES.transactions;
+  if (path === '/admin/packages' || path === '/packages') {
+    return APP_ROUTES.packages
   }
 
-  if (path === "/admin/vehicletrackingreport" || path === "/vehicletrackingreport") {
-    return APP_ROUTES.vehicleTrackingReport;
+  if (path === '/admin/menu-items' || path === '/menu-items') {
+    return APP_ROUTES.menuItems
   }
 
-  if (path === "/admin/low-occupancy-report" || path === "/low-occupancy-report") {
-    return APP_ROUTES.lowOccupancyReport;
+  if (path === '/admin/hotel' || path === '/hotel') {
+    return APP_ROUTES.hotels
   }
 
-  if (path === "/admin/low-performing-packages" || path === "/low-performing-packages") {
-    return APP_ROUTES.lowPerformingPackages;
+  if (path === '/admin/tickets' || path === '/tickets') {
+    return APP_ROUTES.tickets
   }
 
-  if (path === "/admin/monitoring" || path === "/monitoring") {
-    return APP_ROUTES.monitoring;
+  if (path === '/admin/monthRunningBalance' || path === '/monthRunningBalance') {
+    return APP_ROUTES.monthRunningBalance
   }
 
-  if (path === "/admin/tripPerformance" || path === "/tripPerformance") {
-    return APP_ROUTES.tripPerformance;
+  if (path === '/admin/dashboard' || path === '/' || path === '/dashboard') {
+    return APP_ROUTES.dashboard
   }
 
-  if (path === "/admin/vehiclewiseseatreport" || path === "/vehiclewiseseatreport") {
-    return APP_ROUTES.vehicleWiseSeatReport;
+  if (path === '/admin/routes' || path === '/routes') {
+    return APP_ROUTES.routes
   }
 
-  if (path === "/admin/packages" || path === "/packages") {
-    return APP_ROUTES.packages;
+  if (path === '/admin/vehicles' || path === '/admin/vehicle' || path === '/vehicles') {
+    return APP_ROUTES.vehicles
   }
 
-  if (path === "/admin/menu-items" || path === "/menu-items") {
-    return APP_ROUTES.menuItems;
+  if (path === '/admin/seats' || path === '/admin/seat' || path === '/seats') {
+    return APP_ROUTES.seats
   }
 
-  if (path === "/admin/hotel" || path === "/hotel") {
-    return APP_ROUTES.hotels;
+  if (path === '/admin/trips' || path === '/admin/trip' || path === '/trips') {
+    return APP_ROUTES.trips
   }
 
-  if (path === "/admin/tickets" || path === "/tickets") {
-    return APP_ROUTES.tickets;
-  }
-
-  if (path === "/admin/monthRunningBalance" || path === "/monthRunningBalance") {
-    return APP_ROUTES.monthRunningBalance;
-  }
-
-  if (path === "/admin/dashboard" || path === "/" || path === "/dashboard") {
-    return APP_ROUTES.dashboard;
-  }
-
-  if (path === "/admin/routes" || path === "/routes") {
-    return APP_ROUTES.routes;
-  }
-
-  if (path === "/admin/vehicles" || path === "/admin/vehicle" || path === "/vehicles") {
-    return APP_ROUTES.vehicles;
-  }
-
-  if (path === "/admin/seats" || path === "/admin/seat" || path === "/seats") {
-    return APP_ROUTES.seats;
-  }
-
-  if (path === "/admin/trips" || path === "/admin/trip" || path === "/trips") {
-    return APP_ROUTES.trips;
-  }
-
-  return null;
-};
+  return null
+}

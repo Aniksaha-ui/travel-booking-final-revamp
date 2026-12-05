@@ -6,8 +6,8 @@ export const lowOccupancyColumns = [
     label: 'Trip',
     render: (item) => (
       <div>
-        <div className="font-semibold text-white">{item.tripName}</div>
-        <div className="mt-1 text-xs text-[#8fa0bd]">{item.departureDateLabel}</div>
+        <div className="font-semibold text-slate-900">{item.tripName}</div>
+        <div className="mt-1 text-xs text-slate-500">{item.departureDateLabel}</div>
       </div>
     ),
     width: '240px',

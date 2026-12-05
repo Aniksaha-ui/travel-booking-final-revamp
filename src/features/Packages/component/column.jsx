@@ -6,8 +6,8 @@ export const packageColumns = [
     label: 'Package',
     render: (item) => (
       <div>
-        <div className="font-semibold text-white">{item.name}</div>
-        <div className="mt-1 text-xs text-[#8fa0bd]">Package #{item.id}</div>
+        <div className="font-semibold text-slate-900">{item.name}</div>
+        <div className="mt-1 text-xs text-slate-500">Package #{item.id}</div>
       </div>
     ),
     width: '240px',
@@ -22,7 +22,7 @@ export const packageColumns = [
     defaultHidden: true,
     id: 'description',
     label: 'Description',
-    render: (item) => <span className="text-[#b4c5df]">{item.descriptionPreview}</span>,
+    render: (item) => <span className="text-slate-600">{item.descriptionPreview}</span>,
     width: '320px',
   },
   {
@@ -39,4 +39,3 @@ export const packageColumns = [
     width: '130px',
   },
 ]
-

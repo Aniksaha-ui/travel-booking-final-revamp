@@ -25,8 +25,8 @@ export const TICKET_BOARD_COLUMNS = [
     description: 'Accepted tickets that are actively being handled by the operations team.',
     status: 1,
     resolvedStatus: 1,
-    accentClassName: 'border-blue-500/25 bg-blue-500/10 text-blue-200',
-    badgeClassName: 'bg-blue-500/10 text-blue-200 border-blue-500/20',
+    accentClassName: 'border-primary-200 bg-primary-50 text-primary-600',
+    badgeClassName: 'bg-primary-50 text-primary-600 border-primary-200',
     dotClassName: 'bg-blue-400',
   },
   {
@@ -35,8 +35,8 @@ export const TICKET_BOARD_COLUMNS = [
     description: 'Resolved tickets that have already completed the delivery cycle.',
     status: 2,
     resolvedStatus: 1,
-    accentClassName: 'border-emerald-500/25 bg-emerald-500/10 text-emerald-200',
-    badgeClassName: 'bg-emerald-500/10 text-emerald-200 border-emerald-500/20',
+    accentClassName: 'border-emerald-200 bg-emerald-50 text-emerald-600',
+    badgeClassName: 'bg-emerald-50 text-emerald-600 border-emerald-200',
     dotClassName: 'bg-emerald-400',
   },
   {
@@ -45,9 +45,8 @@ export const TICKET_BOARD_COLUMNS = [
     description: 'Issues that were rejected, cancelled, or could not be moved forward.',
     status: 2,
     resolvedStatus: 2,
-    accentClassName: 'border-rose-500/25 bg-rose-500/10 text-rose-200',
-    badgeClassName: 'bg-rose-500/10 text-rose-200 border-rose-500/20',
+    accentClassName: 'border-rose-200 bg-rose-50 text-rose-600',
+    badgeClassName: 'bg-rose-50 text-rose-600 border-rose-200',
     dotClassName: 'bg-rose-400',
   },
 ]
-

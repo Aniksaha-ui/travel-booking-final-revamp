@@ -1,9 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useToast } from '../../../components/common/Toaster'
-import {
-  emptyBookingFrequencyCollection,
-  getBookingFrequencyPerUser,
-} from '../service/bookingFrequencyPerUserService'
+import { emptyBookingFrequencyCollection, getBookingFrequencyPerUser } from '../service/bookingFrequencyPerUserService'
 
 export default function useBookingFrequencyPerUser() {
   const toast = useToast()

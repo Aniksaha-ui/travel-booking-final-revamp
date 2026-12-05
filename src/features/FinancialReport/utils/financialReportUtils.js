@@ -69,9 +69,13 @@ export const buildFinancialReportMetrics = (rows = []) => {
   const totalNetAmount = rows.reduce((sum, row) => sum + row.netAmount, 0)
 
   const sortedRows = [...rows].sort((firstRow, secondRow) => firstRow.sortValue - secondRow.sortValue)
-  const highestPaymentYear = [...rows].sort((firstRow, secondRow) => secondRow.paymentAmount - firstRow.paymentAmount)[0]
+  const highestPaymentYear = [...rows].sort(
+    (firstRow, secondRow) => secondRow.paymentAmount - firstRow.paymentAmount,
+  )[0]
   const highestRefundYear = [...rows].sort((firstRow, secondRow) => secondRow.refundAmount - firstRow.refundAmount)[0]
-  const highestCostingYear = [...rows].sort((firstRow, secondRow) => secondRow.costingAmount - firstRow.costingAmount)[0]
+  const highestCostingYear = [...rows].sort(
+    (firstRow, secondRow) => secondRow.costingAmount - firstRow.costingAmount,
+  )[0]
 
   return {
     averageNetAmountLabel: formatCurrency(totalYears ? totalNetAmount / totalYears : 0),

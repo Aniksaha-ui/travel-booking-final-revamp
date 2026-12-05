@@ -1,9 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useToast } from '../../../components/common/Toaster'
-import {
-  emptyRouteWiseSalesReportData,
-  getRouteWiseSalesReport,
-} from '../service/routeWiseSalesReportService'
+import { emptyRouteWiseSalesReportData, getRouteWiseSalesReport } from '../service/routeWiseSalesReportService'
 
 export default function useRouteWiseSalesReport() {
   const toast = useToast()

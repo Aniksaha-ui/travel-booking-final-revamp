@@ -1,9 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useToast } from '../../../components/common/Toaster'
-import {
-  emptyOverallSalesReportData,
-  getOverallSalesReport,
-} from '../service/overallSalesReportService'
+import { emptyOverallSalesReportData, getOverallSalesReport } from '../service/overallSalesReportService'
 
 export default function useOverallSalesReport() {
   const toast = useToast()

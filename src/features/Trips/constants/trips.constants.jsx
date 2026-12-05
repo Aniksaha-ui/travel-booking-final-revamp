@@ -13,10 +13,26 @@ export const tripFields = [
   { name: 'trip_name', label: 'Trip Name', rules: tripFieldRules.trip_name },
   { name: 'departure_time', label: 'Departure Date', type: 'date', rules: tripFieldRules.departure_time },
   { name: 'arrival_time', label: 'Arrival Date', type: 'date', rules: tripFieldRules.arrival_time },
-  { name: 'departure_at', label: 'Departure Time', type: 'time', defaultValue: '00:00', rules: tripFieldRules.departure_at },
+  {
+    name: 'departure_at',
+    label: 'Departure Time',
+    type: 'time',
+    defaultValue: '00:00',
+    rules: tripFieldRules.departure_at,
+  },
   { name: 'arrival_at', label: 'Arrival Time', type: 'time', defaultValue: '00:00', rules: tripFieldRules.arrival_at },
   { name: 'price', label: 'Trip Cost', type: 'number', rules: tripFieldRules.price },
-  { name: 'is_active', label: 'Status', type: 'select', defaultValue: '1', rules: tripFieldRules.is_active, options: [{ value: '1', label: 'Active' }, { value: '0', label: 'Completed' }] },
+  {
+    name: 'is_active',
+    label: 'Status',
+    type: 'select',
+    defaultValue: '1',
+    rules: tripFieldRules.is_active,
+    options: [
+      { value: '1', label: 'Active' },
+      { value: '0', label: 'Completed' },
+    ],
+  },
   { name: 'image', label: 'Image', type: 'file', accept: '.png,.jpg,.jpeg' },
 ]
 

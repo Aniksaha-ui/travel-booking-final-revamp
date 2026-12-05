@@ -1,16 +1,6 @@
 import { BarChart3, CalendarClock, LineChart, TrendingDown, TrendingUp } from 'lucide-react'
 import { useMemo } from 'react'
-import {
-  Area,
-  AreaChart,
-  Bar,
-  BarChart,
-  CartesianGrid,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from 'recharts'
+import { Area, AreaChart, Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { DashboardSection } from '../../../components/ui/DashboardSection'
 import { formatCurrency } from '../service/dailyBalanceService'
 
@@ -29,16 +19,16 @@ function TooltipCard({ active, payload }) {
   const item = payload[0]?.payload
 
   return (
-    <div className="min-w-[220px] rounded-lg border border-[#332d30] bg-[#171314] px-4 py-3 text-xs shadow-2xl">
-      <p className="mb-3 font-bold text-white">{item?.dateLabel}</p>
+    <div className="min-w-[220px] rounded-lg border border-slate-200 bg-white px-4 py-3 text-xs shadow-2xl">
+      <p className="mb-3 font-bold text-slate-900">{item?.dateLabel}</p>
       <div className="space-y-2">
         {payload.map((entry) => (
           <div key={entry.dataKey} className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-2 text-[#b4c5df]">
+            <div className="flex items-center gap-2 text-slate-600">
               <span className="h-2.5 w-2.5 rounded-sm" style={{ backgroundColor: entry.color }} />
               <span>{entry.name}</span>
             </div>
-            <span className="font-semibold text-white">
+            <span className="font-semibold text-slate-900">
               {entry.dataKey === 'txCount' ? entry.value : formatCurrency(entry.value)}
             </span>
           </div>
@@ -50,19 +40,19 @@ function TooltipCard({ active, payload }) {
 
 function InsightCard({ icon: Icon, label, tone, value }) {
   const toneClasses = {
-    amber: 'border-amber-500/20 bg-amber-500/10 text-amber-300',
-    blue: 'border-blue-500/20 bg-blue-500/10 text-blue-300',
-    emerald: 'border-emerald-500/20 bg-emerald-500/10 text-emerald-300',
-    purple: 'border-purple-500/20 bg-purple-500/10 text-purple-300',
+    amber: 'border-amber-200 bg-amber-50 text-amber-700',
+    blue: 'border-primary-200 bg-primary-50 text-primary-600',
+    emerald: 'border-emerald-200 bg-emerald-50 text-emerald-600',
+    purple: 'border-purple-200 bg-purple-50 text-purple-600',
   }
 
   return (
-    <article className="rounded-lg border border-[#332d30] bg-[#231f21] p-4">
+    <article className="rounded-lg border border-slate-200 bg-white p-4">
       <span className={`inline-flex h-9 w-9 items-center justify-center rounded-lg border ${toneClasses[tone]}`}>
         <Icon size={18} />
       </span>
-      <p className="mt-4 text-xs font-semibold text-[#8fa0bd]">{label}</p>
-      <p className="mt-2 text-lg font-bold text-white">{value}</p>
+      <p className="mt-4 text-xs font-semibold text-slate-500">{label}</p>
+      <p className="mt-2 text-lg font-bold text-slate-900">{value}</p>
     </article>
   )
 }
@@ -74,12 +64,8 @@ export function DailyBalanceOverview({ isLoading, rows, summary }) {
     }
 
     const peakBalanceDay = rows.reduce((best, row) => (row.balance > best.balance ? row : best))
-    const strongestInflowDay = rows.reduce((best, row) =>
-      row.totalCredit > best.totalCredit ? row : best,
-    )
-    const heaviestOutflowDay = rows.reduce((best, row) =>
-      row.totalDebit > best.totalDebit ? row : best,
-    )
+    const strongestInflowDay = rows.reduce((best, row) => (row.totalCredit > best.totalCredit ? row : best))
+    const heaviestOutflowDay = rows.reduce((best, row) => (row.totalDebit > best.totalDebit ? row : best))
 
     return [
       {
@@ -120,12 +106,12 @@ export function DailyBalanceOverview({ isLoading, rows, summary }) {
       <div className="grid gap-4 xl:grid-cols-2">
         <DashboardSection
           title="Running Balance"
-          icon={<LineChart size={16} className="text-cyan-400" />}
+          icon={<LineChart size={16} className="text-cyan-600" />}
           className="min-w-0"
-          bodyClassName="border-t border-[#2d282b] p-5"
+          bodyClassName="border-t border-slate-200 p-5"
         >
           {isLoading ? (
-            <div className="flex h-[320px] items-center justify-center text-sm font-medium text-[#8fa0bd]">
+            <div className="flex h-[320px] items-center justify-center text-sm font-medium text-slate-500">
               Loading balance trend...
             </div>
           ) : (
@@ -134,36 +120,33 @@ export function DailyBalanceOverview({ isLoading, rows, summary }) {
                 <AreaChart data={rows} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
                   <defs>
                     <linearGradient id="daily-balance-area" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#60a5fa" stopOpacity="0.45" />
-                      <stop offset="100%" stopColor="#60a5fa" stopOpacity="0.02" />
+                      <stop offset="0%" stopColor="#6c93ce" stopOpacity="0.45" />
+                      <stop offset="100%" stopColor="#6c93ce" stopOpacity="0.02" />
                     </linearGradient>
                   </defs>
-                  <CartesianGrid stroke="#2d282b" strokeDasharray="3 3" vertical={false} />
+                  <CartesianGrid stroke="#e2e8f0" strokeDasharray="3 3" vertical={false} />
                   <XAxis
                     dataKey="shortDayLabel"
                     axisLine={false}
                     tickLine={false}
-                    tick={{ fill: '#8fa0bd', fontSize: 11 }}
+                    tick={{ fill: '#64748b', fontSize: 11 }}
                   />
                   <YAxis
                     axisLine={false}
                     tickLine={false}
-                    tick={{ fill: '#8fa0bd', fontSize: 11 }}
+                    tick={{ fill: '#64748b', fontSize: 11 }}
                     tickFormatter={formatCompactValue}
                     width={72}
                   />
-                  <Tooltip
-                    cursor={{ stroke: '#60a5fa', strokeDasharray: '4 4' }}
-                    content={<TooltipCard />}
-                  />
+                  <Tooltip cursor={{ stroke: '#6c93ce', strokeDasharray: '4 4' }} content={<TooltipCard />} />
                   <Area
                     dataKey="balance"
                     name="Balance"
-                    stroke="#60a5fa"
+                    stroke="#6c93ce"
                     fill="url(#daily-balance-area)"
                     strokeWidth={3}
-                    dot={{ r: 2.5, fill: '#60a5fa', stroke: '#100d0e', strokeWidth: 2 }}
-                    activeDot={{ r: 5, fill: '#60a5fa', stroke: '#100d0e', strokeWidth: 2 }}
+                    dot={{ r: 2.5, fill: '#6c93ce', stroke: '#ffffff', strokeWidth: 2 }}
+                    activeDot={{ r: 5, fill: '#6c93ce', stroke: '#ffffff', strokeWidth: 2 }}
                     type="monotone"
                   />
                 </AreaChart>
@@ -174,38 +157,35 @@ export function DailyBalanceOverview({ isLoading, rows, summary }) {
 
         <DashboardSection
           title="Cash Flow"
-          icon={<BarChart3 size={16} className="text-emerald-400" />}
+          icon={<BarChart3 size={16} className="text-emerald-600" />}
           className="min-w-0"
-          bodyClassName="border-t border-[#2d282b] p-5"
+          bodyClassName="border-t border-slate-200 p-5"
         >
           {isLoading ? (
-            <div className="flex h-[320px] items-center justify-center text-sm font-medium text-[#8fa0bd]">
+            <div className="flex h-[320px] items-center justify-center text-sm font-medium text-slate-500">
               Loading cash flow...
             </div>
           ) : (
             <div className="h-[320px] w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={rows} margin={{ top: 8, right: 8, left: 0, bottom: 0 }} barGap={8}>
-                  <CartesianGrid stroke="#2d282b" strokeDasharray="3 3" vertical={false} />
+                  <CartesianGrid stroke="#e2e8f0" strokeDasharray="3 3" vertical={false} />
                   <XAxis
                     dataKey="shortDayLabel"
                     axisLine={false}
                     tickLine={false}
-                    tick={{ fill: '#8fa0bd', fontSize: 11 }}
+                    tick={{ fill: '#64748b', fontSize: 11 }}
                   />
                   <YAxis
                     axisLine={false}
                     tickLine={false}
-                    tick={{ fill: '#8fa0bd', fontSize: 11 }}
+                    tick={{ fill: '#64748b', fontSize: 11 }}
                     tickFormatter={formatCompactValue}
                     width={72}
                   />
-                  <Tooltip
-                    cursor={{ fill: 'rgb(255 255 255 / 0.03)' }}
-                    content={<TooltipCard />}
-                  />
-                  <Bar dataKey="totalCredit" name="Credit" fill="#10b981" radius={[5, 5, 0, 0]} maxBarSize={18} />
-                  <Bar dataKey="totalDebit" name="Debit" fill="#f59e0b" radius={[5, 5, 0, 0]} maxBarSize={18} />
+                  <Tooltip cursor={{ fill: 'rgb(15 23 42 / 0.04)' }} content={<TooltipCard />} />
+                  <Bar dataKey="totalCredit" name="Credit" fill="#059669" radius={[5, 5, 0, 0]} maxBarSize={18} />
+                  <Bar dataKey="totalDebit" name="Debit" fill="#d97706" radius={[5, 5, 0, 0]} maxBarSize={18} />
                 </BarChart>
               </ResponsiveContainer>
             </div>

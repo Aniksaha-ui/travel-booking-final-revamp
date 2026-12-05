@@ -1,17 +1,7 @@
 import { BarChart3, CircleDollarSign, Landmark, TrendingUp } from 'lucide-react'
 import { useMemo } from 'react'
-import {
-  Bar,
-  CartesianGrid,
-  ComposedChart,
-  Legend,
-  Line,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from 'recharts'
-import { DashboardMetricCard } from '../../../components/ui/DashboardMetricCard'
+import { Bar, CartesianGrid, ComposedChart, Legend, Line, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
+import { DashboardMetricCard, MetricGrid } from '../../../components/ui'
 import { DashboardSection } from '../../../components/ui/DashboardSection'
 import { formatCurrency } from '../utils/financialReportUtils'
 
@@ -30,19 +20,19 @@ function FinancialTooltip({ active, label, payload }) {
   const item = payload[0]?.payload
 
   return (
-    <div className="min-w-[220px] rounded-lg border border-[#332d30] bg-[#171314] px-4 py-3 text-xs shadow-2xl">
-      <p className="mb-3 font-bold text-white">{item?.financialYearLabel ?? label}</p>
+    <div className="min-w-[220px] rounded-lg border border-slate-200 bg-white px-4 py-3 text-xs shadow-2xl">
+      <p className="mb-3 font-bold text-slate-900">{item?.financialYearLabel ?? label}</p>
       <div className="space-y-2">
         {payload.map((entry) => (
           <div key={entry.dataKey} className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-2 text-[#b4c5df]">
+            <div className="flex items-center gap-2 text-slate-600">
               <span
                 className={entry.dataKey === 'netAmount' ? 'h-[2px] w-3 rounded-full' : 'h-2.5 w-2.5 rounded-sm'}
                 style={{ backgroundColor: entry.color }}
               />
               <span>{entry.name}</span>
             </div>
-            <span className="font-semibold text-white">{formatCurrency(entry.value)}</span>
+            <span className="font-semibold text-slate-900">{formatCurrency(entry.value)}</span>
           </div>
         ))}
       </div>
@@ -50,12 +40,12 @@ function FinancialTooltip({ active, label, payload }) {
   )
 }
 
-function SnapshotRow({ eyebrow, title, tone = 'text-white', value }) {
+function SnapshotRow({ eyebrow, title, tone = 'text-slate-900', value }) {
   return (
     <article className="px-5 py-4">
-      <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#7ea1ff]">{eyebrow}</p>
+      <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-primary-600">{eyebrow}</p>
       <div className="mt-2">
-        <h4 className="text-sm font-semibold text-white">{title}</h4>
+        <h4 className="text-sm font-semibold text-slate-900">{title}</h4>
         <p className={`mt-2 text-lg font-bold ${tone}`}>{value}</p>
       </div>
     </article>
@@ -64,7 +54,7 @@ function SnapshotRow({ eyebrow, title, tone = 'text-white', value }) {
 
 function EmptyState({ message }) {
   return (
-    <div className="flex min-h-[220px] items-center justify-center px-5 py-8 text-center text-sm font-medium text-[#8fa0bd]">
+    <div className="flex min-h-[220px] items-center justify-center px-5 py-8 text-center text-sm font-medium text-slate-500">
       {message}
     </div>
   )
@@ -98,13 +88,13 @@ export function FinancialReportOverview({ isLoading, rows, summary }) {
     },
   ]
 
-  const netTone = summary.totalNetAmount >= 0 ? 'text-emerald-300' : 'text-amber-300'
+  const netTone = summary.totalNetAmount >= 0 ? 'text-emerald-600' : 'text-amber-700'
 
   const chartRows = useMemo(() => summary.chartItems ?? [], [summary.chartItems])
 
   return (
     <>
-      <section className="month-balance-summary-grid" aria-label="Financial report summary">
+      <MetricGrid aria-label="Financial report summary">
         {metricItems.map((item) => (
           <DashboardMetricCard
             key={item.label}
@@ -114,36 +104,36 @@ export function FinancialReportOverview({ isLoading, rows, summary }) {
             value={isLoading ? '...' : item.value}
           />
         ))}
-      </section>
+      </MetricGrid>
 
       <section className="mb-6 grid gap-4 xl:grid-cols-[minmax(0,1.75fr)_minmax(320px,0.95fr)] mt-4">
         <DashboardSection
           title="Financial Year Trend"
-          icon={<BarChart3 size={16} className="text-cyan-400" />}
+          icon={<BarChart3 size={16} className="text-cyan-600" />}
           action={
-            <span className="rounded-full border border-[#332d30] bg-[#171314] px-2.5 py-1 text-[11px] font-bold text-[#9fb2d0]">
+            <span className="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-bold text-slate-500">
               {summary.totalYears || rows.length} years
             </span>
           }
           className="min-w-0"
-          bodyClassName="border-t border-[#2d282b] p-5"
+          bodyClassName="border-t border-slate-200 p-5"
         >
           <div className="mb-4 flex flex-wrap items-center gap-2">
-            <p className="mr-2 text-xs font-semibold text-[#8fa0bd]">Values shown in BDT</p>
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#332d30] bg-[#171314] px-3 py-1.5 text-xs font-semibold text-[#c5d9f7]">
-              <span className="h-2.5 w-2.5 rounded-sm bg-[#4f83ff]" />
+            <p className="mr-2 text-xs font-semibold text-slate-500">Values shown in BDT</p>
+            <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700">
+              <span className="h-2.5 w-2.5 rounded-sm bg-primary-600" />
               Payment
             </span>
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#332d30] bg-[#171314] px-3 py-1.5 text-xs font-semibold text-[#c5d9f7]">
-              <span className="h-2.5 w-2.5 rounded-sm bg-[#f59e0b]" />
+            <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700">
+              <span className="h-2.5 w-2.5 rounded-sm bg-[#d97706]" />
               Refund
             </span>
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#332d30] bg-[#171314] px-3 py-1.5 text-xs font-semibold text-[#c5d9f7]">
-              <span className="h-2.5 w-2.5 rounded-sm bg-[#8b5cf6]" />
+            <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700">
+              <span className="h-2.5 w-2.5 rounded-sm bg-[#7c3aed]" />
               Costing
             </span>
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#332d30] bg-[#171314] px-3 py-1.5 text-xs font-semibold text-[#c5d9f7]">
-              <span className="h-[2px] w-3 rounded-full bg-[#34d399]" />
+            <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700">
+              <span className="h-[2px] w-3 rounded-full bg-[#059669]" />
               Net
             </span>
           </div>
@@ -154,33 +144,33 @@ export function FinancialReportOverview({ isLoading, rows, summary }) {
             <div className="h-[360px] w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <ComposedChart data={chartRows} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
-                  <CartesianGrid stroke="#2d282b" strokeDasharray="3 3" vertical={false} />
+                  <CartesianGrid stroke="#e2e8f0" strokeDasharray="3 3" vertical={false} />
                   <XAxis
                     dataKey="shortLabel"
                     axisLine={false}
                     tickLine={false}
-                    tick={{ fill: '#8fa0bd', fontSize: 11 }}
+                    tick={{ fill: '#64748b', fontSize: 11 }}
                   />
                   <YAxis
                     axisLine={false}
                     tickLine={false}
-                    tick={{ fill: '#8fa0bd', fontSize: 11 }}
+                    tick={{ fill: '#64748b', fontSize: 11 }}
                     tickFormatter={formatCompactValue}
                     width={72}
                   />
-                  <Tooltip cursor={{ stroke: '#60a5fa', strokeDasharray: '4 4' }} content={<FinancialTooltip />} />
+                  <Tooltip cursor={{ stroke: '#6c93ce', strokeDasharray: '4 4' }} content={<FinancialTooltip />} />
                   <Legend wrapperStyle={{ display: 'none' }} />
-                  <Bar dataKey="paymentAmount" name="Payment" fill="#4f83ff" radius={[5, 5, 0, 0]} maxBarSize={24} />
-                  <Bar dataKey="refundAmount" name="Refund" fill="#f59e0b" radius={[5, 5, 0, 0]} maxBarSize={24} />
-                  <Bar dataKey="costingAmount" name="Costing" fill="#8b5cf6" radius={[5, 5, 0, 0]} maxBarSize={24} />
+                  <Bar dataKey="paymentAmount" name="Payment" fill="#295cab" radius={[5, 5, 0, 0]} maxBarSize={24} />
+                  <Bar dataKey="refundAmount" name="Refund" fill="#d97706" radius={[5, 5, 0, 0]} maxBarSize={24} />
+                  <Bar dataKey="costingAmount" name="Costing" fill="#7c3aed" radius={[5, 5, 0, 0]} maxBarSize={24} />
                   <Line
                     type="monotone"
                     dataKey="netAmount"
                     name="Net"
-                    stroke="#34d399"
+                    stroke="#059669"
                     strokeWidth={3}
-                    dot={{ r: 2.5, fill: '#34d399', stroke: '#100d0e', strokeWidth: 2 }}
-                    activeDot={{ r: 5, fill: '#34d399', stroke: '#100d0e', strokeWidth: 2 }}
+                    dot={{ r: 2.5, fill: '#059669', stroke: '#ffffff', strokeWidth: 2 }}
+                    activeDot={{ r: 5, fill: '#059669', stroke: '#ffffff', strokeWidth: 2 }}
                   />
                 </ComposedChart>
               </ResponsiveContainer>
@@ -192,13 +182,13 @@ export function FinancialReportOverview({ isLoading, rows, summary }) {
 
         <DashboardSection
           title="Finance Snapshot"
-          icon={<TrendingUp size={16} className="text-emerald-400" />}
-          bodyClassName="border-t border-[#2d282b]"
+          icon={<TrendingUp size={16} className="text-emerald-600" />}
+          bodyClassName="border-t border-slate-200"
         >
           {isLoading ? (
             <EmptyState message="Preparing the latest finance snapshot..." />
           ) : (
-            <div className="divide-y divide-[#2d282b]">
+            <div className="divide-y divide-slate-100">
               <SnapshotRow
                 eyebrow="Net Position"
                 title="Payments minus refunds and costing"
@@ -213,13 +203,13 @@ export function FinancialReportOverview({ isLoading, rows, summary }) {
               <SnapshotRow
                 eyebrow="Highest Refund Year"
                 title="Largest refund exposure in this view"
-                tone="text-amber-300"
+                tone="text-amber-700"
                 value={summary.highestRefundYearLabel}
               />
               <SnapshotRow
                 eyebrow="Highest Costing Year"
                 title="Most expensive operating year in this view"
-                tone="text-purple-300"
+                tone="text-purple-600"
                 value={summary.highestCostingYearLabel}
               />
               <SnapshotRow
@@ -234,4 +224,3 @@ export function FinancialReportOverview({ isLoading, rows, summary }) {
     </>
   )
 }
-

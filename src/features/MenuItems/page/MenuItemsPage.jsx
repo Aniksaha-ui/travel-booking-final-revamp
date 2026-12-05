@@ -11,6 +11,7 @@ import { MENU_ITEMS_PAGE_COPY } from '../constants/menuItems.constants'
 import useMenuItems from '../hooks/useMenuItems'
 import { deleteMenuItem } from '../service/menuItemsService'
 import { buildMenuItemMetrics, filterMenuItemsByRole } from '../utils/menuItemsUtils'
+import { Alert, Button, PageContainer, PageHeader, PageHeaderMeta } from '../../../components/ui'
 
 const tabs = [
   { key: 'admin', label: 'Admin Menu' },
@@ -24,11 +25,11 @@ export default function MenuItemsPage() {
   const apiState = useMenuItems()
   const [activeTab, setActiveTab] = useState('admin')
   const [activeDeleteId, setActiveDeleteId] = useState(null)
-  const visibleItems = useMemo(
-    () => filterMenuItemsByRole(apiState.items, activeTab),
-    [activeTab, apiState.items],
+  const visibleItems = useMemo(() => filterMenuItemsByRole(apiState.items, activeTab), [activeTab, apiState.items])
+  const metrics = useMemo(
+    () => buildMenuItemMetrics(apiState.items, apiState.pagination),
+    [apiState.items, apiState.pagination],
   )
-  const metrics = useMemo(() => buildMenuItemMetrics(apiState.items, apiState.pagination), [apiState.items, apiState.pagination])
 
   const resultLabel = useMemo(() => {
     if (!apiState.pagination.total && !apiState.items.length) {
@@ -43,7 +44,14 @@ export default function MenuItemsPage() {
     const tabLabel = tabs.find((tab) => tab.key === activeTab)?.label.toLowerCase() ?? 'menu items'
 
     return `Showing ${visibleItems.length} ${tabLabel} on this page • ${rangeLabel} of ${apiState.pagination.total || apiState.items.length} matched records`
-  }, [activeTab, apiState.items.length, apiState.pagination.from, apiState.pagination.to, apiState.pagination.total, visibleItems.length])
+  }, [
+    activeTab,
+    apiState.items.length,
+    apiState.pagination.from,
+    apiState.pagination.to,
+    apiState.pagination.total,
+    visibleItems.length,
+  ])
 
   const handleDelete = async (item) => {
     const shouldDelete = window.confirm(`Delete "${item.title}"? This action cannot be undone.`)
@@ -74,115 +82,90 @@ export default function MenuItemsPage() {
   }
 
   return (
-    <main className="routes-page">
-      <div className="routes-page__inner">
-        <header className="routes-page__header">
-          <div className="flex flex-wrap items-start justify-between gap-4">
-            <div>
-              <div className="routes-page__title">
-                <Menu size={20} color="#4f83ff" />
-                <h1>{MENU_ITEMS_PAGE_COPY.title}</h1>
-              </div>
-              <p className="routes-page__subtitle">{MENU_ITEMS_PAGE_COPY.subtitle}</p>
-            </div>
+    <PageContainer>
+      <PageHeader
+        icon={Menu}
+        eyebrow="Settings"
+        title={MENU_ITEMS_PAGE_COPY.title}
+        description={MENU_ITEMS_PAGE_COPY.subtitle}
+        meta={
+          <PageHeaderMeta icon={Menu}>
+            {apiState.pagination.total || apiState.items.length} matched items
+          </PageHeaderMeta>
+        }
+        actions={
+          <Button icon={Plus} onClick={() => navigate(`${APP_ROUTES.menuItems}/add`)}>
+            {MENU_ITEMS_PAGE_COPY.newButtonLabel}
+          </Button>
+        }
+      />
 
-            <div className="flex flex-wrap items-center gap-3">
-              <div className="inline-flex h-10 items-center gap-2 rounded-lg border border-[#332d30] bg-[#171314] px-4 text-sm font-semibold text-[#c5d9f7]">
-                <Menu size={16} />
-                <span>{apiState.pagination.total || apiState.items.length} matched items</span>
-              </div>
+      <MenuItemsOverview isLoading={apiState.isLoading} metrics={metrics} />
+      <Alert>{apiState.error}</Alert>
 
+      <AdminDataTable
+        actions={
+          <AdminTableButton
+            className={apiState.isLoading ? 'opacity-60' : ''}
+            disabled={apiState.isLoading}
+            onClick={() => apiState.refresh()}
+          >
+            <RefreshCcw size={14} />
+            Refresh
+          </AdminTableButton>
+        }
+        columns={menuItemsColumns}
+        data={visibleItems}
+        emptyMessage={
+          activeTab === 'guide' ? 'No guide menu items found on this page.' : 'No admin menu items found on this page.'
+        }
+        filters={
+          <div className="refund-filter-group">
+            {tabs.map((tab) => (
               <button
+                key={tab.key}
                 type="button"
-                className="routes-new-button"
-                onClick={() => navigate(`${APP_ROUTES.menuItems}/add`)}
+                className={`refund-filter-button ${activeTab === tab.key ? 'is-active' : ''}`}
+                onClick={() => setActiveTab(tab.key)}
               >
-                <Plus size={15} />
-                {MENU_ITEMS_PAGE_COPY.newButtonLabel}
+                {tab.label}
               </button>
-            </div>
+            ))}
           </div>
-        </header>
-
-        <MenuItemsOverview isLoading={apiState.isLoading} metrics={metrics} />
-        {apiState.error ? <p className="month-balance-alert">{apiState.error}</p> : null}
-
-        <AdminDataTable
-          actions={
-            <>
-              <AdminTableButton
-                className={apiState.isLoading ? 'opacity-60' : ''}
-                disabled={apiState.isLoading}
-                onClick={() => apiState.refresh()}
-              >
-                <RefreshCcw size={14} />
-                Refresh
-              </AdminTableButton>
-              <button
-                type="button"
-                className="routes-new-button"
-                onClick={() => navigate(`${APP_ROUTES.menuItems}/add`)}
-              >
-                <Plus size={15} />
-                {MENU_ITEMS_PAGE_COPY.newButtonLabel}
-              </button>
-            </>
-          }
-          columns={menuItemsColumns}
-          data={visibleItems}
-          emptyMessage={
-            activeTab === 'guide'
-              ? 'No guide menu items found on this page.'
-              : 'No admin menu items found on this page.'
-          }
-          filters={
-            <div className="refund-filter-group">
-              {tabs.map((tab) => (
-                <button
-                  key={tab.key}
-                  type="button"
-                  className={`refund-filter-button ${activeTab === tab.key ? 'is-active' : ''}`}
-                  onClick={() => setActiveTab(tab.key)}
-                >
-                  {tab.label}
-                </button>
-              ))}
-            </div>
-          }
-          isLoading={apiState.isLoading}
-          onPageChange={apiState.setPage}
-          onSearchChange={(value) => {
-            apiState.setPage(1)
-            apiState.setSearch(value)
-          }}
-          pagination={apiState.pagination}
-          renderRowActions={(item) => (
-            <div className="flex justify-end gap-2">
-              <button
-                type="button"
-                className="inline-flex h-8 items-center gap-1 rounded-lg border border-[#332d30] bg-[#211d20] px-2.5 text-xs font-semibold text-[#dbe7fb] transition hover:bg-white/5"
-                onClick={() => navigate(`${APP_ROUTES.menuItems}/update/${item.id}`)}
-              >
-                <Pencil size={13} />
-                Edit
-              </button>
-              <button
-                type="button"
-                className="inline-flex h-8 items-center gap-1 rounded-lg border border-rose-500/20 bg-rose-500/10 px-2.5 text-xs font-semibold text-rose-100 transition hover:bg-rose-500/15 disabled:cursor-not-allowed disabled:opacity-70"
-                disabled={activeDeleteId === item.id}
-                onClick={() => handleDelete(item)}
-              >
-                <Trash2 size={13} />
-                {activeDeleteId === item.id ? 'Deleting...' : 'Delete'}
-              </button>
-            </div>
-          )}
-          resultLabel={resultLabel}
-          rowActionsWidth="194px"
-          search={apiState.search}
-          searchPlaceholder={MENU_ITEMS_PAGE_COPY.searchPlaceholder}
-        />
-      </div>
-    </main>
+        }
+        isLoading={apiState.isLoading}
+        onPageChange={apiState.setPage}
+        onSearchChange={(value) => {
+          apiState.setPage(1)
+          apiState.setSearch(value)
+        }}
+        pagination={apiState.pagination}
+        renderRowActions={(item) => (
+          <div className="flex justify-end gap-2">
+            <button
+              type="button"
+              className="inline-flex h-8 items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50"
+              onClick={() => navigate(`${APP_ROUTES.menuItems}/update/${item.id}`)}
+            >
+              <Pencil size={13} />
+              Edit
+            </button>
+            <button
+              type="button"
+              className="inline-flex h-8 items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-2.5 text-xs font-semibold text-rose-600 transition hover:bg-rose-50 disabled:cursor-not-allowed disabled:opacity-70"
+              disabled={activeDeleteId === item.id}
+              onClick={() => handleDelete(item)}
+            >
+              <Trash2 size={13} />
+              {activeDeleteId === item.id ? 'Deleting...' : 'Delete'}
+            </button>
+          </div>
+        )}
+        resultLabel={resultLabel}
+        rowActionsWidth="194px"
+        search={apiState.search}
+        searchPlaceholder={MENU_ITEMS_PAGE_COPY.searchPlaceholder}
+      />
+    </PageContainer>
   )
 }

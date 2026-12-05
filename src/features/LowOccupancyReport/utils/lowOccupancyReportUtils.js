@@ -115,9 +115,12 @@ export const buildLowOccupancySummary = (rows = []) => {
     (bestRow, row) => (row.occupancyRate < bestRow.occupancyRate ? row : bestRow),
     rows[0] ?? null,
   )
-  const nearestDeparture = rows
-    .filter((row) => dayjs(row.departureDate).isValid())
-    .sort((firstRow, secondRow) => dayjs(firstRow.departureDate).valueOf() - dayjs(secondRow.departureDate).valueOf())[0] ?? null
+  const nearestDeparture =
+    rows
+      .filter((row) => dayjs(row.departureDate).isValid())
+      .sort(
+        (firstRow, secondRow) => dayjs(firstRow.departureDate).valueOf() - dayjs(secondRow.departureDate).valueOf(),
+      )[0] ?? null
 
   return {
     averageOccupancy,

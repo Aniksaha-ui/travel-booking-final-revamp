@@ -8,8 +8,8 @@ export const bookingFrequencyColumns = [
       <div className="routes-table__name">
         <span className="routes-table__avatar">{item.customerInitials}</span>
         <span className="routes-table__name-text">
-          <span className="block font-semibold text-white">{item.customerName}</span>
-          <span className="block text-xs font-medium text-[#8fa0bd]">{item.customerEmail}</span>
+          <span className="block font-semibold text-slate-900">{item.customerName}</span>
+          <span className="block text-xs font-medium text-slate-500">{item.customerEmail}</span>
         </span>
       </div>
     ),
@@ -18,7 +18,7 @@ export const bookingFrequencyColumns = [
     id: 'bookingCountLabel',
     label: 'Booking Count',
     width: '15%',
-    render: (item) => <span className="font-bold text-emerald-300">{item.bookingCountLabel}</span>,
+    render: (item) => <span className="font-bold text-emerald-600">{item.bookingCountLabel}</span>,
   },
   { id: 'firstBookingLabel', label: 'First Booking', width: '17%' },
   { id: 'lastBookingLabel', label: 'Last Booking', width: '17%' },

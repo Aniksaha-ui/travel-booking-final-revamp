@@ -1,28 +1,5 @@
 import { ExternalLink, Mail, MapPinned, Star } from 'lucide-react'
-
-function FacilitiesCell({ hotel }) {
-  if (!hotel.facilitiesList.length) {
-    return <span className="text-[#8fa0bd]">No facilities listed</span>
-  }
-
-  return (
-    <div className="flex flex-wrap gap-1.5">
-      {hotel.facilitiesPreview.map((facility) => (
-        <span
-          key={facility}
-          className="inline-flex rounded-full border border-cyan-500/20 bg-cyan-500/10 px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.08em] text-cyan-100"
-        >
-          {facility}
-        </span>
-      ))}
-      {hotel.facilitiesCount > hotel.facilitiesPreview.length ? (
-        <span className="inline-flex rounded-full border border-[#3a3337] bg-[#171314] px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.08em] text-[#8fa0bd]">
-          +{hotel.facilitiesCount - hotel.facilitiesPreview.length}
-        </span>
-      ) : null}
-    </div>
-  )
-}
+import { FacilitiesCell } from './FacilitiesCell.jsx'
 
 export const hotelColumns = [
   {
@@ -36,10 +13,10 @@ export const hotelColumns = [
     label: 'Hotel',
     render: (hotel) => (
       <div>
-        <div className="font-semibold text-white">{hotel.name}</div>
-        <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-[#8fa0bd]">
+        <div className="font-semibold text-slate-900">{hotel.name}</div>
+        <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-slate-500">
           <span className="inline-flex items-center gap-1">
-            <Star size={12} className="text-amber-300" />
+            <Star size={12} className="text-amber-700" />
             {hotel.starRatingLabel}
           </span>
           <span>{hotel.photoCountLabel}</span>
@@ -53,13 +30,13 @@ export const hotelColumns = [
     label: 'Contact',
     render: (hotel) => (
       <div className="space-y-2">
-        <div className="flex items-center gap-2 text-sm text-white">
-          <Mail size={13} className="text-[#7ea1ff]" />
+        <div className="flex items-center gap-2 text-sm text-slate-900">
+          <Mail size={13} className="text-primary-600" />
           <span className="break-all">{hotel.email}</span>
         </div>
         {hotel.website ? (
           <a
-            className="inline-flex items-center gap-2 text-xs font-semibold text-[#9fd6ff] hover:text-white"
+            className="inline-flex items-center gap-2 text-xs font-semibold text-primary-700 hover:text-slate-900"
             href={hotel.website.startsWith('http') ? hotel.website : `https://${hotel.website}`}
             rel="noreferrer"
             target="_blank"
@@ -68,7 +45,7 @@ export const hotelColumns = [
             {hotel.websiteHostLabel}
           </a>
         ) : (
-          <span className="text-xs text-[#8fa0bd]">No website listed</span>
+          <span className="text-xs text-slate-500">No website listed</span>
         )}
       </div>
     ),
@@ -79,8 +56,8 @@ export const hotelColumns = [
     label: 'Location',
     render: (hotel) => (
       <div>
-        <div className="flex items-start gap-2 text-sm text-white">
-          <MapPinned size={13} className="mt-0.5 shrink-0 text-[#7ea1ff]" />
+        <div className="flex items-start gap-2 text-sm text-slate-900">
+          <MapPinned size={13} className="mt-0.5 shrink-0 text-primary-600" />
           <span>{hotel.locationLabel}</span>
         </div>
       </div>
@@ -92,8 +69,8 @@ export const hotelColumns = [
     label: 'Room Inventory',
     render: (hotel) => (
       <div>
-        <div className="font-semibold text-white">{hotel.totalRoomsLabel}</div>
-        <div className="mt-1 text-xs text-[#8fa0bd]">{hotel.roomTypesCountLabel}</div>
+        <div className="font-semibold text-slate-900">{hotel.totalRoomsLabel}</div>
+        <div className="mt-1 text-xs text-slate-500">{hotel.roomTypesCountLabel}</div>
       </div>
     ),
     width: '150px',

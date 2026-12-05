@@ -15,38 +15,20 @@ export function BookingsFilters({
       <label className="tracking-report-date-field">
         <CalendarRange size={14} />
         <span>From</span>
-        <input
-          type="date"
-          value={draftStartDate}
-          onChange={(event) => onStartDateChange(event.target.value)}
-        />
+        <input type="date" value={draftStartDate} onChange={(event) => onStartDateChange(event.target.value)} />
       </label>
 
       <label className="tracking-report-date-field">
         <CalendarRange size={14} />
         <span>To</span>
-        <input
-          type="date"
-          value={draftEndDate}
-          onChange={(event) => onEndDateChange(event.target.value)}
-        />
+        <input type="date" value={draftEndDate} onChange={(event) => onEndDateChange(event.target.value)} />
       </label>
 
       <div className="tracking-report-filter-actions">
-        <button
-          type="button"
-          className="routes-control routes-control--blue"
-          disabled={isLoading}
-          onClick={onApply}
-        >
+        <button type="button" className="routes-control routes-control--blue" disabled={isLoading} onClick={onApply}>
           Apply
         </button>
-        <button
-          type="button"
-          className="routes-control"
-          disabled={isLoading || !hasActiveRange}
-          onClick={onClear}
-        >
+        <button type="button" className="routes-control" disabled={isLoading || !hasActiveRange} onClick={onClear}>
           Clear
         </button>
       </div>

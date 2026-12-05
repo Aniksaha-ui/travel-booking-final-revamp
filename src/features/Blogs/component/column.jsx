@@ -4,20 +4,15 @@ import { formatBlogStatusLabel, getBlogStatusToneClassName } from '../utils/blog
 const renderCover = (blog) => {
   if (!blog.coverImage) {
     return (
-      <div className="flex h-14 w-20 items-center justify-center rounded-xl border border-dashed border-[#40383d] bg-[#211d20] text-[11px] font-semibold text-[#7d8ca5]">
+      <div className="flex h-14 w-20 items-center justify-center rounded-xl border border-dashed border-slate-200 bg-slate-50 text-[11px] font-semibold text-slate-500">
         No cover
       </div>
     )
   }
 
   return (
-    <div className="h-14 w-20 overflow-hidden rounded-xl border border-[#332d30] bg-[#211d20]">
-      <img
-        alt={blog.title}
-        className="h-full w-full object-cover"
-        loading="lazy"
-        src={blog.coverImage}
-      />
+    <div className="h-14 w-20 overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
+      <img alt={blog.title} className="h-full w-full object-cover" loading="lazy" src={blog.coverImage} />
     </div>
   )
 }
@@ -36,9 +31,9 @@ export const blogColumns = [
     label: 'Title',
     render: (blog) => (
       <div className="space-y-1">
-        <div className="font-semibold text-white">{blog.title}</div>
-        <div className="text-xs text-[#7d8ca5]">{blog.slug || BLOGS_EMPTY_STATE.noSlug}</div>
-        <div className="line-clamp-2 text-xs leading-5 text-[#9fb2d0]">{blog.metaDescription}</div>
+        <div className="font-semibold text-slate-900">{blog.title}</div>
+        <div className="text-xs text-slate-500">{blog.slug || BLOGS_EMPTY_STATE.noSlug}</div>
+        <div className="line-clamp-2 text-xs leading-5 text-slate-500">{blog.metaDescription}</div>
       </div>
     ),
     width: '34%',
@@ -47,21 +42,21 @@ export const blogColumns = [
     accessor: 'author',
     id: 'author',
     label: 'Author',
-    render: (blog) => <span className="text-sm text-[#dbe7fb]">{blog.author}</span>,
+    render: (blog) => <span className="text-sm text-slate-700">{blog.author}</span>,
     width: '15%',
   },
   {
     accessor: 'publishDateLabel',
     id: 'publishDate',
     label: 'Publish Date',
-    render: (blog) => <span className="text-sm text-[#c5d9f7]">{blog.publishDateLabel}</span>,
+    render: (blog) => <span className="text-sm text-slate-700">{blog.publishDateLabel}</span>,
     width: '14%',
   },
   {
     accessor: 'componentCountLabel',
     id: 'componentCount',
     label: 'Builder Blocks',
-    render: (blog) => <span className="text-sm text-[#9fb2d0]">{blog.componentCountLabel}</span>,
+    render: (blog) => <span className="text-sm text-slate-500">{blog.componentCountLabel}</span>,
     width: '12%',
   },
   {
@@ -80,4 +75,3 @@ export const blogColumns = [
     width: '12%',
   },
 ]
-

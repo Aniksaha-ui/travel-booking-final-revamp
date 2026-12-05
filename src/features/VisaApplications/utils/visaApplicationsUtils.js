@@ -85,19 +85,19 @@ export const getVisaStatusToneClassName = (status) => {
 
   switch (normalizedStatus) {
     case 'approved':
-      return 'border-emerald-500/20 bg-emerald-500/10 text-emerald-200'
+      return 'border-emerald-200 bg-emerald-50 text-emerald-600'
     case 'submitted':
-      return 'border-blue-500/20 bg-blue-500/10 text-blue-200'
+      return 'border-primary-200 bg-primary-50 text-primary-600'
     case 'under_review':
-      return 'border-cyan-500/20 bg-cyan-500/10 text-cyan-200'
+      return 'border-cyan-200 bg-cyan-50 text-cyan-600'
     case 'document_pending':
-      return 'border-amber-500/20 bg-amber-500/10 text-amber-200'
+      return 'border-amber-200 bg-amber-50 text-amber-700'
     case 'processing':
-      return 'border-indigo-500/20 bg-indigo-500/10 text-indigo-200'
+      return 'border-indigo-200 bg-indigo-50 text-indigo-600'
     case 'rejected':
-      return 'border-rose-500/20 bg-rose-500/10 text-rose-200'
+      return 'border-rose-200 bg-rose-50 text-rose-600'
     default:
-      return 'border-slate-500/20 bg-slate-500/10 text-slate-200'
+      return 'border-slate-200 bg-slate-100 text-slate-700'
   }
 }
 
@@ -108,15 +108,15 @@ export const getPaymentStatusToneClassName = (status) => {
 
   switch (normalizedStatus) {
     case 'paid':
-      return 'border-emerald-500/20 bg-emerald-500/10 text-emerald-200'
+      return 'border-emerald-200 bg-emerald-50 text-emerald-600'
     case 'partial':
-      return 'border-cyan-500/20 bg-cyan-500/10 text-cyan-200'
+      return 'border-cyan-200 bg-cyan-50 text-cyan-600'
     case 'pending':
-      return 'border-amber-500/20 bg-amber-500/10 text-amber-200'
+      return 'border-amber-200 bg-amber-50 text-amber-700'
     case 'unpaid':
-      return 'border-rose-500/20 bg-rose-500/10 text-rose-200'
+      return 'border-rose-200 bg-rose-50 text-rose-600'
     default:
-      return 'border-slate-500/20 bg-slate-500/10 text-slate-200'
+      return 'border-slate-200 bg-slate-100 text-slate-700'
   }
 }
 
@@ -136,13 +136,13 @@ export const buildVisaApplicationFileUrl = (path) => {
 
 export const normalizeOfficer = (user = {}) => {
   const roleLabel =
-    normalizeText(user.role, '') ||
-    normalizeText(user.user_role, '') ||
-    normalizeText(user.roles?.[0]?.name, '')
+    normalizeText(user.role, '') || normalizeText(user.user_role, '') || normalizeText(user.roles?.[0]?.name, '')
 
   return {
     id: user.id ?? user.user_id ?? '',
-    label: roleLabel ? `${normalizeText(user.name, 'Unknown User')} (${roleLabel})` : normalizeText(user.name, 'Unknown User'),
+    label: roleLabel
+      ? `${normalizeText(user.name, 'Unknown User')} (${roleLabel})`
+      : normalizeText(user.name, 'Unknown User'),
     name: normalizeText(user.name, 'Unknown User'),
     roleLabel: roleLabel || '-',
   }
@@ -218,7 +218,8 @@ const normalizePayment = (payment = {}, fallbackCurrency = '') => {
   return {
     amountLabel: formatPaymentAmount(payment.amount, currency),
     createdAtLabel: formatDateTimeLabel(payment.created_at),
-    id: payment.id ?? `${payment.transaction_reference ?? payment.transaction_id ?? Math.random().toString(16).slice(2)}`,
+    id:
+      payment.id ?? `${payment.transaction_reference ?? payment.transaction_id ?? Math.random().toString(16).slice(2)}`,
     methodLabel: normalizeText(payment.payment_method),
     referenceLabel: normalizeText(payment.transaction_reference ?? payment.transaction_id),
     status,
@@ -274,7 +275,10 @@ export const buildApplicationFormState = (application) => ({
   adminUpdateData: {
     ...DEFAULT_ADMIN_UPDATE_DATA,
     assigned_to: application?.assignedTo ?? '',
-    remarks: application?.adminNote && application.adminNote !== VISA_APPLICATIONS_EMPTY_STATE.adminNote ? application.adminNote : '',
+    remarks:
+      application?.adminNote && application.adminNote !== VISA_APPLICATIONS_EMPTY_STATE.adminNote
+        ? application.adminNote
+        : '',
   },
   assignmentData: {
     ...DEFAULT_ASSIGNMENT_DATA,
@@ -283,7 +287,10 @@ export const buildApplicationFormState = (application) => ({
   documentReviews: buildDocumentReviewState(application?.documents ?? []),
   statusData: {
     ...DEFAULT_STATUS_DATA,
-    remarks: application?.adminNote && application.adminNote !== VISA_APPLICATIONS_EMPTY_STATE.adminNote ? application.adminNote : '',
+    remarks:
+      application?.adminNote && application.adminNote !== VISA_APPLICATIONS_EMPTY_STATE.adminNote
+        ? application.adminNote
+        : '',
     status: application?.status ?? '',
   },
 })

@@ -12,4 +12,3 @@ export const USERS_EMPTY_STATE = {
   noUsers: 'No users found.',
   notVerified: 'Not verified',
 }
-

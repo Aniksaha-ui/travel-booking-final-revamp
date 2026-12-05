@@ -49,11 +49,9 @@ const toDisplayOrderLabel = (value) => {
 const resolveNationalityName = (item = {}) =>
   normalizeText(item.nationality_name ?? item.nationality?.name ?? item.nationality)
 
-const resolveIsActive = (item = {}) =>
-  toBoolean(item.is_active ?? item.status ?? item.isActive, true)
+const resolveIsActive = (item = {}) => toBoolean(item.is_active ?? item.status ?? item.isActive, true)
 
-const resolveIsPopular = (item = {}) =>
-  toBoolean(item.is_popular ?? item.isPopular)
+const resolveIsPopular = (item = {}) => toBoolean(item.is_popular ?? item.isPopular)
 
 export const normalizeVisaCountry = (item = {}, index = 0, pagination = {}) => {
   const serial = (pagination.from || 0) + index + 1
@@ -110,7 +108,8 @@ export const buildVisaCountryPayload = (values = {}, mode = 'create') => {
 export const buildVisaCountryMetrics = (rows = []) => {
   const activeCount = rows.filter((row) => row.isActive).length
   const popularCount = rows.filter((row) => row.isPopular).length
-  const nationalityCount = new Set(rows.map((row) => row.nationalityName).filter((value) => value && value !== '-')).size
+  const nationalityCount = new Set(rows.map((row) => row.nationalityName).filter((value) => value && value !== '-'))
+    .size
 
   return {
     activeCount,

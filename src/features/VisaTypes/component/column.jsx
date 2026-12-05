@@ -8,7 +8,7 @@ export const visaTypesColumns = [
   {
     id: 'country',
     label: 'Country',
-    render: (item) => <span className="font-semibold text-white">{item.countryName}</span>,
+    render: (item) => <span className="font-semibold text-slate-900">{item.countryName}</span>,
     width: '180px',
   },
   {
@@ -20,7 +20,7 @@ export const visaTypesColumns = [
   {
     id: 'visaName',
     label: 'Visa Name',
-    render: (item) => <span className="font-semibold text-white">{item.visaName}</span>,
+    render: (item) => <span className="font-semibold text-slate-900">{item.visaName}</span>,
     width: '220px',
   },
   {
@@ -54,8 +54,8 @@ export const visaTypesColumns = [
       <span
         className={`inline-flex min-w-[86px] justify-center rounded-full border px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.08em] ${
           item.isActive
-            ? 'border-emerald-500/20 bg-emerald-500/10 text-emerald-200'
-            : 'border-rose-500/20 bg-rose-500/10 text-rose-200'
+            ? 'border-emerald-200 bg-emerald-50 text-emerald-600'
+            : 'border-rose-200 bg-rose-50 text-rose-600'
         }`}
       >
         {item.statusLabel}

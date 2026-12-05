@@ -21,12 +21,7 @@ export const emptyVehicleTrackingReportData = {
   summary: createEmptyVehicleTrackingSummary(),
 }
 
-export const getVehicleTrackingReport = async ({
-  page = 1,
-  search = '',
-  startDate = '',
-  endDate = '',
-} = {}) => {
+export const getVehicleTrackingReport = async ({ page = 1, search = '', startDate = '', endDate = '' } = {}) => {
   const payload = await apiRequest(buildQueryPath(API_URLS.reports.vehicleTracking, { page, search }), {
     method: 'POST',
     body: JSON.stringify({
@@ -35,9 +30,7 @@ export const getVehicleTrackingReport = async ({
     }),
   })
   const collection = unwrapCollection(payload, 'Unable to load vehicle tracking report.')
-  const rows = collection.rows.map((item, index) =>
-    normalizeVehicleTrackingRow(item, index, collection.pagination),
-  )
+  const rows = collection.rows.map((item, index) => normalizeVehicleTrackingRow(item, index, collection.pagination))
 
   return {
     pagination: collection.pagination,

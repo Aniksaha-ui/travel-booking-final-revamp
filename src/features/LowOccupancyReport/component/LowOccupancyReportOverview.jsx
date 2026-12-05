@@ -1,16 +1,7 @@
 import { AlertTriangle, BarChart3, CalendarRange, Users } from 'lucide-react'
 import { useMemo } from 'react'
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  Cell,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from 'recharts'
-import { DashboardMetricCard } from '../../../components/ui/DashboardMetricCard'
+import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
+import { DashboardMetricCard, MetricGrid } from '../../../components/ui'
 import { DashboardSection } from '../../../components/ui/DashboardSection'
 import { buildLowOccupancyMetrics } from '../utils/lowOccupancyReportUtils'
 
@@ -22,16 +13,16 @@ function OccupancyTooltip({ active, payload, label }) {
   const row = payload[0]?.payload
 
   return (
-    <div className="min-w-[180px] rounded-lg border border-[#332d30] bg-[#171314] px-4 py-3 text-xs shadow-2xl">
-      <p className="mb-3 font-bold text-white">{row?.tripName ?? label}</p>
+    <div className="min-w-[180px] rounded-lg border border-slate-200 bg-white px-4 py-3 text-xs shadow-2xl">
+      <p className="mb-3 font-bold text-slate-900">{row?.tripName ?? label}</p>
       <div className="space-y-2">
         <div className="flex items-center justify-between gap-3">
-          <span className="text-[#b4c5df]">Occupancy</span>
-          <span className="font-semibold text-white">{row?.occupancyRateLabel ?? '0%'}</span>
+          <span className="text-slate-600">Occupancy</span>
+          <span className="font-semibold text-slate-900">{row?.occupancyRateLabel ?? '0%'}</span>
         </div>
         <div className="flex items-center justify-between gap-3">
-          <span className="text-[#b4c5df]">Open Seats</span>
-          <span className="font-semibold text-white">{row?.openSeatsLabel ?? '0'}</span>
+          <span className="text-slate-600">Open Seats</span>
+          <span className="font-semibold text-slate-900">{row?.openSeatsLabel ?? '0'}</span>
         </div>
       </div>
     </div>
@@ -40,7 +31,7 @@ function OccupancyTooltip({ active, payload, label }) {
 
 function EmptyState({ message }) {
   return (
-    <div className="flex min-h-[220px] items-center justify-center px-5 py-8 text-center text-sm font-medium text-[#8fa0bd]">
+    <div className="flex min-h-[220px] items-center justify-center px-5 py-8 text-center text-sm font-medium text-slate-500">
       {message}
     </div>
   )
@@ -78,7 +69,7 @@ export function LowOccupancyReportOverview({ isLoading, rows }) {
 
   return (
     <>
-      <section className="mb-5 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
+      <MetricGrid>
         {summaryItems.map((item) => (
           <DashboardMetricCard
             key={item.label}
@@ -88,18 +79,18 @@ export function LowOccupancyReportOverview({ isLoading, rows }) {
             value={item.value}
           />
         ))}
-      </section>
+      </MetricGrid>
 
       <section className="mb-6 grid gap-4 xl:grid-cols-[minmax(0,1.7fr)_minmax(320px,0.95fr)]">
         <DashboardSection
           title="Occupancy Rate by Trip"
-          icon={<BarChart3 size={16} className="text-blue-400" />}
+          icon={<BarChart3 size={16} className="text-primary-600" />}
           action={
-            <span className="rounded-full border border-[#332d30] bg-[#171314] px-2.5 py-1 text-[11px] font-bold text-[#9fb2d0]">
+            <span className="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-bold text-slate-500">
               {metrics.chartItems.length} upcoming trips
             </span>
           }
-          bodyClassName="border-t border-[#2d282b] p-5"
+          bodyClassName="border-t border-slate-200 p-5"
         >
           {isLoading ? (
             <EmptyState message="Loading low occupancy analysis..." />
@@ -111,10 +102,10 @@ export function LowOccupancyReportOverview({ isLoading, rows }) {
                   layout="vertical"
                   margin={{ top: 8, right: 18, left: 12, bottom: 0 }}
                 >
-                  <CartesianGrid stroke="#2d282b" strokeDasharray="3 3" horizontal={true} vertical={false} />
+                  <CartesianGrid stroke="#e2e8f0" strokeDasharray="3 3" horizontal={true} vertical={false} />
                   <XAxis
                     axisLine={false}
-                    tick={{ fill: '#8fa0bd', fontSize: 11 }}
+                    tick={{ fill: '#64748b', fontSize: 11 }}
                     tickFormatter={(value) => `${value}%`}
                     tickLine={false}
                     type="number"
@@ -122,22 +113,18 @@ export function LowOccupancyReportOverview({ isLoading, rows }) {
                   <YAxis
                     axisLine={false}
                     dataKey="shortLabel"
-                    tick={{ fill: '#8fa0bd', fontSize: 11 }}
+                    tick={{ fill: '#64748b', fontSize: 11 }}
                     tickLine={false}
                     type="category"
                     width={110}
                   />
-                  <Tooltip cursor={{ fill: 'rgb(255 255 255 / 0.03)' }} content={<OccupancyTooltip />} />
+                  <Tooltip cursor={{ fill: 'rgb(15 23 42 / 0.04)' }} content={<OccupancyTooltip />} />
                   <Bar dataKey="occupancyRate" radius={[0, 8, 8, 0]} maxBarSize={22}>
                     {metrics.chartItems.map((item) => (
                       <Cell
                         key={item.id}
                         fill={
-                          item.severity === 'critical'
-                            ? '#ef4444'
-                            : item.severity === 'warning'
-                              ? '#f59e0b'
-                              : '#60a5fa'
+                          item.severity === 'critical' ? '#dc2626' : item.severity === 'warning' ? '#d97706' : '#6c93ce'
                         }
                       />
                     ))}
@@ -152,28 +139,28 @@ export function LowOccupancyReportOverview({ isLoading, rows }) {
 
         <DashboardSection
           title="Action Snapshot"
-          icon={<AlertTriangle size={16} className="text-amber-300" />}
-          bodyClassName="border-t border-[#2d282b]"
+          icon={<AlertTriangle size={16} className="text-amber-700" />}
+          bodyClassName="border-t border-slate-200"
         >
           {isLoading ? (
             <EmptyState message="Preparing occupancy watchlist..." />
           ) : (
-            <div className="divide-y divide-[#2d282b]">
+            <div className="divide-y divide-slate-100">
               <article className="px-5 py-4">
-                <p className="text-[11px] font-bold uppercase text-[#7ea1ff]">Worst Occupancy</p>
-                <p className="mt-2 text-sm font-semibold text-rose-300">{metrics.worstTripLabel}</p>
+                <p className="text-[11px] font-bold uppercase text-primary-600">Worst Occupancy</p>
+                <p className="mt-2 text-sm font-semibold text-rose-600">{metrics.worstTripLabel}</p>
               </article>
               <article className="px-5 py-4">
-                <p className="text-[11px] font-bold uppercase text-[#7ea1ff]">Nearest Departure</p>
-                <p className="mt-2 text-sm font-semibold text-white">{metrics.nearestDepartureLabel}</p>
+                <p className="text-[11px] font-bold uppercase text-primary-600">Nearest Departure</p>
+                <p className="mt-2 text-sm font-semibold text-slate-900">{metrics.nearestDepartureLabel}</p>
               </article>
               <article className="px-5 py-4">
-                <p className="text-[11px] font-bold uppercase text-[#7ea1ff]">Open Seat Volume</p>
-                <p className="mt-2 text-sm font-semibold text-white">{metrics.openSeatVolumeLabel}</p>
+                <p className="text-[11px] font-bold uppercase text-primary-600">Open Seat Volume</p>
+                <p className="mt-2 text-sm font-semibold text-slate-900">{metrics.openSeatVolumeLabel}</p>
               </article>
               <article className="px-5 py-4">
-                <p className="text-[11px] font-bold uppercase text-[#7ea1ff]">Tracked Capacity</p>
-                <p className="mt-2 text-sm font-semibold text-white">{metrics.totalCapacityLabel}</p>
+                <p className="text-[11px] font-bold uppercase text-primary-600">Tracked Capacity</p>
+                <p className="mt-2 text-sm font-semibold text-slate-900">{metrics.totalCapacityLabel}</p>
               </article>
             </div>
           )}

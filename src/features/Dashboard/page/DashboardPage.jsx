@@ -7,26 +7,26 @@ import {
   Compass,
   CreditCard,
   Gauge,
-  MapPinned,
+  LayoutDashboard,
   Package,
   Route,
   Users,
 } from 'lucide-react'
 import dayjs from 'dayjs'
 import { useState } from 'react'
-import {
-  Bar,
-  BarChart,
-  Cell,
-  Pie,
-  PieChart,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from 'recharts'
+import { Bar, BarChart, Cell, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import FullPageLoader from '../../../components/common/FullPageLoader'
-import { DashboardSection } from '../../../components/ui/DashboardSection'
+import {
+  ChartTooltip,
+  DashboardSection,
+  EmptyState,
+  MetricCard,
+  MetricGrid,
+  PageContainer,
+  PageHeader,
+  SectionChip,
+} from '../../../components/ui'
+import { chartAxisTick, chartCursor, CHART_SERIES } from '../../../components/ui/chartTheme'
 import { getAllBookingsInRange } from '../../Bookings/service/bookingsService'
 import { buildBookingsMetrics } from '../../Bookings/utils/bookingsUtils'
 import { CurrentMonthBookingsDrawer } from '../component/CurrentMonthBookingsDrawer.jsx'
@@ -34,65 +34,53 @@ import { DASHBOARD_COPY } from '../constants/dashboard.constants'
 import useDashboard from '../hooks/useDashboard'
 
 const metricIcons = [Banknote, CalendarCheck, CreditCard, Compass]
-const chartColors = ['#2563eb', '#10b981', '#f59e0b', '#06b6d4', '#8b5cf6']
+const metricTones = ['blue', 'emerald', 'cyan', 'amber']
+const formatBdt = (value) => `BDT ${new Intl.NumberFormat('en-US').format(Number(value) || 0)}`
 
-function MetricCard({ metric, index }) {
-  const Icon = metricIcons[index] ?? BarChart3
-
+function ProgressBar({ value, className = 'bg-primary-600' }) {
   return (
-    <article className="rounded-lg border border-[#332d30] bg-[#231f21] p-4 sm:p-5">
-      <div className="mb-4 flex items-center justify-between">
-        <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-500/10 text-blue-400">
-          <Icon size={20} />
-        </span>
-        <span className="rounded-full bg-[#171314] px-2.5 py-1 text-[11px] font-bold text-[#9fb2d0]">
-          {metric.change}
-        </span>
-      </div>
-      <p className="text-xs font-semibold text-[#8fa0bd]">{metric.label}</p>
-      <p className="mt-2 text-2xl font-bold leading-none text-white">{metric.value}</p>
-    </article>
+    <div className="h-2 overflow-hidden rounded-full bg-slate-100">
+      <span
+        className={`block h-full rounded-full ${className}`}
+        style={{ width: `${Math.min(Number(value) || 0, 100)}%` }}
+      />
+    </div>
   )
 }
 
-function ShareMeter({ item }) {
-  return (
-    <div className="mt-3">
-      <div className="mb-2 flex items-center justify-between text-xs">
-        <span className="text-[#8fa0bd]">{item.shareLabel}</span>
-        <span className="font-bold text-white">{item.share}%</span>
-      </div>
-      <div className="h-2 overflow-hidden rounded-full bg-[#171314]">
-        <span
-          className="block h-full rounded-full bg-blue-500"
-          style={{ width: `${Math.min(item.share, 100)}%` }}
-        />
-      </div>
-    </div>
-  )
+function SectionEmpty({ isLoading, loadingText, emptyText }) {
+  return <EmptyState title={isLoading ? loadingText : emptyText} subtitle={null} icon={BarChart3} className="py-10" />
 }
 
 function TripOriginList({ items, isLoading }) {
   if (!items.length) {
     return (
-      <div className="p-5 text-center text-sm font-medium text-[#8fa0bd]">
-        {isLoading ? 'Loading trip origin data...' : 'No trip origin data available.'}
-      </div>
+      <SectionEmpty
+        isLoading={isLoading}
+        loadingText="Loading trip origin data..."
+        emptyText="No trip origin data available."
+      />
     )
   }
 
   return (
-    <div className="divide-y divide-[#2d282b]">
+    <div className="divide-y divide-slate-100">
       {items.map((item) => (
-        <article key={item.id} className="p-5">
-          <div className="flex items-center justify-between">
-            <div>
-              <h4 className="text-sm font-bold text-white">{item.origin}</h4>
-              <p className="mt-1 text-xs text-[#8fa0bd]">Trip coverage region</p>
+        <article key={item.id} className="px-4 py-4 sm:px-5">
+          <div className="flex items-center justify-between gap-3">
+            <div className="min-w-0">
+              <h4 className="truncate text-sm font-semibold text-slate-900">{item.origin}</h4>
+              <p className="mt-0.5 text-xs text-slate-500">Trip coverage region</p>
             </div>
-            <strong className="text-lg text-white">{item.tripCountLabel}</strong>
+            <strong className="text-lg font-bold tabular-nums text-slate-900">{item.tripCountLabel}</strong>
           </div>
-          <ShareMeter item={item} />
+          <div className="mt-3">
+            <div className="mb-1.5 flex items-center justify-between text-xs">
+              <span className="text-slate-500">{item.shareLabel}</span>
+              <span className="font-semibold text-slate-900">{item.share}%</span>
+            </div>
+            <ProgressBar value={item.share} />
+          </div>
         </article>
       ))}
     </div>
@@ -102,25 +90,25 @@ function TripOriginList({ items, isLoading }) {
 function PaymentMethodList({ items, isLoading }) {
   if (!items.length) {
     return (
-      <div className="p-5 text-center text-sm font-medium text-[#8fa0bd]">
-        {isLoading ? 'Loading payment methods...' : 'No payment method data available.'}
-      </div>
+      <SectionEmpty
+        isLoading={isLoading}
+        loadingText="Loading payment methods..."
+        emptyText="No payment method data available."
+      />
     )
   }
 
   return (
-    <div className="divide-y divide-[#2d282b]">
+    <div className="divide-y divide-slate-100">
       {items.map((item) => (
-        <article key={item.id} className="p-5">
-          <div className="flex items-start justify-between gap-4">
-            <div>
-              <h4 className="text-sm font-bold text-white">{item.paymentMethod}</h4>
-              <p className="mt-1 text-xs text-[#8fa0bd]">{item.paymentHeldLabel} payments held</p>
-            </div>
-            <div className="text-right">
-              <strong className="text-sm text-white">{item.totalAmountLabel}</strong>
-              <p className="mt-1 text-xs text-[#8fa0bd]">{item.shareLabel}</p>
-            </div>
+        <article key={item.id} className="flex items-start justify-between gap-4 px-4 py-4 sm:px-5">
+          <div className="min-w-0">
+            <h4 className="truncate text-sm font-semibold text-slate-900">{item.paymentMethod}</h4>
+            <p className="mt-0.5 text-xs text-slate-500">{item.paymentHeldLabel} payments held</p>
+          </div>
+          <div className="text-right">
+            <strong className="text-sm font-semibold tabular-nums text-slate-900">{item.totalAmountLabel}</strong>
+            <p className="mt-0.5 text-xs text-slate-500">{item.shareLabel}</p>
           </div>
         </article>
       ))}
@@ -139,38 +127,37 @@ function TripSalesChart({ tripSales }) {
           <PieChart>
             <Pie data={items} dataKey="value" innerRadius={70} outerRadius={105} paddingAngle={2} stroke="none">
               {items.map((entry, index) => (
-                <Cell key={entry.id} fill={chartColors[index % chartColors.length]} />
+                <Cell key={entry.id} fill={CHART_SERIES[index % CHART_SERIES.length]} />
               ))}
             </Pie>
-            <Tooltip
-              contentStyle={{ background: '#171314', border: '1px solid #332d30', color: '#fff' }}
-              formatter={(value) => [`BDT ${new Intl.NumberFormat('en-US').format(Number(value) || 0)}`, 'Sales']}
-            />
+            <Tooltip content={<ChartTooltip formatter={(value) => formatBdt(value)} />} />
           </PieChart>
         </ResponsiveContainer>
-        <div className="absolute inset-0 flex flex-col items-center justify-center">
-          <span className="text-xs font-semibold text-[#8fa0bd]">{tripSales.monthLabel}</span>
-          <strong className="mt-1 text-lg text-white">{total}</strong>
+        <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
+          <span className="text-xs font-medium text-slate-500">{tripSales.monthLabel}</span>
+          <strong className="mt-1 text-lg font-bold text-slate-900">{total}</strong>
         </div>
       </div>
 
-      <div className="space-y-3">
+      <div className="space-y-2">
         {tripSales.items?.length ? (
           tripSales.items.map((item, index) => (
-            <div key={item.id} className="flex items-center gap-3 rounded-md bg-[#171314] p-3">
+            <div key={item.id} className="flex items-center gap-3 rounded-lg border border-slate-100 bg-slate-50 p-3">
               <span
-                className="h-3 w-3 rounded-sm"
-                style={{ backgroundColor: chartColors[index % chartColors.length] }}
+                className="h-3 w-3 shrink-0 rounded-sm"
+                style={{ backgroundColor: CHART_SERIES[index % CHART_SERIES.length] }}
               />
               <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-bold text-white">{item.tripName}</p>
-                <p className="mt-1 text-xs text-[#8fa0bd]">{item.shareLabel}</p>
+                <p className="truncate text-sm font-semibold text-slate-900">{item.tripName}</p>
+                <p className="mt-0.5 text-xs text-slate-500">{item.shareLabel}</p>
               </div>
-              <strong className="text-sm text-white">{item.totalTransactionLabel}</strong>
+              <strong className="text-sm font-semibold tabular-nums text-slate-900">
+                {item.totalTransactionLabel}
+              </strong>
             </div>
           ))
         ) : (
-          <p className="text-center text-sm font-medium text-[#8fa0bd]">No trip sales data available.</p>
+          <SectionEmpty emptyText="No trip sales data available." />
         )}
       </div>
     </div>
@@ -180,21 +167,24 @@ function TripSalesChart({ tripSales }) {
 function PackageMarginChart({ packageProfitMargin }) {
   const items = packageProfitMargin.chartItems ?? []
 
+  if (!items.length) {
+    return <SectionEmpty emptyText="No package margin data available." />
+  }
+
   return (
-    <div className="p-5">
+    <div className="p-4 sm:p-5">
       <div className="h-[260px]">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={items} layout="vertical" margin={{ top: 8, right: 16, left: 12, bottom: 0 }}>
             <XAxis type="number" hide domain={[0, 100]} />
-            <YAxis type="category" dataKey="label" width={150} tick={{ fill: '#9fb2d0', fontSize: 11 }} />
+            <YAxis type="category" dataKey="label" width={150} axisLine={false} tickLine={false} tick={chartAxisTick} />
             <Tooltip
-              cursor={{ fill: '#171314' }}
-              contentStyle={{ background: '#171314', border: '1px solid #332d30', color: '#fff' }}
-              formatter={(value) => [`${Number(value).toFixed(2)}%`, 'Margin']}
+              cursor={chartCursor}
+              content={<ChartTooltip formatter={(value) => `${Number(value).toFixed(2)}%`} />}
             />
-            <Bar dataKey="value" radius={[0, 6, 6, 0]}>
+            <Bar dataKey="value" name="Margin" radius={[0, 6, 6, 0]}>
               {items.map((item, index) => (
-                <Cell key={item.id} fill={chartColors[index % chartColors.length]} />
+                <Cell key={item.id} fill={CHART_SERIES[index % CHART_SERIES.length]} />
               ))}
             </Bar>
           </BarChart>
@@ -208,9 +198,9 @@ function SummaryGrid({ items }) {
   return (
     <div className="grid grid-cols-1 gap-3 p-4 sm:grid-cols-2 sm:p-5 lg:grid-cols-4">
       {items.map((item) => (
-        <article key={item.id} className="rounded-md border border-[#2d282b] bg-[#171314] p-4">
-          <p className="text-xs font-medium text-[#8fa0bd]">{item.label}</p>
-          <p className="mt-2 text-xl font-bold text-white">{item.value}</p>
+        <article key={item.id} className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{item.label}</p>
+          <p className="mt-2 text-xl font-bold tabular-nums text-slate-900">{item.value}</p>
         </article>
       ))}
     </div>
@@ -220,60 +210,60 @@ function SummaryGrid({ items }) {
 function BookingPulse({ isMonthBookingsLoading, onMonthBookingsClick, totals, paymentCaptureRate }) {
   const pulseItems = [
     { label: 'Total bookings', value: totals.totalBookings ?? '0', icon: CalendarCheck },
-    {
-      label: 'This month bookings',
-      value: totals.thisMonthTotalBookings ?? '0',
-      icon: Gauge,
-      isInteractive: true,
-    },
+    { label: 'This month bookings', value: totals.thisMonthTotalBookings ?? '0', icon: Gauge, isInteractive: true },
     { label: 'Total tours', value: totals.totalTours ?? '0', icon: Route },
     { label: 'Vehicles in service', value: totals.totalVehicles ?? '0', icon: Bus },
   ]
+  const tileClassName = 'rounded-xl border border-slate-200 bg-slate-50 p-4 text-left'
 
   return (
     <div className="p-4 sm:p-5">
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        {pulseItems.map((item) => (
+        {pulseItems.map((item) =>
           item.isInteractive ? (
             <button
               key={item.label}
               type="button"
               onClick={onMonthBookingsClick}
               disabled={isMonthBookingsLoading}
-              className="rounded-md bg-[#171314] p-4 text-left transition hover:bg-[#1d181a] disabled:cursor-not-allowed disabled:opacity-70"
+              className={`${tileClassName} transition hover:border-primary-200 hover:bg-primary-50/50 disabled:cursor-not-allowed disabled:opacity-70`}
             >
-              <item.icon size={18} className="mb-3 text-blue-400" />
-              <p className="text-xs text-[#8fa0bd]">{item.label}</p>
-              <strong className="mt-2 block text-xl text-white">{item.value}</strong>
-              <span className="mt-3 inline-flex text-[11px] font-bold uppercase tracking-[0.08em] text-[#7ea1ff]">
-                {isMonthBookingsLoading ? 'Loading...' : 'Open drawer'}
+              <item.icon size={18} className="mb-3 text-primary-600" />
+              <p className="text-xs text-slate-500">{item.label}</p>
+              <strong className="mt-1.5 block text-xl font-bold tabular-nums text-slate-900">{item.value}</strong>
+              <span className="mt-3 inline-flex text-[11px] font-semibold uppercase tracking-[0.08em] text-primary-600">
+                {isMonthBookingsLoading ? 'Loading...' : 'View bookings →'}
               </span>
             </button>
           ) : (
-            <div key={item.label} className="rounded-md bg-[#171314] p-4">
-              <item.icon size={18} className="mb-3 text-blue-400" />
-              <p className="text-xs text-[#8fa0bd]">{item.label}</p>
-              <strong className="mt-2 block text-xl text-white">{item.value}</strong>
+            <div key={item.label} className={tileClassName}>
+              <item.icon size={18} className="mb-3 text-primary-600" />
+              <p className="text-xs text-slate-500">{item.label}</p>
+              <strong className="mt-1.5 block text-xl font-bold tabular-nums text-slate-900">{item.value}</strong>
             </div>
-          )
-        ))}
+          ),
+        )}
       </div>
 
-      <div className="mt-5 rounded-md border border-[#2d282b] bg-[#171314] p-4">
+      <div className="mt-4 rounded-xl border border-slate-200 p-4">
         <div className="mb-3 flex items-center justify-between text-sm">
-          <span className="font-semibold text-[#b4c5df]">Payment capture rate</span>
-          <strong className="text-white">{paymentCaptureRate}%</strong>
+          <span className="font-semibold text-slate-600">Payment capture rate</span>
+          <strong className="text-slate-900">{paymentCaptureRate}%</strong>
         </div>
-        <div className="h-2 overflow-hidden rounded-full bg-[#231f21]">
-          <span
-            className="block h-full rounded-full bg-emerald-500"
-            style={{ width: `${Math.min(paymentCaptureRate, 100)}%` }}
-          />
-        </div>
-        <p className="mt-3 text-xs text-[#8fa0bd]">
+        <ProgressBar value={paymentCaptureRate} className="bg-emerald-500" />
+        <p className="mt-3 text-xs text-slate-500">
           {totals.totalPayments ?? '0'} captured payments from {totals.totalTransactions ?? '0'} transactions.
         </p>
       </div>
+    </div>
+  )
+}
+
+function HeadlineStat({ label, value }) {
+  return (
+    <div className="min-w-0 rounded-xl border border-primary-100 bg-white/90 px-4 py-3 shadow-sm">
+      <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">{label}</p>
+      <strong className="mt-1 block truncate text-sm font-bold text-slate-900">{value}</strong>
     </div>
   )
 }
@@ -295,10 +285,7 @@ export default function Dashboard() {
 
   if (isLoading && !data) {
     return (
-      <FullPageLoader
-        message="Loading dashboard..."
-        subtext="Fetching booking, payment, trip, and package data."
-      />
+      <FullPageLoader message="Loading dashboard..." subtext="Fetching booking, payment, trip, and package data." />
     )
   }
 
@@ -345,80 +332,66 @@ export default function Dashboard() {
   }
 
   return (
-    <>
-      <main className="min-h-full bg-[#100d0e] px-4 py-5 text-white sm:px-6 sm:py-6 lg:px-8 lg:py-7">
-        <div className="mx-auto max-w-[1920px]">
-          <header className="mb-7 flex flex-col justify-between gap-4 xl:flex-row xl:items-end">
-            <div>
-              <div className="flex items-center gap-2">
-                <MapPinned size={21} className="text-[#4f83ff]" />
-                <h1 className="text-2xl font-bold leading-none text-white">{copy.pageTitle}</h1>
-              </div>
-              <p className="mt-3 text-sm text-[#b4c5df]">{copy.pageSubtitle}</p>
-            </div>
-
-            <div className="grid w-full grid-cols-1 gap-3 sm:grid-cols-3 xl:w-auto">
-              <div className="rounded-md border border-[#332d30] bg-[#231f21] px-4 py-3">
-                <p className="text-[11px] font-bold uppercase tracking-wide text-[#8fa0bd]">Monthly payments</p>
-                <strong className="mt-1 block text-sm text-white">{totals.monthlyPayments ?? 'BDT 0'}</strong>
-              </div>
-              <div className="rounded-md border border-[#332d30] bg-[#231f21] px-4 py-3">
-                <p className="text-[11px] font-bold uppercase tracking-wide text-[#8fa0bd]">Capture rate</p>
-                <strong className="mt-1 block text-sm text-white">{paymentCaptureRate}%</strong>
-              </div>
-              <div className="rounded-md border border-[#332d30] bg-[#231f21] px-4 py-3">
-                <p className="text-[11px] font-bold uppercase tracking-wide text-[#8fa0bd]">Trip sales</p>
-                <strong className="mt-1 block text-sm text-white">{totals.currentMonthTripSales ?? 'BDT 0'}</strong>
-              </div>
-            </div>
-          </header>
-
-          <section className="mb-7 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
-            {metrics.map((metric, index) => (
-              <MetricCard key={metric.id} metric={metric} index={index} />
-            ))}
-          </section>
-
-          <section className="mb-7 grid grid-cols-1 gap-7 xl:grid-cols-[1.15fr_0.85fr]">
-            <DashboardSection title="Current month trip sales" icon={<CircleDollarSign size={16} className="text-emerald-400" />}>
-              <TripSalesChart tripSales={tripSales} />
-            </DashboardSection>
-
-            <DashboardSection title="Trip origin performance" icon={<Route size={16} className="text-blue-400" />}>
-              <TripOriginList items={tripOrigins} isLoading={isLoading} />
-            </DashboardSection>
-          </section>
-
-          <section className="mb-7 grid grid-cols-1 gap-7 xl:grid-cols-[1fr_1fr]">
-            <DashboardSection
-              title="Package profit margin"
-              icon={<Package size={16} className="text-amber-400" />}
-              action={<span className="text-xs font-bold text-[#8fa0bd]">{totals.packageAverageMargin ?? '0%'} avg</span>}
-            >
-              <PackageMarginChart packageProfitMargin={packageProfitMargin} />
-            </DashboardSection>
-
-            <DashboardSection title="Payment method analysis" icon={<CreditCard size={16} className="text-cyan-400" />}>
-              <PaymentMethodList items={paymentMethods} isLoading={isLoading} />
-            </DashboardSection>
-          </section>
-
-          <section className="grid grid-cols-1 gap-7 xl:grid-cols-[1fr_0.7fr]">
-            <DashboardSection title="Operational inventory" icon={<Users size={16} className="text-blue-400" />}>
-              <SummaryGrid items={summaryStats} />
-            </DashboardSection>
-
-            <DashboardSection title="Booking pulse" icon={<BarChart3 size={16} className="text-emerald-400" />}>
-              <BookingPulse
-                isMonthBookingsLoading={monthBookingsState.isLoading}
-                onMonthBookingsClick={handleOpenMonthBookingsDrawer}
-                totals={totals}
-                paymentCaptureRate={paymentCaptureRate}
-              />
-            </DashboardSection>
-          </section>
+    <PageContainer>
+      <PageHeader icon={LayoutDashboard} eyebrow="Overview" title={copy.pageTitle} description={copy.pageSubtitle}>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 xl:max-w-3xl">
+          <HeadlineStat label="Monthly payments" value={totals.monthlyPayments ?? 'BDT 0'} />
+          <HeadlineStat label="Capture rate" value={`${paymentCaptureRate}%`} />
+          <HeadlineStat label="Trip sales" value={totals.currentMonthTripSales ?? 'BDT 0'} />
         </div>
-      </main>
+      </PageHeader>
+
+      <MetricGrid>
+        {metrics.map((metric, index) => (
+          <MetricCard
+            key={metric.id}
+            title={metric.label}
+            value={metric.value}
+            hint={metric.change}
+            icon={metricIcons[index] ?? BarChart3}
+            tone={metricTones[index] ?? 'blue'}
+          />
+        ))}
+      </MetricGrid>
+
+      <section className="grid grid-cols-1 gap-5 xl:grid-cols-[1.15fr_0.85fr]">
+        <DashboardSection title="Current month trip sales" icon={<CircleDollarSign className="text-emerald-600" />}>
+          <TripSalesChart tripSales={tripSales} />
+        </DashboardSection>
+
+        <DashboardSection title="Trip origin performance" icon={<Route className="text-primary-600" />}>
+          <TripOriginList items={tripOrigins} isLoading={isLoading} />
+        </DashboardSection>
+      </section>
+
+      <section className="grid grid-cols-1 gap-5 xl:grid-cols-2">
+        <DashboardSection
+          title="Package profit margin"
+          icon={<Package className="text-amber-600" />}
+          action={<SectionChip>{totals.packageAverageMargin ?? '0%'} avg</SectionChip>}
+        >
+          <PackageMarginChart packageProfitMargin={packageProfitMargin} />
+        </DashboardSection>
+
+        <DashboardSection title="Payment method analysis" icon={<CreditCard className="text-cyan-600" />}>
+          <PaymentMethodList items={paymentMethods} isLoading={isLoading} />
+        </DashboardSection>
+      </section>
+
+      <section className="grid grid-cols-1 gap-5 xl:grid-cols-[1fr_0.7fr]">
+        <DashboardSection title="Operational inventory" icon={<Users className="text-primary-600" />}>
+          <SummaryGrid items={summaryStats} />
+        </DashboardSection>
+
+        <DashboardSection title="Booking pulse" icon={<BarChart3 className="text-emerald-600" />}>
+          <BookingPulse
+            isMonthBookingsLoading={monthBookingsState.isLoading}
+            onMonthBookingsClick={handleOpenMonthBookingsDrawer}
+            totals={totals}
+            paymentCaptureRate={paymentCaptureRate}
+          />
+        </DashboardSection>
+      </section>
 
       {isMonthBookingsDrawerOpen ? (
         <CurrentMonthBookingsDrawer
@@ -431,6 +404,6 @@ export default function Dashboard() {
           summary={monthBookingsSummary}
         />
       ) : null}
-    </>
+    </PageContainer>
   )
 }

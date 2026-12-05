@@ -13,36 +13,39 @@ export default function useMonitoring() {
     lastUpdatedAt: null,
   })
 
-  const loadMonitoring = useCallback(async ({ silent = false } = {}) => {
-    if (!silent) {
-      setState((currentState) => ({
-        ...currentState,
-        error: '',
-        isLoading: true,
-      }))
-    }
-
-    try {
-      const data = await getMonitoringData()
-      setState({
-        data,
-        error: '',
-        isLoading: false,
-        lastUpdatedAt: new Date(),
-      })
-    } catch (error) {
-      const message = error.message || 'Unable to load monitoring data.'
-      setState((currentState) => ({
-        ...currentState,
-        error: message,
-        isLoading: false,
-      }))
-
+  const loadMonitoring = useCallback(
+    async ({ silent = false } = {}) => {
       if (!silent) {
-        toast.error(message)
+        setState((currentState) => ({
+          ...currentState,
+          error: '',
+          isLoading: true,
+        }))
       }
-    }
-  }, [toast])
+
+      try {
+        const data = await getMonitoringData()
+        setState({
+          data,
+          error: '',
+          isLoading: false,
+          lastUpdatedAt: new Date(),
+        })
+      } catch (error) {
+        const message = error.message || 'Unable to load monitoring data.'
+        setState((currentState) => ({
+          ...currentState,
+          error: message,
+          isLoading: false,
+        }))
+
+        if (!silent) {
+          toast.error(message)
+        }
+      }
+    },
+    [toast],
+  )
 
   useEffect(() => {
     loadMonitoring()

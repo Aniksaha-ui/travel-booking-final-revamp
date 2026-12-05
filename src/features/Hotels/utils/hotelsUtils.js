@@ -33,9 +33,7 @@ const formatDateLabel = (value) => {
 
 const splitList = (value) => {
   if (Array.isArray(value)) {
-    return value
-      .map((item) => normalizeText(item, ''))
-      .filter((item) => item && item !== '-')
+    return value.map((item) => normalizeText(item, '')).filter((item) => item && item !== '-')
   }
 
   if (typeof value === 'string') {
@@ -49,8 +47,7 @@ const splitList = (value) => {
 }
 
 const normalizePhoto = (item, index) => {
-  const url =
-    normalizeText(item?.url ?? item?.photo ?? item?.path ?? item, '')
+  const url = normalizeText(item?.url ?? item?.photo ?? item?.path ?? item, '')
 
   return {
     id: item?.id ?? `${url || 'hotel-photo'}-${index + 1}`,
@@ -87,9 +84,7 @@ const normalizeRoomPrice = (price = {}, index = 0) => {
   const seasonEndLabel = formatDateLabel(price.season_end ?? price.seasonEnd)
   const nightlyRate = toNumber(price.price_per_night ?? price.pricePerNight)
   const seasonLabel =
-    seasonStartLabel === '-' && seasonEndLabel === '-'
-      ? 'Open season'
-      : `${seasonStartLabel} to ${seasonEndLabel}`
+    seasonStartLabel === '-' && seasonEndLabel === '-' ? 'Open season' : `${seasonStartLabel} to ${seasonEndLabel}`
 
   return {
     hotelRoomId: normalizeText(price.hotel_room_id ?? price.hotelRoomId, ''),
@@ -143,9 +138,7 @@ const getPhotos = (item = {}) => {
       ? item.photos.split(',').map((photo) => photo.trim())
       : []
 
-  return rawPhotos
-    .map(normalizePhoto)
-    .filter((photo) => photo.url)
+  return rawPhotos.map(normalizePhoto).filter((photo) => photo.url)
 }
 
 export const normalizeHotel = (item = {}, index = 0, pagination = {}) => {
@@ -173,9 +166,10 @@ export const normalizeHotel = (item = {}, index = 0, pagination = {}) => {
     photoCount,
     photoCountLabel: `${photoCount} photo${photoCount === 1 ? '' : 's'}`,
     roomTypesCount: toNumber(item.rooms_count ?? item.room_types_count) || rooms.length,
-    roomTypesCountLabel: rooms.length || toNumber(item.rooms_count ?? item.room_types_count)
-      ? `${integerFormatter.format(toNumber(item.rooms_count ?? item.room_types_count) || rooms.length)} types`
-      : 'No room data',
+    roomTypesCountLabel:
+      rooms.length || toNumber(item.rooms_count ?? item.room_types_count)
+        ? `${integerFormatter.format(toNumber(item.rooms_count ?? item.room_types_count) || rooms.length)} types`
+        : 'No room data',
     rooms,
     serial,
     starRatingLabel: starRatingValue ? `${decimalFormatter.format(starRatingValue)} Star` : '-',
@@ -234,7 +228,12 @@ export const buildHotelFormState = (hotel = {}) => ({
   facilities: Array.isArray(hotel.facilitiesList) ? hotel.facilitiesList.join(', ') : '',
   location: hotel.location && hotel.location !== '-' ? hotel.location : '',
   name: hotel.name && hotel.name !== '-' ? hotel.name : '',
-  photos: Array.isArray(hotel.photos) ? hotel.photos.map((photo) => photo.url).filter(Boolean).join(', ') : '',
+  photos: Array.isArray(hotel.photos)
+    ? hotel.photos
+        .map((photo) => photo.url)
+        .filter(Boolean)
+        .join(', ')
+    : '',
   rooms: hotel.rooms?.length
     ? hotel.rooms.map((room) => ({
         amenities: room.amenities && room.amenities !== '-' ? room.amenities : room.amenitiesList.join(', '),
@@ -293,20 +292,11 @@ export const buildHotelFormData = (formState) => {
       }
 
       if (price.hotel_room_id || room.room_id) {
-        payload.append(
-          `rooms[${roomIndex}][prices][${priceIndex}][hotel_room_id]`,
-          price.hotel_room_id || room.room_id,
-        )
+        payload.append(`rooms[${roomIndex}][prices][${priceIndex}][hotel_room_id]`, price.hotel_room_id || room.room_id)
       }
 
-      payload.append(
-        `rooms[${roomIndex}][prices][${priceIndex}][season_start]`,
-        normalizeText(price.season_start, ''),
-      )
-      payload.append(
-        `rooms[${roomIndex}][prices][${priceIndex}][season_end]`,
-        normalizeText(price.season_end, ''),
-      )
+      payload.append(`rooms[${roomIndex}][prices][${priceIndex}][season_start]`, normalizeText(price.season_start, ''))
+      payload.append(`rooms[${roomIndex}][prices][${priceIndex}][season_end]`, normalizeText(price.season_end, ''))
       payload.append(
         `rooms[${roomIndex}][prices][${priceIndex}][price_per_night]`,
         normalizeText(price.price_per_night, '0'),

@@ -69,10 +69,7 @@ export const buildRouteWiseSalesSummary = (rows = []) => {
   const totalBookings = rows.reduce((sum, row) => sum + row.totalBookings, 0)
   const totalRevenue = rows.reduce((sum, row) => sum + row.totalRevenue, 0)
   const averageRevenuePerBooking = totalBookings ? totalRevenue / totalBookings : 0
-  const topRoute = rows.reduce(
-    (bestRow, row) => (row.totalRevenue > bestRow.totalRevenue ? row : bestRow),
-    rows[0],
-  )
+  const topRoute = rows.reduce((bestRow, row) => (row.totalRevenue > bestRow.totalRevenue ? row : bestRow), rows[0])
 
   return {
     averageRevenuePerBooking,

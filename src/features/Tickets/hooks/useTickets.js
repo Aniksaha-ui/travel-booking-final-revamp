@@ -39,10 +39,7 @@ export default function useTickets() {
     async (ticket, workflowKey, resolvedRemarks = '') => {
       const mutationPayload = buildTicketMutationPayload(workflowKey)
 
-      if (
-        ticket.status === mutationPayload.status &&
-        ticket.resolvedStatus === mutationPayload.resolvedStatus
-      ) {
+      if (ticket.status === mutationPayload.status && ticket.resolvedStatus === mutationPayload.resolvedStatus) {
         return true
       }
 
@@ -79,10 +76,7 @@ export default function useTickets() {
     [toast],
   )
 
-  const approveTicket = useCallback(
-    (ticket) => moveTicket(ticket, 'processing'),
-    [moveTicket],
-  )
+  const approveTicket = useCallback((ticket) => moveTicket(ticket, 'processing'), [moveTicket])
 
   const declineTicket = useCallback(
     (ticket, resolvedRemarks = '') => moveTicket(ticket, 'declined', resolvedRemarks),

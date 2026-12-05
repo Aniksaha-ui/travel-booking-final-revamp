@@ -90,4 +90,3 @@ export const BLOG_FORM_DEFAULT_VALUES = {
   status: 'draft',
   title: '',
 }
-

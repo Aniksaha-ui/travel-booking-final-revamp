@@ -1,76 +1,86 @@
-import { calculateBookingTotal } from "../utils/calculate"
+import { UsersRound } from 'lucide-react'
+import { StatusBadge } from '../../../components/ui/Badge'
+import { DrawerTable } from '../../../components/ui/DrawerTable'
+import { DrawerSection, RecordDrawer } from '../../../components/ui/RecordDrawer'
+import { calculateBookingTotal } from '../utils/calculate'
 
-export function TripUsersModal({ loading, onClose, trip, users }) {
+const formatNumber = (value) => new Intl.NumberFormat('en-US').format(Number(value) || 0)
+
+const countBookedSeats = (users = []) =>
+  users.reduce(
+    (totalSeats, user) =>
+      totalSeats +
+      String(user?.seat_ids ?? '')
+        .split(',')
+        .filter((seatId) => seatId.trim() !== '').length,
+    0,
+  )
+
+const userColumns = [
+  {
+    key: 'user',
+    label: 'Passenger',
+    primary: true,
+    render: (user) => (
+      <div className="min-w-0">
+        <p className="font-medium text-slate-900">{user.user_name ?? user.name ?? 'Guest User'}</p>
+        <p className="truncate text-xs text-slate-500">{user.user_email ?? user.email ?? '—'}</p>
+      </div>
+    ),
+  },
+  { key: 'seats', label: 'Seats', render: (user) => <span className="font-mono text-xs">{user.seat_ids ?? '—'}</span> },
+  { key: 'price', label: 'Price', align: 'right', render: (user) => `BDT ${formatNumber(user.price)}` },
+  {
+    key: 'total',
+    label: 'Total',
+    align: 'right',
+    render: (user) => (
+      <span className="font-semibold tabular-nums text-slate-900">
+        BDT {formatNumber(calculateBookingTotal(user.seat_ids, user.price))}
+      </span>
+    ),
+  },
+  {
+    key: 'status',
+    label: 'Status',
+    render: (user) => <StatusBadge status={user.booking_status ?? user.status ?? '—'} />,
+  },
+]
+
+/** Passengers booked on a trip and the value of their bookings. */
+export function TripUsersDrawer({ loading, onClose, trip, users }) {
   const totalRevenue = users.reduce((sum, user) => sum + calculateBookingTotal(user.seat_ids, user.price), 0)
 
   return (
-    <div className="crud-modal" role="dialog" aria-modal="true">
-      <button type="button" className="crud-modal__backdrop" aria-label="Close users" onClick={onClose} />
-      <section className="crud-modal__panel trip-summary-modal">
-        <header className="crud-modal__header">
-          <div>
-            <p className="crud-modal__eyebrow">Booked users</p>
-            <h2>{trip?.trip_name ?? 'Trip Users'}</h2>
-          </div>
-          <button type="button" onClick={onClose}>
-            Close
-          </button>
-        </header>
-
-        <div className="trip-summary-modal__body">
-          {loading ? (
-            <div className="trip-summary-empty">Loading trip users...</div>
-          ) : (
-            <>
-              <div className="trip-users-summary">
-                <article>
-                  <span>Total users</span>
-                  <strong>{users.length}</strong>
-                </article>
-                <article>
-                  <span>Total booking value</span>
-                  <strong>BDT {new Intl.NumberFormat('en-US').format(totalRevenue)}</strong>
-                </article>
-              </div>
-
-              <table className="trip-summary-table">
-                <thead>
-                  <tr>
-                    <th>User</th>
-                    <th>Email</th>
-                    <th>Seats</th>
-                    <th>Price</th>
-                    <th>Total</th>
-                    <th>Status</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {users.length ? (
-                    users.map((user, index) => {
-                      const rowTotal = calculateBookingTotal(user.seat_ids, user.price)
-
-                      return (
-                        <tr key={user.booking_id ?? user.id ?? index}>
-                          <td>{user.user_name ?? user.name ?? 'Guest User'}</td>
-                          <td>{user.user_email ?? user.email ?? '-'}</td>
-                          <td>{user.seat_ids ?? '-'}</td>
-                          <td>BDT {user.price ?? 0}</td>
-                          <td>BDT {new Intl.NumberFormat('en-US').format(rowTotal)}</td>
-                          <td>{user.booking_status ?? user.status ?? '-'}</td>
-                        </tr>
-                      )
-                    })
-                  ) : (
-                    <tr>
-                      <td colSpan={6}>No users found for this trip.</td>
-                    </tr>
-                  )}
-                </tbody>
-              </table>
-            </>
-          )}
-        </div>
-      </section>
-    </div>
+    <RecordDrawer
+      open
+      onClose={onClose}
+      eyebrow="Booked passengers"
+      title={trip?.trip_name ?? 'Trip users'}
+      recordId={trip?.id ? `TRP #${trip.id}` : undefined}
+      isLoading={loading}
+      loadingText="Loading trip users..."
+      hero={{
+        icon: UsersRound,
+        tone: 'emerald',
+        overline: 'Total booking value',
+        value: `BDT ${formatNumber(totalRevenue)}`,
+        valueClassName: 'tabular-nums text-emerald-700',
+        meta: 'Passenger-level bookings, seat assignments, and collected value for this trip.',
+        stats: [
+          { label: 'Passengers', value: users.length },
+          { label: 'Booked seats', value: countBookedSeats(users) },
+        ],
+      }}
+    >
+      <DrawerSection title="Passengers" icon={UsersRound}>
+        <DrawerTable
+          columns={userColumns}
+          rows={users}
+          getRowKey={(user, index) => user.booking_id ?? user.id ?? index}
+          emptyMessage="No users found for this trip."
+        />
+      </DrawerSection>
+    </RecordDrawer>
   )
 }

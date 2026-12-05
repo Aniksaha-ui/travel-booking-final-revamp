@@ -58,7 +58,7 @@ const resolvePaymentMethodMeta = (value) => {
     return {
       key: 'unknown',
       label: '-',
-      toneClassName: 'border-slate-500/20 bg-slate-500/10 text-slate-200',
+      toneClassName: 'border-slate-200 bg-slate-100 text-slate-700',
     }
   }
 
@@ -66,7 +66,7 @@ const resolvePaymentMethodMeta = (value) => {
     return {
       key: 'bkash',
       label: 'Bkash',
-      toneClassName: 'border-pink-500/20 bg-pink-500/10 text-pink-200',
+      toneClassName: 'border-pink-200 bg-pink-50 text-pink-600',
     }
   }
 
@@ -74,7 +74,7 @@ const resolvePaymentMethodMeta = (value) => {
     return {
       key: 'nagad',
       label: 'Nagad',
-      toneClassName: 'border-orange-500/20 bg-orange-500/10 text-orange-200',
+      toneClassName: 'border-orange-200 bg-orange-50 text-orange-700',
     }
   }
 
@@ -82,7 +82,7 @@ const resolvePaymentMethodMeta = (value) => {
     return {
       key: 'rocket',
       label: 'Rocket',
-      toneClassName: 'border-fuchsia-500/20 bg-fuchsia-500/10 text-fuchsia-200',
+      toneClassName: 'border-fuchsia-200 bg-fuchsia-50 text-fuchsia-600',
     }
   }
 
@@ -95,7 +95,7 @@ const resolvePaymentMethodMeta = (value) => {
     return {
       key: 'card',
       label: toTitleCase(rawValue),
-      toneClassName: 'border-blue-500/20 bg-blue-500/10 text-blue-200',
+      toneClassName: 'border-primary-200 bg-primary-50 text-primary-600',
     }
   }
 
@@ -103,7 +103,7 @@ const resolvePaymentMethodMeta = (value) => {
     return {
       key: 'bank',
       label: toTitleCase(rawValue),
-      toneClassName: 'border-cyan-500/20 bg-cyan-500/10 text-cyan-200',
+      toneClassName: 'border-cyan-200 bg-cyan-50 text-cyan-600',
     }
   }
 
@@ -111,14 +111,14 @@ const resolvePaymentMethodMeta = (value) => {
     return {
       key: 'cash',
       label: 'Cash',
-      toneClassName: 'border-emerald-500/20 bg-emerald-500/10 text-emerald-200',
+      toneClassName: 'border-emerald-200 bg-emerald-50 text-emerald-600',
     }
   }
 
   return {
     key: toKey(rawValue) || 'other',
     label: toTitleCase(rawValue),
-    toneClassName: 'border-slate-500/20 bg-slate-500/10 text-slate-200',
+    toneClassName: 'border-slate-200 bg-slate-100 text-slate-700',
   }
 }
 
@@ -130,7 +130,7 @@ const resolveSettlementStatus = (value) => {
     return {
       key: 'unknown',
       label: 'Unknown',
-      toneClassName: 'border-slate-500/20 bg-slate-500/10 text-slate-200',
+      toneClassName: 'border-slate-200 bg-slate-100 text-slate-700',
     }
   }
 
@@ -142,7 +142,7 @@ const resolveSettlementStatus = (value) => {
     return {
       key: 'settled',
       label: toTitleCase(rawValue),
-      toneClassName: 'border-emerald-500/20 bg-emerald-500/10 text-emerald-200',
+      toneClassName: 'border-emerald-200 bg-emerald-50 text-emerald-600',
     }
   }
 
@@ -150,7 +150,7 @@ const resolveSettlementStatus = (value) => {
     return {
       key: 'partial',
       label: toTitleCase(rawValue),
-      toneClassName: 'border-cyan-500/20 bg-cyan-500/10 text-cyan-200',
+      toneClassName: 'border-cyan-200 bg-cyan-50 text-cyan-600',
     }
   }
 
@@ -158,7 +158,7 @@ const resolveSettlementStatus = (value) => {
     return {
       key: 'pending',
       label: toTitleCase(rawValue),
-      toneClassName: 'border-amber-500/20 bg-amber-500/10 text-amber-200',
+      toneClassName: 'border-amber-200 bg-amber-50 text-amber-700',
     }
   }
 
@@ -166,14 +166,14 @@ const resolveSettlementStatus = (value) => {
     return {
       key: 'failed',
       label: toTitleCase(rawValue),
-      toneClassName: 'border-rose-500/20 bg-rose-500/10 text-rose-200',
+      toneClassName: 'border-rose-200 bg-rose-50 text-rose-600',
     }
   }
 
   return {
     key: toKey(rawValue) || 'unknown',
     label: toTitleCase(rawValue),
-    toneClassName: 'border-slate-500/20 bg-slate-500/10 text-slate-200',
+    toneClassName: 'border-slate-200 bg-slate-100 text-slate-700',
   }
 }
 
@@ -250,7 +250,9 @@ export const buildTransactionMetrics = (rows = []) => {
       return collection
     }, {}),
   )
-    .sort((firstItem, secondItem) => secondItem.count - firstItem.count || secondItem.totalAmount - firstItem.totalAmount)
+    .sort(
+      (firstItem, secondItem) => secondItem.count - firstItem.count || secondItem.totalAmount - firstItem.totalAmount,
+    )
     .map((item) => ({
       ...item,
       amountLabel: formatCurrency(item.totalAmount),
@@ -299,4 +301,3 @@ export const buildTransactionMetrics = (rows = []) => {
     totalTransactionsLabel: formatCompactCount(totalTransactions),
   }
 }
-

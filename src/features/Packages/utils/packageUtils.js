@@ -105,7 +105,8 @@ export const normalizePackageListItem = (item, index = 0, pagination = {}) => {
     includesMeal: toBooleanFlag(item.includes_meal),
     name: normalizeText(item.name ?? item.package_name, `Package ${index + 1}`),
     pricingCount: pricing.length || toNumber(item.pricing_count),
-    pricingCountLabel: pricing.length || item.pricing_count ? `${pricing.length || item.pricing_count} tiers` : 'Not listed',
+    pricingCountLabel:
+      pricing.length || item.pricing_count ? `${pricing.length || item.pricing_count} tiers` : 'Not listed',
     serial: serialSeed + index,
     tripId: item.trip_id ?? item.trip?.id ?? '',
     tripName: normalizeText(item.trip_name ?? item.trip?.trip_name, 'No trip assigned'),
@@ -153,9 +154,7 @@ export const buildPackageMetrics = (packages = []) => {
   const withHotel = packages.filter((item) => item.includesHotel).length
   const withVehicle = packages.filter((item) => item.includesBus).length
   const uniqueTrips = new Set(
-    packages
-      .map((item) => item.tripName)
-      .filter((tripName) => tripName && tripName !== 'No trip assigned'),
+    packages.map((item) => item.tripName).filter((tripName) => tripName && tripName !== 'No trip assigned'),
   ).size
   const guidedPackages = packages.filter((item) => item.guideName && item.guideName !== 'Unassigned').length
 
@@ -252,8 +251,7 @@ export const toPackageFormData = (values) => {
 
 const getNormalizedOptionId = (option = {}) => option.id ?? option.user_id ?? option.guide_id ?? option.trip_id ?? ''
 
-const getNormalizedOptionName = (option = {}) =>
-  normalizeText(option.name ?? option.guide_name ?? option.trip_name, '')
+const getNormalizedOptionName = (option = {}) => normalizeText(option.name ?? option.guide_name ?? option.trip_name, '')
 
 export const resolveDropdownOptionId = (options = [], value) => {
   const normalizedValue = normalizeText(value, '')

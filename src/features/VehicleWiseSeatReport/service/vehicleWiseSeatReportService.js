@@ -1,10 +1,6 @@
 import { API_URLS } from '../../../constants/apiUrls'
 import { apiRequest } from '../../../services/apiClient'
-import {
-  buildQueryPath,
-  unwrapCollection,
-  unwrapResponseData,
-} from '../../../services/resourceApi'
+import { buildQueryPath, unwrapCollection, unwrapResponseData } from '../../../services/resourceApi'
 import {
   buildVehicleSeatLayoutSummary,
   buildVehicleWiseSeatSummary,
@@ -27,13 +23,9 @@ export const emptyVehicleWiseSeatReportData = {
 }
 
 export const getVehicleWiseSeatReport = async ({ page = 1, search = '' } = {}) => {
-  const payload = await apiRequest(
-    buildQueryPath(API_URLS.reports.vehicleWiseSeatTotal, { page, search }),
-  )
+  const payload = await apiRequest(buildQueryPath(API_URLS.reports.vehicleWiseSeatTotal, { page, search }))
   const collection = unwrapCollection(payload, 'Unable to load vehicle wise seat report.')
-  const rows = collection.rows.map((item, index) =>
-    normalizeVehicleWiseSeatRow(item, index, collection.pagination),
-  )
+  const rows = collection.rows.map((item, index) => normalizeVehicleWiseSeatRow(item, index, collection.pagination))
 
   return {
     pagination: collection.pagination,

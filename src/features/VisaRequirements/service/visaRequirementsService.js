@@ -8,6 +8,9 @@ export const visaRequirementsApi = createResourceApi({
 })
 
 export const fetchVisaRequirementById = async (id) =>
-  unwrapResponseData(await apiRequest(API_URLS.resources.visaRequirementById(id)), 'Unable to load visa requirement details.') ?? {}
+  unwrapResponseData(
+    await apiRequest(API_URLS.resources.visaRequirementById(id)),
+    'Unable to load visa requirement details.',
+  ) ?? {}
 
 export const fetchVisaTypeOptions = () => fetchDropdown(API_URLS.resources.visaTypes)

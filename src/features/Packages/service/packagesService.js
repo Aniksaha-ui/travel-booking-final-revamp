@@ -12,11 +12,7 @@ const defaultPagination = {
 
 const ensureSuccessfulPayload = (payload, fallbackMessage) => {
   const executionStatus =
-    payload?.status ??
-    payload?.isExecute ??
-    payload?.isExecture ??
-    payload?.data?.status ??
-    payload?.data?.data?.status
+    payload?.status ?? payload?.isExecute ?? payload?.isExecture ?? payload?.data?.status ?? payload?.data?.data?.status
 
   if (executionStatus === false) {
     throw new Error(payload?.message || fallbackMessage)
@@ -72,8 +68,7 @@ const normalizePagination = (meta, fallbackCount = 0) => ({
   total: Number(meta?.total) || fallbackCount,
 })
 
-const extractDetailsPayload = (payload) =>
-  payload?.data?.data ?? payload?.data ?? payload
+const extractDetailsPayload = (payload) => payload?.data?.data ?? payload?.data ?? payload
 
 const extractDropdownItems = (payload) => {
   if (Array.isArray(payload?.data)) {

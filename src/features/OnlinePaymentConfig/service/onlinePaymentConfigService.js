@@ -12,11 +12,7 @@ const defaultPagination = {
 
 const ensureOnlinePaymentPayload = (payload, fallbackMessage) => {
   const executionStatus =
-    payload?.status ??
-    payload?.isExecute ??
-    payload?.isExecture ??
-    payload?.data?.status ??
-    payload?.data?.data?.status
+    payload?.status ?? payload?.isExecute ?? payload?.isExecture ?? payload?.data?.status ?? payload?.data?.data?.status
 
   if (executionStatus === false || payload?.data === false || payload?.data?.data === false) {
     throw new Error(payload?.message || fallbackMessage)
@@ -73,11 +69,7 @@ const normalizePagination = (meta, fallbackCount = 0) => ({
 })
 
 const extractConfigurationRecord = (payload) =>
-  payload?.data?.data ??
-  payload?.data ??
-  payload?.configuration ??
-  payload ??
-  {}
+  payload?.data?.data ?? payload?.data ?? payload?.configuration ?? payload ?? {}
 
 export const getOnlinePaymentConfigurations = async ({ page = 1, search = '' } = {}) => {
   const query = search ? `&search=${encodeURIComponent(search)}` : ''
@@ -125,4 +117,3 @@ export const emptyOnlinePaymentConfigurationsCollection = {
   pagination: defaultPagination,
   rows: [],
 }
-

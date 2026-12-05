@@ -10,18 +10,18 @@ export const visaCountriesColumns = [
     label: 'Name',
     render: (item) => (
       <div className="space-y-2">
-        <div className="font-semibold text-white">{item.name}</div>
+        <div className="font-semibold text-slate-900">{item.name}</div>
         <div className="flex flex-wrap items-center gap-2">
           <span
             className={`inline-flex rounded-full border px-2 py-1 text-[10px] font-bold uppercase tracking-[0.08em] ${
               item.isPopular
-                ? 'border-blue-500/20 bg-blue-500/10 text-blue-200'
-                : 'border-slate-500/20 bg-slate-500/10 text-slate-300'
+                ? 'border-primary-200 bg-primary-50 text-primary-600'
+                : 'border-slate-200 bg-slate-100 text-slate-600'
             }`}
           >
             {item.isPopular ? 'Popular' : 'Standard'}
           </span>
-          {item.flag ? <span className="text-xs text-[#8fa0bd]">Flag linked</span> : null}
+          {item.flag ? <span className="text-xs text-slate-500">Flag linked</span> : null}
         </div>
       </div>
     ),
@@ -52,8 +52,8 @@ export const visaCountriesColumns = [
       <span
         className={`inline-flex min-w-[86px] justify-center rounded-full border px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.08em] ${
           item.isActive
-            ? 'border-emerald-500/20 bg-emerald-500/10 text-emerald-200'
-            : 'border-rose-500/20 bg-rose-500/10 text-rose-200'
+            ? 'border-emerald-200 bg-emerald-50 text-emerald-600'
+            : 'border-rose-200 bg-rose-50 text-rose-600'
         }`}
       >
         {item.statusLabel}

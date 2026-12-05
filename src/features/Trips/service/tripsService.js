@@ -13,16 +13,18 @@ export const fetchTripSummary = async (tripId) => {
     body: JSON.stringify({ trip_id: tripId }),
   })
 
-  return unwrapResponseData(response, 'Unable to load trip summary.') ?? {
-    tripSummaries: [],
-    seat_layout: [],
-  }
+  return (
+    unwrapResponseData(response, 'Unable to load trip summary.') ?? {
+      tripSummaries: [],
+      seat_layout: [],
+    }
+  )
 }
 
 export const fetchTripUsers = async (tripId) => {
   const response = await apiRequest(`${API_URLS.resources.tripUsers}/${tripId}`)
   const data = unwrapResponseData(response, 'Unable to load trip users.')
-  return Array.isArray(data) ? data : data?.data ?? []
+  return Array.isArray(data) ? data : (data?.data ?? [])
 }
 
 export const fetchTripById = async (tripId) => {
@@ -31,4 +33,7 @@ export const fetchTripById = async (tripId) => {
 }
 
 export const markTripCompleted = async (tripId) =>
-  assertSuccessfulExecution(await apiRequest(`${API_URLS.resources.trips}/${tripId}`), 'Unable to mark trip as completed.')
+  assertSuccessfulExecution(
+    await apiRequest(`${API_URLS.resources.trips}/${tripId}`),
+    'Unable to mark trip as completed.',
+  )

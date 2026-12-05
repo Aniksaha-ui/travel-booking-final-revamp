@@ -1,16 +1,7 @@
 import { CheckCheck, ClipboardList, KanbanSquare, ShieldAlert } from 'lucide-react'
 import { useMemo } from 'react'
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  Cell,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from 'recharts'
-import { DashboardMetricCard } from '../../../components/ui/DashboardMetricCard'
+import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
+import { DashboardMetricCard, MetricGrid } from '../../../components/ui'
 import { DashboardSection } from '../../../components/ui/DashboardSection'
 import { buildTicketMetrics, formatCompactCount } from '../utils/ticketUtils'
 
@@ -20,11 +11,11 @@ function TicketStatusTooltip({ active, payload, label }) {
   }
 
   return (
-    <div className="min-w-[160px] rounded-lg border border-[#332d30] bg-[#171314] px-4 py-3 text-xs shadow-2xl">
-      <p className="mb-2 font-bold text-white">{label}</p>
+    <div className="min-w-[160px] rounded-lg border border-slate-200 bg-white px-4 py-3 text-xs shadow-2xl">
+      <p className="mb-2 font-bold text-slate-900">{label}</p>
       <div className="flex items-center justify-between gap-3">
-        <span className="text-[#b4c5df]">Tickets</span>
-        <span className="font-semibold text-white">{payload[0].value}</span>
+        <span className="text-slate-600">Tickets</span>
+        <span className="font-semibold text-slate-900">{payload[0].value}</span>
       </div>
     </div>
   )
@@ -32,15 +23,11 @@ function TicketStatusTooltip({ active, payload, label }) {
 
 function SnapshotRow({ eyebrow, value, tone = 'neutral' }) {
   const toneClassName =
-    tone === 'positive'
-      ? 'text-emerald-300'
-      : tone === 'negative'
-        ? 'text-rose-300'
-        : 'text-white'
+    tone === 'positive' ? 'text-emerald-600' : tone === 'negative' ? 'text-rose-600' : 'text-slate-900'
 
   return (
-    <article className="border-b border-[#2d282b] px-5 py-4 last:border-b-0">
-      <p className="text-[11px] font-bold uppercase text-[#7ea1ff]">{eyebrow}</p>
+    <article className="border-b border-slate-200 px-5 py-4 last:border-b-0">
+      <p className="text-[11px] font-bold uppercase text-primary-600">{eyebrow}</p>
       <p className={`mt-2 text-sm font-semibold ${toneClassName}`}>{value}</p>
     </article>
   )
@@ -48,7 +35,7 @@ function SnapshotRow({ eyebrow, value, tone = 'neutral' }) {
 
 function EmptyState({ message }) {
   return (
-    <div className="flex min-h-[220px] items-center justify-center px-5 py-8 text-center text-sm font-medium text-[#8fa0bd]">
+    <div className="flex min-h-[220px] items-center justify-center px-5 py-8 text-center text-sm font-medium text-slate-500">
       {message}
     </div>
   )
@@ -86,7 +73,7 @@ export function TicketManagementOverview({ isLoading, tickets }) {
 
   return (
     <>
-      <section className="mb-5 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
+      <MetricGrid>
         {summaryItems.map((item) => (
           <DashboardMetricCard
             key={item.label}
@@ -96,18 +83,18 @@ export function TicketManagementOverview({ isLoading, tickets }) {
             value={item.value}
           />
         ))}
-      </section>
+      </MetricGrid>
 
       <section className="mb-6 grid gap-4 xl:grid-cols-[minmax(0,1.7fr)_minmax(320px,0.95fr)]">
         <DashboardSection
           title="Ticket Status Distribution"
-          icon={<KanbanSquare size={16} className="text-blue-400" />}
+          icon={<KanbanSquare size={16} className="text-primary-600" />}
           action={
-            <span className="rounded-full border border-[#332d30] bg-[#171314] px-2.5 py-1 text-[11px] font-bold text-[#9fb2d0]">
+            <span className="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-bold text-slate-500">
               {metrics.totalTickets} total
             </span>
           }
-          bodyClassName="border-t border-[#2d282b] p-5"
+          bodyClassName="border-t border-slate-200 p-5"
         >
           {isLoading ? (
             <EmptyState message="Loading ticket summary..." />
@@ -115,21 +102,16 @@ export function TicketManagementOverview({ isLoading, tickets }) {
             <div className="h-[320px] w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={metrics.chartItems} margin={{ top: 12, right: 12, left: 0, bottom: 0 }}>
-                  <CartesianGrid stroke="#2d282b" strokeDasharray="3 3" vertical={false} />
-                  <XAxis
-                    axisLine={false}
-                    dataKey="key"
-                    tick={{ fill: '#8fa0bd', fontSize: 11 }}
-                    tickLine={false}
-                  />
+                  <CartesianGrid stroke="#e2e8f0" strokeDasharray="3 3" vertical={false} />
+                  <XAxis axisLine={false} dataKey="key" tick={{ fill: '#64748b', fontSize: 11 }} tickLine={false} />
                   <YAxis
                     allowDecimals={false}
                     axisLine={false}
-                    tick={{ fill: '#8fa0bd', fontSize: 11 }}
+                    tick={{ fill: '#64748b', fontSize: 11 }}
                     tickLine={false}
                     width={36}
                   />
-                  <Tooltip cursor={{ fill: 'rgb(255 255 255 / 0.03)' }} content={<TicketStatusTooltip />} />
+                  <Tooltip cursor={{ fill: 'rgb(15 23 42 / 0.04)' }} content={<TicketStatusTooltip />} />
                   <Bar dataKey="total" radius={[8, 8, 0, 0]}>
                     {metrics.chartItems.map((item) => (
                       <Cell key={item.key} fill={item.fill} />
@@ -145,8 +127,8 @@ export function TicketManagementOverview({ isLoading, tickets }) {
 
         <DashboardSection
           title="Operations Snapshot"
-          icon={<ClipboardList size={16} className="text-cyan-400" />}
-          bodyClassName="border-t border-[#2d282b]"
+          icon={<ClipboardList size={16} className="text-cyan-600" />}
+          bodyClassName="border-t border-slate-200"
         >
           {isLoading ? (
             <EmptyState message="Preparing the latest queue snapshot..." />

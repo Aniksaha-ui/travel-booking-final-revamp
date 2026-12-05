@@ -1,5 +1,3 @@
-
-
 export const calculateBookingTotal = (seatIds, price) => {
   if (!seatIds) {
     return 0

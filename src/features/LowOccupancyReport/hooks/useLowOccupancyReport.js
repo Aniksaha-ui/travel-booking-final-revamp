@@ -1,9 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useToast } from '../../../components/common/Toaster'
-import {
-  emptyLowOccupancyReportData,
-  getLowOccupancyReport,
-} from '../service/lowOccupancyReportService'
+import { emptyLowOccupancyReportData, getLowOccupancyReport } from '../service/lowOccupancyReportService'
 
 export default function useLowOccupancyReport() {
   const toast = useToast()

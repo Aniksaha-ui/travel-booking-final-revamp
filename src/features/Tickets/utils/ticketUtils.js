@@ -132,7 +132,7 @@ export const normalizeTicket = (item, index = 0) => {
     workflowLabel:
       workflowKey === 'pendingApproval'
         ? 'Pending Approval'
-        : boardColumn?.title ?? TICKET_MAIN_STATUS_LABELS[status] ?? 'Unknown',
+        : (boardColumn?.title ?? TICKET_MAIN_STATUS_LABELS[status] ?? 'Unknown'),
     resolvedRemarks: normalizeText(item.resolved_remarks ?? item.resolvedRemarks, ''),
     attachment,
     attachmentUrl: buildTicketAttachmentUrl(attachment),
@@ -226,22 +226,22 @@ export const buildTicketMetrics = (tickets) => {
       {
         key: 'Pending',
         total: pendingTickets.length,
-        fill: '#f59e0b',
+        fill: '#d97706',
       },
       {
         key: 'Processing',
         total: processingTickets.length,
-        fill: '#60a5fa',
+        fill: '#6c93ce',
       },
       {
         key: 'Closed',
         total: closedTickets.length,
-        fill: '#10b981',
+        fill: '#059669',
       },
       {
         key: 'Declined',
         total: declinedTickets.length,
-        fill: '#fb7185',
+        fill: '#e11d48',
       },
     ],
   }
@@ -264,19 +264,18 @@ export const buildTicketMutationPayload = (workflowKey) => {
 
 export const getTicketStatusTone = (ticket) => {
   if (ticket.workflowKey === 'processing') {
-    return 'border-blue-500/20 bg-blue-500/10 text-blue-200'
+    return 'border-primary-200 bg-primary-50 text-primary-600'
   }
 
   if (ticket.workflowKey === 'closed') {
-    return 'border-emerald-500/20 bg-emerald-500/10 text-emerald-200'
+    return 'border-emerald-200 bg-emerald-50 text-emerald-600'
   }
 
   if (ticket.workflowKey === 'declined') {
-    return 'border-rose-500/20 bg-rose-500/10 text-rose-200'
+    return 'border-rose-200 bg-rose-50 text-rose-600'
   }
 
-  return 'border-amber-500/20 bg-amber-500/10 text-amber-100'
+  return 'border-amber-200 bg-amber-50 text-amber-700'
 }
 
 export const isPendingApprovalTicket = (ticket) => ticket.workflowKey === 'pendingApproval'
-

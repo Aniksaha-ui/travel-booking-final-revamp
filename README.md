@@ -1,16 +1,78 @@
-# React + Vite
+# Travel Booking Admin Panel
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Admin workspace for travel operations: bookings, tickets, refunds, transactions, routes, vehicles, seats and trips,
+packages, hotels, visa processing, guide costing, customers, and a reports hub.
 
-Currently, two official plugins are available:
+Built with React 19, Vite, Tailwind CSS v4, React Router 7, React Hook Form and Recharts.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Getting started
 
-## React Compiler
+```bash
+npm install
+# configure VITE_BASE_URL and VITE_IMAGE_URL in .env
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Script                 | Purpose                             |
+| ---------------------- | ----------------------------------- |
+| `npm run dev`          | Start the Vite dev server           |
+| `npm run build`        | Production build into `dist/`       |
+| `npm run preview`      | Serve the production build          |
+| `npm run lint`         | ESLint (React hooks + fast refresh) |
+| `npm run format`       | Format `src/` with Prettier         |
+| `npm run format:check` | Verify formatting (CI)              |
 
-## Expanding the ESLint configuration
+## Project structure
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```
+src/
+  App.jsx                 Providers (router, toasts, auth) + routes
+  routes/                 Route table (routeConfig.js), guards, 404 page
+  layout/                 App shell: Sidebar, Header, MobileBottomNavigation, navigation helpers
+  components/
+    ui/                   Design system (import from 'components/ui')
+    crud/                 ResourceCrudPage – generic list + form + delete flow
+    common/               Toast provider, route loader
+  features/<Feature>/     page/, component/, hooks/, service/, utils/, constants/
+  contexts/               AuthContext (session + API-driven menu)
+  services/               fetch-based API client
+  index.css               Design tokens, base styles, shared primitives
+  App.css                 Feature BEM blocks (in the `components` cascade layer)
+```
+
+Navigation is driven by the `/admin/menu` API. A menu item appears in the sidebar, header search and phone tab
+bar only when its path resolves through `getSupportedRoute` and is registered in `routes/routeConfig.js`.
+
+## Design system
+
+The UI follows the Life Dashboard design language: white surfaces on a `slate-50` canvas, slate typography, a single
+primary accent (`primary-600 #295cab`), soft-gradient page headers, outlined form fields, and phone-first patterns
+(swipeable KPI cards, card lists instead of wide tables, bottom tab bar).
+
+Use the shared components instead of hand-rolled markup:
+
+| Component                                      | Use for                                                           |
+| ---------------------------------------------- | ----------------------------------------------------------------- |
+| `PageContainer`                                | Page wrapper; owns vertical spacing                               |
+| `PageHeader`, `PageHeaderMeta`, `PageBackLink` | Page hero with eyebrow, title, description, meta, actions         |
+| `MetricGrid`, `MetricCard`                     | KPI rows (swipe on phones, 2 → 4 columns on desktop)              |
+| `DashboardSection`, `SectionChip`              | Titled cards for charts and summaries                             |
+| `AdminDataTable`                               | Server-paginated tables with search, columns, phone cards         |
+| `FilterPanel`, `FilterChips`, `SearchField`    | Filter bars and segmented filters                                 |
+| `FormSection`, `FormActions`, `PreviewField`   | Full-page forms and live previews                                 |
+| `OutlinedField` + `outlinedControlClass`       | Inputs/selects/textareas with the label on the border             |
+| `RecordDrawer`, `DrawerHero`, `DrawerSection`  | Record details in a side drawer (hero, sections, footer)          |
+| `DetailsGrid`, `DetailsCard`, `DrawerTable`    | Two-column detail rows; drawer tables that become phone cards     |
+| `Drawer`, `Modal`, `ConfirmDialog`             | Overlays: drawers for details, modals for forms and confirmations |
+| `Button`, `Badge`, `StatusBadge`, `Alert`      | Actions, status pills, inline request errors                      |
+| `Loader`, `PageLoadingState`, `EmptyState`     | Loading and empty states                                          |
+| `ChartTooltip`, `chartTheme`                   | Recharts styling (grid, axis ticks, series palette)               |
+
+Conventions:
+
+- Colors come from Tailwind tokens (`slate-*`, `primary-*`, semantic `emerald/amber/rose`); avoid arbitrary hex classes.
+- Cards use `rounded-xl border border-slate-200 bg-white shadow-sm`; page heroes use `rounded-2xl`.
+- Put the primary create action in the page header, not in the table toolbar.
+- Route-level forms render inside `PageContainer` with a `PageHeader` back link.
+- Record details open in a `RecordDrawer` (never a modal); create/edit forms use `Modal`.
+- Printable documents inside a drawer use the `invoice-document` class; the print stylesheet prints only that sheet.

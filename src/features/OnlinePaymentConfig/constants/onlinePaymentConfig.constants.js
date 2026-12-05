@@ -26,4 +26,3 @@ export const ONLINE_PAYMENT_CONFIG_EMPTY_STATE = {
   noConfigurations: 'No payment configurations found.',
   noPaymentFor: 'No payment flow selected',
 }
-
