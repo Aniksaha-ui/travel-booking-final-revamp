@@ -9,7 +9,8 @@ import { getPackageFeedback } from '../service/guidePackagesService'
 
 export default function GuidePackageFeedbackPage() {
   const { id } = useParams()
-  const load = useCallback((options) => getPackageFeedback(id, options), [id])
+  const isVisa = id === 'visa'
+  const load = useCallback((options) => getPackageFeedback(isVisa ? undefined : id, options), [id, isVisa])
   const state = useGuideCollection(load, 'Unable to load package feedback.')
 
   const columns = [
@@ -38,8 +39,8 @@ export default function GuidePackageFeedbackPage() {
       <PageHeader
         icon={MessageSquareText}
         eyebrow="Guide workspace"
-        title="Package Feedback"
-        description="Read traveller ratings and feedback for this assigned package."
+        title={isVisa ? 'Visa Feedback' : 'Package Feedback'}
+        description={`Read traveller ratings and feedback for ${isVisa ? 'the visas you processed' : 'this assigned package'}.`}
         backTo={APP_ROUTES.guidePackages}
         backLabel="Assigned packages"
       />

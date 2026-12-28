@@ -34,6 +34,11 @@ export default function GuidePackagesPage() {
         eyebrow="Guide workspace"
         title="My Assigned Packages"
         description="Review your assigned trips, record expenses, and read traveller feedback from one place."
+        actions={
+          <Button variant="soft" icon={MessageSquareText} onClick={() => navigate('/guide/my-feedback/visa')}>
+            Visa feedback
+          </Button>
+        }
       />
 
       <AdminDataTable

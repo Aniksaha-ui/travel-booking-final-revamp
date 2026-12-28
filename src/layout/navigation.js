@@ -72,6 +72,7 @@ const DYNAMIC_TITLES = [
   [/^\/admin\/packages\/(add|update\/[^/]+)$/, 'Package Form'],
   [/^\/admin\/packages\/[^/]+$/, 'Package Details'],
   [/^\/guide\/my-packageCosting\//, 'Package Costing'],
+  [/^\/guide\/my-feedback\/visa$/, 'Visa Feedback'],
   [/^\/guide\/my-feedback\//, 'Package Feedback'],
 ]
 

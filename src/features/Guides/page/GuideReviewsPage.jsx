@@ -13,7 +13,12 @@ const reviewColumns = [
     width: '180px',
     render: (row) => <span className="font-semibold text-slate-900">{row.guide_name}</span>,
   },
-  { id: 'package_name', label: 'Package', width: '200px', render: (row) => row.package_name || 'Deleted package' },
+  {
+    id: 'package_name',
+    label: 'Package',
+    width: '200px',
+    render: (row) => row.package_name || (row.visa_application_id ? 'Visa processing' : 'Deleted package'),
+  },
   {
     id: 'rating',
     label: 'Rating',
@@ -25,7 +30,14 @@ const reviewColumns = [
       </span>
     ),
   },
-  { id: 'feedback', label: 'Feedback', width: '380px', className: 'whitespace-pre-line' },
+  {
+    id: 'feedback',
+    label: 'Feedback',
+    width: '340px',
+    className: 'whitespace-pre-line',
+    render: (row) => row.feedback || 'No comment provided.',
+  },
+  { id: 'customer_name', label: 'Reviewed by', width: '150px', render: (row) => row.customer_name || 'Added by admin' },
   {
     id: 'created_at',
     label: 'Added',
@@ -86,7 +98,7 @@ export default function GuideReviewsPage() {
       icon={MessageSquareText}
       newButtonLabel="Add Review"
       searchPlaceholder="Search by guide, package, or feedback"
-      subtitle="Record traveller feedback for each guide. The average becomes the guide's rating here and on the website."
+      subtitle="Customer reviews of package guides and visa processing, plus any you add. The average becomes the guide's rating here and on the website."
       title="Guide Reviews"
     />
   )

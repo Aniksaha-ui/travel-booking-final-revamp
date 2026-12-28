@@ -14,6 +14,7 @@ const postCollection = async (path, { page = 1, search = '', payload = {} } = {}
 export const getAssignedPackages = (options) => postCollection(API_URLS.guide.assignedPackages, options)
 export const getPackageCostings = (packageId, options) =>
   postCollection(API_URLS.guide.costingByPackage, { ...options, payload: { package_id: packageId } })
+/** Without a package id the API returns the guide's visa processing feedback. */
 export const getPackageFeedback = (packageId, options) =>
   postCollection(API_URLS.guide.feedbackByPackage, { ...options, payload: { package_id: packageId } })
 export const getCostingById = async (costId) =>
