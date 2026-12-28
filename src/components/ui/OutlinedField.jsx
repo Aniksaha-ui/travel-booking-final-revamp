@@ -7,9 +7,9 @@ export const outlinedControlClass =
  * Field whose label sits on the border. Matches the 40px buttons beside it.
  * Pass `error` to show a validation message under the control.
  */
-export function OutlinedField({ label, className, error, hint, children }) {
+export function OutlinedField({ label, className, wrapperClassName, error, hint, children }) {
   return (
-    <div className="flex min-w-0 flex-col gap-1">
+    <div className={clsx('flex min-w-0 flex-col gap-1', wrapperClassName)}>
       <label
         className={clsx(
           'outlined-field relative m-0 flex h-10 min-w-0 items-center gap-2 rounded-md border bg-white px-3 py-0 transition focus-within:shadow-[0_0_0_3px_rgb(41_92_171_/_0.12)] has-[textarea]:h-auto has-[textarea]:items-stretch has-[textarea]:py-2',

@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useForm } from 'react-hook-form'
+import { clsx } from 'clsx'
 import { Pencil, Plus, Trash2 } from 'lucide-react'
 import AdminDataTable from '../ui/AdminDataTable'
 import { StatusBadge } from '../ui/Badge'
@@ -66,7 +67,12 @@ function ResourceFormModal({ editingItem, fields, isMutating, onClose, onSubmit,
         noValidate
       >
         {fields.map((field) => (
-          <OutlinedField key={field.name} label={field.label} error={errors[field.name]?.message}>
+          <OutlinedField
+            key={field.name}
+            label={field.label}
+            error={errors[field.name]?.message}
+            wrapperClassName={field.type === 'textarea' ? 'sm:col-span-2' : undefined}
+          >
             {field.type === 'select' ? (
               <select className={outlinedControlClass} {...register(field.name, field.rules)}>
                 <option value="">Select {field.label.toLowerCase()}</option>
@@ -76,6 +82,13 @@ function ResourceFormModal({ editingItem, fields, isMutating, onClose, onSubmit,
                   </option>
                 ))}
               </select>
+            ) : field.type === 'textarea' ? (
+              <textarea
+                rows={4}
+                placeholder={field.placeholder}
+                className={clsx(outlinedControlClass, 'h-auto resize-y')}
+                {...register(field.name, field.rules)}
+              />
             ) : field.type === 'file' ? (
               <input
                 type="file"
@@ -104,6 +117,9 @@ function ResourceFormModal({ editingItem, fields, isMutating, onClose, onSubmit,
  */
 export default function ResourceCrudPage({
   apiState,
+  backLabel,
+  backTo,
+  canEdit = true,
   columns,
   fields,
   formatSubmitValues,
@@ -195,6 +211,8 @@ export default function ResourceCrudPage({
         eyebrow={eyebrow}
         title={title}
         description={subtitle}
+        backTo={backTo}
+        backLabel={backLabel}
         actions={
           <Button icon={Plus} onClick={openCreateModal}>
             {newButtonLabel}
@@ -217,16 +235,18 @@ export default function ResourceCrudPage({
         search={search}
         renderRowActions={(item) => (
           <div className="routes-table__actions">
-            <Tooltip content="Edit">
-              <button
-                type="button"
-                className="routes-icon-button"
-                aria-label={`Edit ${title}`}
-                onClick={() => openEditModal(item)}
-              >
-                <Pencil size={16} />
-              </button>
-            </Tooltip>
+            {canEdit ? (
+              <Tooltip content="Edit">
+                <button
+                  type="button"
+                  className="routes-icon-button"
+                  aria-label={`Edit ${title}`}
+                  onClick={() => openEditModal(item)}
+                >
+                  <Pencil size={16} />
+                </button>
+              </Tooltip>
+            ) : null}
             <Tooltip content="Delete">
               <button
                 type="button"

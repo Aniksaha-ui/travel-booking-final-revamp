@@ -59,6 +59,7 @@ const DYNAMIC_TITLES = [
   [/^\/admin\/blog\/(add|update\/[^/]+)$/, 'Blog Editor'],
   [/^\/admin\/hotel\/(add|update\/[^/]+)$/, 'Hotel Form'],
   [/^\/admin\/guide\/(add|update\/[^/]+)$/, 'Guide Form'],
+  [/^\/admin\/guide\/reviews$/, 'Guide Reviews'],
   [/^\/admin\/routes\/add$/, 'Add Route'],
   [/^\/admin\/vehicles\/add$/, 'Add Vehicle'],
   [/^\/admin\/vehicles\/bookfortrip\/[^/]+$/, 'Book Vehicle for Trip'],

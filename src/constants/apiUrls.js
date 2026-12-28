@@ -9,8 +9,10 @@ export const API_URLS = {
     userProfile: (userId) => `/admin/users/${userId}/profile`,
   },
   guides: {
+    assignments: '/admin/guidepackagesassign',
     byId: (guideId) => `/admin/guide/${guideId}`,
     list: '/admin/guide',
+    reviews: '/guide/performance',
     update: '/admin/guide/update',
   },
   guide: {

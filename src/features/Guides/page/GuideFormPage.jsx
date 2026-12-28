@@ -19,7 +19,6 @@ const INITIAL_FORM_STATE = {
   email: '',
   phone: '',
   bio: '',
-  rating: '0',
 }
 
 export default function GuideFormPage({ action = 'add' }) {
@@ -53,7 +52,6 @@ export default function GuideFormPage({ action = 'add' }) {
           email: data?.email ?? '',
           phone: data?.phone ?? '',
           bio: data?.bio ?? '',
-          rating: data?.rating ?? '0',
         })
       } catch (error) {
         if (!mounted) return
@@ -127,7 +125,7 @@ export default function GuideFormPage({ action = 'add' }) {
         icon={UserRound}
         eyebrow="Operations"
         title={isEditing ? 'Update Guide' : 'Create Guide'}
-        description="Maintain tour guide contact details, biography, and traveler rating."
+        description="Maintain tour guide contact details and biography."
         backTo={APP_ROUTES.guides}
         backLabel="Back to guides"
       />
@@ -171,20 +169,6 @@ export default function GuideFormPage({ action = 'add' }) {
                 placeholder="Enter phone number"
                 value={formData.phone}
                 onChange={(event) => handleChange('phone', event.target.value)}
-              />
-            </label>
-
-            <label className="crud-field">
-              <span>Rating</span>
-              <input
-                name="rating"
-                type="number"
-                min="0"
-                max="5"
-                step="0.1"
-                placeholder="0.0"
-                value={formData.rating ?? 0}
-                onChange={(event) => handleChange('rating', event.target.value)}
               />
             </label>
 

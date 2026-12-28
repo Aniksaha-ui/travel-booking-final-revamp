@@ -1,4 +1,4 @@
-import { Mail, Pencil, Phone, Plus, RefreshCcw, Star, UserRound, Users } from 'lucide-react'
+import { Mail, MessageSquareText, Pencil, Phone, Plus, RefreshCcw, Star, UserRound, Users } from 'lucide-react'
 import { useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import AdminDataTable, { AdminTableButton } from '../../../components/ui/AdminDataTable'
@@ -9,13 +9,13 @@ import useGuides from '../hooks/useGuides'
 const guideColumns = [
   {
     id: 'id',
-    header: 'SL',
+    label: 'SL',
     width: '72px',
     render: (row) => <span className="font-mono text-xs font-semibold text-slate-500">#{row.id}</span>,
   },
   {
     id: 'name',
-    header: 'Guide',
+    label: 'Guide',
     render: (row) => (
       <div className="min-w-0">
         <p className="font-semibold text-slate-900">{row.name || 'Unnamed Guide'}</p>
@@ -28,7 +28,7 @@ const guideColumns = [
   },
   {
     id: 'phone',
-    header: 'Phone',
+    label: 'Phone',
     render: (row) => (
       <span className="inline-flex items-center gap-1.5 text-sm text-slate-700">
         <Phone className="h-3.5 w-3.5 text-slate-400" />
@@ -38,7 +38,7 @@ const guideColumns = [
   },
   {
     id: 'bio',
-    header: 'Bio',
+    label: 'Bio',
     render: (row) => (
       <p className="max-w-xs truncate text-sm text-slate-600" title={row.bio || ''}>
         {row.bio || '—'}
@@ -47,8 +47,8 @@ const guideColumns = [
   },
   {
     id: 'rating',
-    header: 'Rating',
-    width: '100px',
+    label: 'Rating',
+    width: '130px',
     render: (row) => {
       const numericRating = Number(row.rating)
       const hasRating = row.rating !== null && row.rating !== undefined && row.rating !== '' && !Number.isNaN(numericRating)
@@ -56,7 +56,7 @@ const guideColumns = [
       return (
         <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-700">
           <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-500" />
-          {hasRating ? numericRating.toFixed(1) : '0.0'}
+          {hasRating ? numericRating.toFixed(1) : 'No reviews'}
         </span>
       )
     },
@@ -73,7 +73,7 @@ export default function GuidesPage() {
     const rated = apiState.items
       .map((item) => Number(item.rating))
       .filter((rating) => !Number.isNaN(rating) && rating > 0)
-    const averageRating = rated.length ? (rated.reduce((sum, val) => sum + val, 0) / rated.length).toFixed(1) : '0.0'
+    const averageRating = rated.length ? `${(rated.reduce((sum, val) => sum + val, 0) / rated.length).toFixed(1)} / 5` : '—'
 
     return {
       averageRating,
@@ -105,9 +105,14 @@ export default function GuidesPage() {
         description="Manage tour guides, contact profiles, biographies, and service ratings."
         meta={<PageHeaderMeta icon={Users}>{summary.total} guides</PageHeaderMeta>}
         actions={
-          <Button icon={Plus} onClick={() => navigate(`${APP_ROUTES.guides}/add`)}>
-            Add New Guide
-          </Button>
+          <>
+            <Button variant="secondary" icon={MessageSquareText} onClick={() => navigate(APP_ROUTES.guideReviews)}>
+              Reviews
+            </Button>
+            <Button icon={Plus} onClick={() => navigate(`${APP_ROUTES.guides}/add`)}>
+              Add New Guide
+            </Button>
+          </>
         }
       />
 
@@ -122,7 +127,7 @@ export default function GuidesPage() {
         />
         <MetricCard
           title="Average Rating"
-          value={`${summary.averageRating} / 5`}
+          value={summary.averageRating}
           icon={Star}
           tone="amber"
           isLoading={apiState.isLoading}

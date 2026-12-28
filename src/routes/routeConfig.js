@@ -24,6 +24,7 @@ const pages = {
   Dashboard: page(() => import('../features/Dashboard/page/DashboardPage')),
   FinancialReport: page(() => import('../features/FinancialReport/page/FinancialReportPage')),
   GuideForm: page(() => import('../features/Guides/page/GuideFormPage')),
+  GuideReviews: page(() => import('../features/Guides/page/GuideReviewsPage')),
   Guides: page(() => import('../features/Guides/page/GuidesPage')),
   GuidePackageCosting: page(() => import('../features/GuidePackages/page/GuidePackageCostingPage')),
   GuidePackageCostingForm: page(() => import('../features/GuidePackages/page/GuidePackageCostingFormPage')),
@@ -137,6 +138,7 @@ export const PROTECTED_ROUTES = [
   { path: '/admin/trips/users/:id', component: pages.TripUsers, loading: 'Loading trip users...' },
   { path: '/admin/trips/:tourId', component: pages.TripDetails, loading: 'Loading trip summary...' },
   { path: APP_ROUTES.guides, component: pages.Guides, loading: 'Loading guides...' },
+  { path: APP_ROUTES.guideReviews, component: pages.GuideReviews, loading: 'Loading guide reviews...' },
   { path: '/admin/guide/add', component: pages.GuideForm, props: { action: 'add' }, loading: 'Loading guide form...' },
   {
     path: '/admin/guide/update/:id',

@@ -11,6 +11,7 @@ export const APP_ROUTES = {
   customerValueReport: '/admin/customerValueReport',
   financialReport: '/admin/financialReport',
   guides: '/admin/guide',
+  guideReviews: '/admin/guide/reviews',
   hotelCheckIn: '/admin/hotel/checkin',
   reports: '/admin/reports',
   overallSales: '/admin/account/overall-sales',

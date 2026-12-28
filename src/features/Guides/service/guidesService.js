@@ -1,6 +1,17 @@
 import { API_URLS } from '../../../constants/apiUrls'
 import { apiRequest } from '../../../services/apiClient'
-import { assertSuccessfulExecution, buildQueryPath, unwrapCollection, unwrapResponseData } from '../../../services/resourceApi'
+import {
+  assertSuccessfulExecution,
+  buildQueryPath,
+  createResourceApi,
+  fetchDropdown,
+  unwrapCollection,
+  unwrapResponseData,
+} from '../../../services/resourceApi'
+
+export const guideReviewsApi = createResourceApi({ endpoint: API_URLS.guides.reviews })
+
+export const fetchGuideAssignments = () => fetchDropdown(API_URLS.guides.assignments)
 
 export const fetchGuides = async ({ page = 1, search = '' } = {}) => {
   const payload = await apiRequest(buildQueryPath(API_URLS.guides.list, { page, search }))
@@ -14,7 +25,7 @@ export const fetchGuideById = async (guideId) => {
 
 export const buildGuideFormData = (values = {}) => {
   const formData = new FormData()
-  const fields = ['id', 'user_id', 'bio', 'phone', 'rating', 'name', 'email']
+  const fields = ['id', 'user_id', 'bio', 'phone', 'name', 'email']
 
   fields.forEach((key) => {
     const value = values[key]

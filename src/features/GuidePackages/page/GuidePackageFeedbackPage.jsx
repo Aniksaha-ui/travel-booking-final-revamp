@@ -27,7 +27,7 @@ export default function GuidePackageFeedbackPage() {
       render: (row) => (
         <span className="inline-flex items-center gap-1 font-semibold text-amber-600">
           <Star size={15} fill="currentColor" />
-          {row.rating || 0}/5
+          {Number(row.rating)}/5
         </span>
       ),
     },
