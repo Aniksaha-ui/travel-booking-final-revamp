@@ -75,7 +75,7 @@ export const buildTicketStatusSummary = (rows = []) => {
 
   const totalTickets = rows.reduce((sum, row) => sum + row.totalTickets, 0)
   const resolvedCount = rows
-    .filter((row) => row.statusKey === 'resolved' || row.statusKey === 'accepted')
+    .filter((row) => ['closed', 'resolved', 'accepted'].includes(row.statusKey))
     .reduce((sum, row) => sum + row.totalTickets, 0)
   const topStatus = rows.reduce((bestRow, row) => (row.totalTickets > bestRow.totalTickets ? row : bestRow), rows[0])
   const resolutionRate = totalTickets ? (resolvedCount / totalTickets) * 100 : 0

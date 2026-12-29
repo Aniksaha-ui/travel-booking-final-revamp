@@ -1,9 +1,11 @@
 import { clsx } from 'clsx'
 import { CornerDownLeft, LogOut, Menu, Search, TriangleAlert, X } from 'lucide-react'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuthContext } from '../contexts/AuthContext'
 import { MenuIcon } from '../features/menu/utils/menuIcons'
+import { NotificationBell } from '../features/Notifications/component/NotificationBell'
+import useDismiss from '../hooks/useDismiss'
 
 const MAX_RESULTS = 8
 
@@ -154,22 +156,8 @@ function ProfileMenu({ user, onLogout, isLoggingOut }) {
   const [open, setOpen] = useState(false)
   const menuRef = useRef(null)
   const identity = getUserIdentity(user)
-
-  useEffect(() => {
-    if (!open) return undefined
-    const handlePointerDown = (event) => {
-      if (menuRef.current && !menuRef.current.contains(event.target)) setOpen(false)
-    }
-    const handleEscape = (event) => {
-      if (event.key === 'Escape') setOpen(false)
-    }
-    document.addEventListener('pointerdown', handlePointerDown)
-    document.addEventListener('keydown', handleEscape)
-    return () => {
-      document.removeEventListener('pointerdown', handlePointerDown)
-      document.removeEventListener('keydown', handleEscape)
-    }
-  }, [open])
+  const close = useCallback(() => setOpen(false), [])
+  useDismiss(menuRef, open, close)
 
   return (
     <div className="relative" ref={menuRef}>
@@ -260,6 +248,7 @@ export function Header({ onOpenMobileNav, entries }) {
             </button>
           </div>
         ) : null}
+        <NotificationBell />
         <ProfileMenu user={auth.user} onLogout={() => void logout()} isLoggingOut={logoutState.status === 'loading'} />
       </div>
     </header>

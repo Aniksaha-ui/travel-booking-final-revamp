@@ -37,6 +37,10 @@ export const API_URLS = {
     currentMonthTripSales: '/admin/current-month-trip-sales-report',
     packageProfitMargin: '/admin/package-profit-margin',
   },
+  notifications: {
+    list: '/notifications',
+    read: '/notifications/read',
+  },
   onlinePaymentConfig: {
     byId: (configurationId) => `/admin/online-configure/${configurationId}`,
     list: '/admin/online-configure',

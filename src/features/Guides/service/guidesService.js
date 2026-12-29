@@ -25,7 +25,7 @@ export const fetchGuideById = async (guideId) => {
 
 export const buildGuideFormData = (values = {}) => {
   const formData = new FormData()
-  const fields = ['id', 'user_id', 'bio', 'phone', 'name', 'email']
+  const fields = ['id', 'user_id', 'bio', 'phone', 'name', 'email', 'password']
 
   fields.forEach((key) => {
     const value = values[key]

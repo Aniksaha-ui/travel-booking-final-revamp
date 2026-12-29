@@ -19,6 +19,7 @@ const INITIAL_FORM_STATE = {
   email: '',
   phone: '',
   bio: '',
+  password: '',
 }
 
 export default function GuideFormPage({ action = 'add' }) {
@@ -52,6 +53,7 @@ export default function GuideFormPage({ action = 'add' }) {
           email: data?.email ?? '',
           phone: data?.phone ?? '',
           bio: data?.bio ?? '',
+          password: '',
         })
       } catch (error) {
         if (!mounted) return
@@ -169,6 +171,20 @@ export default function GuideFormPage({ action = 'add' }) {
                 placeholder="Enter phone number"
                 value={formData.phone}
                 onChange={(event) => handleChange('phone', event.target.value)}
+              />
+            </label>
+
+            <label className="crud-field">
+              <span>{isEditing ? 'New Password (optional)' : 'Password'}</span>
+              <input
+                name="password"
+                type="password"
+                autoComplete="new-password"
+                required={!isEditing}
+                minLength={8}
+                placeholder={isEditing ? 'Leave empty to keep the current one' : 'At least 8 characters'}
+                value={formData.password}
+                onChange={(event) => handleChange('password', event.target.value)}
               />
             </label>
 
