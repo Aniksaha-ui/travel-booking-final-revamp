@@ -63,7 +63,7 @@ export default function VisaApplicationDetailsPage() {
       try {
         const [nextApplication, nextOfficers] = await Promise.all([
           getVisaApplicationById(id),
-          fetchVisaApplicationOfficers(),
+          fetchVisaApplicationOfficers().catch(() => []), // admin-only list; guides must still be able to open the page
         ])
 
         if (!mounted) {
