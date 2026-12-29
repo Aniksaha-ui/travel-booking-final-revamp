@@ -214,6 +214,7 @@ const normalizeBookingDisplayTitle = (booking) =>
       booking?.trip_name ??
       booking?.package_name ??
       booking?.hotel_name ??
+      booking?.car_name ??
       (booking?.application_no ? `Visa Application ${booking.application_no}` : ''),
     `Booking #${booking?.id ?? '-'}`,
   )
@@ -256,7 +257,7 @@ const normalizeUserProfileBooking = (booking = {}, index = 0) => ({
   seatNumbers: normalizeText(booking.seat_numbers, 'N/A'),
   status: normalizeText(booking.status, 'N/A'),
   statusToneClassName: getUserProfileStatusToneClassName(booking.status),
-  travelDateLabel: normalizeText(booking.departure_time ?? booking.check_in_date, 'N/A'),
+  travelDateLabel: normalizeText(booking.departure_time ?? booking.check_in_date ?? booking.pickup_date, 'N/A'),
   visaApplicationNo: normalizeText(booking.application_no, ''),
   visaCountry: normalizeText(booking.country_name_snapshot, ''),
   visaStatus: normalizeText(booking.visa_status, ''),
@@ -276,7 +277,7 @@ const normalizeUserProfileTicket = (ticket = {}, index = 0) => ({
 const normalizeUserProfileRefund = (refund = {}, index = 0) => ({
   amountLabel: formatUserProfileCurrency(refund.amount),
   bookingLabel: normalizeText(
-    refund.trip_name ?? refund.package_name ?? refund.hotel_name,
+    refund.trip_name ?? refund.package_name ?? refund.hotel_name ?? refund.car_name,
     `Booking #${refund.booking_id ?? '-'}`,
   ),
   createdAtLabel: formatUserProfileDateTime(refund.created_at, 'N/A'),

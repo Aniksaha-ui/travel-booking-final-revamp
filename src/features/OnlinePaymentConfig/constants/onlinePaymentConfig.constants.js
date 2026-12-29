@@ -10,6 +10,7 @@ export const ONLINE_PAYMENT_FOR_OPTIONS = [
   { value: 'trip', label: 'Trip' },
   { value: 'package', label: 'Package' },
   { value: 'hotel', label: 'Hotel' },
+  { value: 'car', label: 'Car Rental' },
 ]
 
 export const ONLINE_PAYMENT_STATUS_OPTIONS = [

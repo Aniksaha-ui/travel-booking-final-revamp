@@ -75,6 +75,10 @@ export const resolveBookingTypeKey = (value) => {
     return 'visa'
   }
 
+  if (normalizedValue.includes('car')) {
+    return 'car'
+  }
+
   return 'other'
 }
 
@@ -172,7 +176,10 @@ export const normalizeBooking = (item = {}, index = 0, pagination = {}) => {
         ? normalizeText(item.package_name ?? item.package_title, '-')
         : typeKey === 'visa'
           ? normalizeText(item.package_title ?? item.visa_name, '-')
-          : normalizeText(item.package_name ?? item.package_title ?? item.hotel_name ?? item.visa_name, '-')
+          : normalizeText(
+              item.package_name ?? item.package_title ?? item.hotel_name ?? item.car_name ?? item.visa_name,
+              '-',
+            )
 
   return {
     bookingDateLabel: formatDateLabel(item.created_at ?? item.booking_date),
@@ -218,6 +225,8 @@ export const createEmptyBookingInvoice = () => ({
   bookingTypeKey: 'other',
   bookingTypeLabel: BOOKING_TYPE_LABELS.other,
   card: '',
+  carName: '',
+  carRegistrationNo: '',
   countryName: '',
   createdAtLabel: '-',
   departureTimeLabel: '-',
@@ -228,6 +237,8 @@ export const createEmptyBookingInvoice = () => ({
   packageName: '',
   paymentMethodLabel: '-',
   passportNoLabel: '-',
+  pickupAddress: '',
+  rentalDatesLabel: '',
   priceAmount: 0,
   priceLabel: formatCurrency(0),
   processingDaysLabel: '-',
@@ -272,6 +283,8 @@ export const normalizeBookingInvoice = (item = {}) => {
         ? BOOKING_TYPE_LABELS.visa
         : resolveBookingTypeLabel(item.booking_type || bookingTypeKey),
     card: normalizeText(item.card, ''),
+    carName: normalizeText(item.car_name, ''),
+    carRegistrationNo: normalizeText(item.car_registration_no, ''),
     countryName: normalizeText(item.country_name, ''),
     createdAtLabel: formatDateTimeLabel(item.created_at ?? item.booking_date ?? item.applied_at),
     departureTimeLabel: formatDateTimeLabel(item.departure_time),
@@ -285,6 +298,10 @@ export const normalizeBookingInvoice = (item = {}) => {
     packageName: normalizeText(item.package_name ?? item.package_title, ''),
     paymentMethodLabel: toTitleCase(item.payment_method) || '-',
     passportNoLabel: normalizeText(item.passport_no, '-'),
+    pickupAddress: normalizeText(item.pickup_address, ''),
+    rentalDatesLabel: item.pickup_date
+      ? `${formatDateLabel(item.pickup_date)} - ${formatDateLabel(item.return_date)}`
+      : '',
     priceAmount: toNumber(item.price),
     priceLabel: formatCurrency(item.price, currency),
     processingDaysLabel: normalizeText(item.processing_days_snapshot ?? item.processing_days, '-'),

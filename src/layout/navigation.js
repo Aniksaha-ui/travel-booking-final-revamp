@@ -10,6 +10,8 @@ const PAGE_TITLES = {
   [APP_ROUTES.bookings]: 'Bookings',
   [APP_ROUTES.bookingFrequencyPerUser]: 'Booking Frequency per User',
   [APP_ROUTES.bookingSummary]: 'Booking Summary Report',
+  [APP_ROUTES.carBookings]: 'Car Bookings',
+  [APP_ROUTES.cars]: 'Cars',
   [APP_ROUTES.dailyBalance]: 'Monthly Daily Balance',
   [APP_ROUTES.customerValueReport]: 'Customer Value Report',
   [APP_ROUTES.financialReport]: 'Financial Report',

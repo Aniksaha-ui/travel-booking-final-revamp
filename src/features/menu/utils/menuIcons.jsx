@@ -3,6 +3,7 @@ import {
   BriefcaseBusiness,
   Bus,
   CalendarCheck,
+  Car,
   CircleDollarSign,
   FileText,
   GalleryVerticalEnd,
@@ -22,6 +23,7 @@ import {
 
 const iconMap = {
   BookingManagementIcon: CalendarCheck,
+  CarRentalIcon: Car,
   ComplaintIcon: FileText,
   DashboardIcon: LayoutDashboard,
   GuideManagementIcon: UserRound,

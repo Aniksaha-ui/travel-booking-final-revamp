@@ -19,6 +19,8 @@ const pages = {
   BookingInvoice: page(() => import('../features/Bookings/page/BookingInvoicePage')),
   Bookings: page(() => import('../features/Bookings/page/BookingsPage')),
   BookingSummary: page(() => import('../features/BookingSummary/page/BookingSummaryPage')),
+  CarBookings: page(() => import('../features/Cars/page/CarBookingsPage')),
+  Cars: page(() => import('../features/Cars/page/CarsPage')),
   CustomerValueReport: page(() => import('../features/CustomerValueReport/page/CustomerValueReportPage')),
   DailyBalance: page(() => import('../features/DailyBalance/page/DailyBalancePage')),
   Dashboard: page(() => import('../features/Dashboard/page/DashboardPage')),
@@ -171,6 +173,8 @@ export const PROTECTED_ROUTES = [
     loading: 'Loading hotel form...',
   },
   { path: APP_ROUTES.hotelCheckIn, component: pages.HotelCheckIn, loading: 'Loading hotel check-ins...' },
+  { path: APP_ROUTES.cars, component: pages.Cars, loading: 'Loading cars...' },
+  { path: APP_ROUTES.carBookings, component: pages.CarBookings, loading: 'Loading car bookings...' },
   { path: APP_ROUTES.blogs, component: pages.Blogs, loading: 'Loading blogs...' },
   { path: '/admin/blog/add', component: pages.BlogForm, props: { action: 'add' }, loading: 'Loading blog builder...' },
   {

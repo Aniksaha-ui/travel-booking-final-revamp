@@ -125,7 +125,7 @@ const resolveUnitPriceLabel = (invoice, typeKey) => {
     return invoice.priceLabel
   }
 
-  if (typeKey === 'hotel' || typeKey === 'visa') {
+  if (typeKey === 'hotel' || typeKey === 'visa' || typeKey === 'car') {
     return invoice.totalPaymentAmountLabel
   }
 
@@ -175,6 +175,18 @@ export const buildOverview = (booking, invoice, typeKey) => {
         ]),
         subtitle: invoice.hotelAddressLabel || 'Stay booking confirmation',
         title: invoice.hotelName || 'Hotel Reservation',
+      }
+    case 'car':
+      return {
+        eyebrow: 'Car Rental Invoice',
+        highlights: buildItems([
+          ['Rental Dates', invoice.rentalDatesLabel],
+          ['Payment Method', invoice.paymentMethodLabel],
+          ['Status', invoice.bookingStatusLabel],
+          ['Total', invoice.totalPaymentAmountLabel],
+        ]),
+        subtitle: invoice.rentalDatesLabel || 'Car rental confirmation',
+        title: invoice.carName || 'Car Rental',
       }
     case 'visa':
       return {
@@ -249,6 +261,19 @@ export const buildTypeSections = (booking, invoice, typeKey) => {
             ['Stay Charge', unitPriceLabel],
           ]),
           title: 'Stay details',
+        },
+      ]
+    case 'car':
+      return [
+        {
+          items: buildItems([
+            ['Car', invoice.carName],
+            ['Registration No', invoice.carRegistrationNo],
+            ['Rental Dates', invoice.rentalDatesLabel],
+            ['Pickup Address', invoice.pickupAddress],
+            ['Rental Charge', unitPriceLabel],
+          ]),
+          title: 'Rental details',
         },
       ]
     case 'visa':
@@ -326,6 +351,19 @@ export const buildLineItem = (booking, invoice, typeKey) => {
         typeLabel: invoice.bookingTypeLabel,
         unitPriceLabel,
       }
+    case 'car':
+      return {
+        description: invoice.carName || 'Car Rental',
+        noteLines: buildItems([
+          ['Registration No', invoice.carRegistrationNo],
+          ['Rental Dates', invoice.rentalDatesLabel],
+          ['Pickup Address', invoice.pickupAddress],
+        ]).map((item) => `${item.label}: ${item.value}`),
+        quantityLabel: formatQuantity(1),
+        totalLabel: invoice.totalPaymentAmountLabel,
+        typeLabel: invoice.bookingTypeLabel,
+        unitPriceLabel,
+      }
     case 'visa':
       return {
         description: invoice.visaName || invoice.packageName || 'Visa Processing',
@@ -367,6 +405,11 @@ export const buildLedgerMeta = (invoice, typeKey) => {
       return {
         label: 'Destination',
         value: invoice.hotelAddressLabel,
+      }
+    case 'car':
+      return {
+        label: 'Rental Dates',
+        value: invoice.rentalDatesLabel,
       }
     case 'visa':
       return {

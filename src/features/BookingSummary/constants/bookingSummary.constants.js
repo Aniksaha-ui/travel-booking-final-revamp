@@ -1,6 +1,6 @@
 export const BOOKING_SUMMARY_COPY = {
   searchPlaceholder: 'Search by booking type',
-  subtitle: 'Review booking volume by product line across trips, packages, hotels, and visa services.',
+  subtitle: 'Review booking volume by product line across trips, packages, hotels, car rentals, and visa services.',
   title: 'Booking Summary Report',
 }
 

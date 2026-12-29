@@ -30,7 +30,7 @@ export const bookingsColumns = [
   },
   {
     id: 'productName',
-    label: 'Product / Hotel / Visa',
+    label: 'Product / Hotel / Car / Visa',
     render: (item) => <span className="text-slate-700">{item.productNameLabel}</span>,
     width: '220px',
   },

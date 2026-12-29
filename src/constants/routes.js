@@ -7,6 +7,8 @@ export const APP_ROUTES = {
   bookings: '/admin/bookings',
   bookingFrequencyPerUser: '/admin/booking-frequency-per-user',
   bookingSummary: '/admin/bookings/summary',
+  carBookings: '/admin/cars/bookings',
+  cars: '/admin/cars',
   dailyBalance: '/admin/account/daily-balance',
   customerValueReport: '/admin/customerValueReport',
   financialReport: '/admin/financialReport',

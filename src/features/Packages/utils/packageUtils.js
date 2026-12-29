@@ -62,7 +62,7 @@ const truncateText = (value, maxLength = 92) => {
   return `${normalizedValue.slice(0, maxLength - 1).trimEnd()}...`
 }
 
-const buildAssetUrl = (value) => {
+export const buildAssetUrl = (value) => {
   if (!value) {
     return ''
   }

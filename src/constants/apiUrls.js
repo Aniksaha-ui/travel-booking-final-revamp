@@ -27,6 +27,11 @@ export const API_URLS = {
     invoice: '/admin/booking-invoice',
     list: '/admin/booking',
   },
+  cars: {
+    bookings: '/admin/cars/bookings',
+    bookingStatus: '/admin/cars/bookings/status',
+    list: '/admin/cars',
+  },
   blogs: {
     byId: (blogId) => `/admin/blogs/${blogId}`,
     list: '/admin/blogs',

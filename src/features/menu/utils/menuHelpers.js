@@ -83,6 +83,14 @@ export const getSupportedRoute = (path) => {
     return APP_ROUTES.hotelCheckIn
   }
 
+  if (path === '/admin/cars/bookings') {
+    return APP_ROUTES.carBookings
+  }
+
+  if (path === '/admin/cars') {
+    return APP_ROUTES.cars
+  }
+
   if (
     path === '/admin/packagePerformance' ||
     path === '/packagePerformance' ||
